@@ -686,3 +686,8 @@ html.boot-fade .boot { opacity: 0; pointer-events: none; }
 
 /* "Working on" stays in the menu on wide screens only; phones have less room */
 @media (max-width: 1180px) { .nav a.nav-wide { display: none; } }
+
+/* Nothing may make the page wider than the screen (glows, 3D layers and tilted panels
+   spill past the edges). Without this, phones let the page slide sideways and taps miss. */
+html, body { overflow-x: clip; }
+.chapter { overflow-x: clip; }

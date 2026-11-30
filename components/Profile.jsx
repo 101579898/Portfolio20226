@@ -1,19 +1,15 @@
 "use client";
 
-// Chapter 02: About and Skills on one page. On wide screens the profile stays in
-// place on the left; as you scroll past your story on the right, the portrait
-// shrinks and the stats unfold underneath "Origin". On phones it is one column.
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+// Chapter 02: About, on one screen. Left: the profile card and skills. Right: who Kiara
+// is, her design philosophy, a pixel message box that opens to tell where that passion
+// comes from, and one click to open her resume. (Education, experience and awards live
+// on the resume, not here.)
+import { useState } from "react";
 import Reveal from "./Reveal";
 import Decode from "./Decode";
 import PixelArt from "./PixelArt";
-import { profile, education, experience, awards, skills } from "@/data/site";
+import { profile, skills } from "@/data/site";
 import { asset } from "@/lib/asset";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const MAX = 10;
 
@@ -29,65 +25,11 @@ function Window({ title, className = "", children }) {
   );
 }
 
-function Timeline({ items }) {
-  return (
-    <ul className="timeline">
-      {items.map((item) => (
-        <li key={item.title}>
-          <div>
-            <strong>{item.title}</strong>
-            {item.detail ? <span>{item.detail}</span> : null}
-          </div>
-          <span className="pill">{item.date}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function Profile() {
-  const root = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      const bars = gsap.utils.toArray(".xp-fill");
-      const rows = gsap.utils.toArray(".xp-row");
-
-      // Wide screens: scrolling the right column drives the left one.
-      mm.add("(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: ".profile-story", start: "top 12%", end: "bottom 92%", scrub: 0.4 },
-        });
-        tl.fromTo(".id-portrait", { height: "min(38vh, 330px)" }, { height: "96px", duration: 0.34, ease: "power1.inOut" }, 0.04)
-          .fromTo(".stats", { opacity: 0, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.34, ease: "power1.out" }, 0.16)
-          .fromTo(rows, { x: -14, opacity: 0.1 }, { x: 0, opacity: 1, duration: 0.16, stagger: 0.04 }, 0.24)
-          .fromTo(bars, { scaleX: 0 }, { scaleX: (i, el) => Number(el.dataset.level) / MAX, duration: 0.2, stagger: 0.04, ease: "power2.out" }, 0.28)
-          .to({}, { duration: 0.12 });
-      });
-
-      // Small screens: the bars fill when you reach them.
-      mm.add("(max-width: 900px) and (prefers-reduced-motion: no-preference), (max-height: 699px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          bars,
-          { scaleX: 0 },
-          {
-            scaleX: (i, el) => Number(el.dataset.level) / MAX,
-            duration: 1,
-            stagger: 0.08,
-            ease: "power3.out",
-            scrollTrigger: { trigger: ".stats", start: "top 78%", once: true },
-          }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: root }
-  );
+  const [open, setOpen] = useState(false);
 
   return (
-    <section className="chapter profile" id="about" ref={root} aria-labelledby="about-title">
+    <section className="chapter profile" id="about" aria-labelledby="about-title">
       <div className="chapter-head">
         <Decode text="About / Profile" />
         <Decode text="Chapter 02" />
@@ -100,28 +42,31 @@ export default function Profile() {
             <br />A designer from {profile.location}.
           </Reveal>
           <Reveal as="p" className="lede" delay={80}>{profile.bio}</Reveal>
-          <Reveal className="panel lit">
-            <h3 className="deco">Education</h3>
-            <Timeline items={education} />
-          </Reveal>
-          {/* The Skills link lands here: by this point the stats are open on the left. */}
-          <span id="skills" className="skills-anchor" aria-hidden="true" />
-          <Reveal className="panel lit">
-            <h3 className="deco">Work experience</h3>
-            <Timeline items={experience} />
-          </Reveal>
-          {awards.length ? (
-            <Reveal className="panel lit">
-              <h3 className="deco">Awards</h3>
-              <Timeline items={awards} />
+
+          {profile.story ? (
+            <Reveal delay={140}>
+              <div className={`story-box ${open ? "is-open" : ""}`}>
+                <button type="button" className="story-toggle" aria-expanded={open} aria-controls="about-story" onClick={() => setOpen((o) => !o)}>
+                  <span>{open ? "Where it comes from" : "Where does that come from?"}</span>
+                  <span className="story-caret" aria-hidden="true" />
+                </button>
+                <div className="story-body" id="about-story" hidden={!open}>
+                  <p>{profile.story}</p>
+                </div>
+              </div>
             </Reveal>
           ) : null}
-          <Reveal>
-            <Window title="quest.log" className="quest">
-              <p>{profile.seeking}</p>
-              <a className="btn primary" href="#contact">Start a conversation</a>
-            </Window>
+
+          <Reveal className="about-actions" delay={200}>
+            {profile.resume ? (
+              <a className="btn primary" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+                Open my resume <span aria-hidden="true">↗</span>
+              </a>
+            ) : null}
+            <a className="btn" href="#work">See my work <span aria-hidden="true">↓</span></a>
+            <a className="btn text" href="#contact">Start a conversation</a>
           </Reveal>
+          <p className="about-seeking">{profile.seeking}</p>
         </div>
 
         <div className="profile-side">
@@ -134,11 +79,7 @@ export default function Profile() {
                     <span className="tag" style={{ top: "8px", left: "8px" }} aria-hidden="true">kiara_01 0.99</span>
                   </>
                 ) : (
-                  <PixelArt
-                    src="/img/lily.svg"
-                    className="portrait-art"
-                    tags={[{ text: "kiara_01 0.99", style: { top: "8px", left: "8px" } }]}
-                  />
+                  <PixelArt src="/img/lily.svg" className="portrait-art" tags={[{ text: "kiara_01 0.99", style: { top: "8px", left: "8px" } }]} />
                 )}
               </div>
               <dl className="callouts">
@@ -149,7 +90,7 @@ export default function Profile() {
             </Window>
           </div>
 
-          <div className="stats" data-anchor="skills" role="group" aria-labelledby="skills-title">
+          <div className="stats" id="skills" role="group" aria-labelledby="skills-title">
             <div className="stats-head">
               <h3 id="skills-title" className="deco">Skills</h3>
               <span className="label">Player stats</span>
@@ -164,9 +105,8 @@ export default function Profile() {
                       <span className="xp-level" aria-hidden="true">LV {String(skill.level).padStart(2, "0")}</span>
                     </div>
                     <div className="xp-bar" role="img" aria-label={`${skill.name}: level ${skill.level} of ${MAX}`}>
-                      <span className="xp-fill" data-level={skill.level} style={{ transform: `scaleX(${skill.level / MAX})` }} />
+                      <span className="xp-fill" style={{ transform: `scaleX(${skill.level / MAX})` }} />
                     </div>
-                    <small>{skill.note}</small>
                   </div>
                 </li>
               ))}

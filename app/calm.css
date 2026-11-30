@@ -17,13 +17,14 @@ html[data-static="on"] .star-rail-mover, html[data-static="on"] .xp-row { transi
 html[data-static="on"] .win-bar::after, html[data-static="on"] .kiwi-aura, html[data-static="on"] .pal-bob, html[data-static="on"] .pal-bits i { animation: none; }
 html[data-static="on"] .pal-bits { opacity: 0.6; }
 html[data-static="on"] .reveal.display { text-shadow: none; transition: none; }
+html[data-static="on"] .story-caret, html[data-static="on"] .story-body p { animation: none; transition: none; }
 html[data-static="on"] .pack-stage::after { transition: opacity 0.4s; scale: 1; }
 html[data-static="on"] .pack-stage.is-lit:is(.is-sealed, .is-interacting)::after, html[data-static="on"] .pack-stage.is-calling::after { animation: none; }
 html[data-static="on"] .pack-stage.is-calling :is(.pack-canvas, .flat-pack) { animation: none; }
 html[data-static="on"] .card3d-inner, html[data-static="on"] .pull, html[data-static="on"] .collection-item, html[data-static="on"] .progress svg { transition: none; }
 html[data-static="on"] .zoom, html[data-static="on"] .pull-new, html[data-static="on"] .pull-rare { animation: none; }
-html[data-static="on"] .exhibit, html[data-static="on"] .exhibit-stage .phone, html[data-static="on"] .exhibit-art { transition: none; }
-html[data-static="on"] .exhibit:hover, html[data-static="on"] .exhibit:focus-within, html[data-static="on"] .exhibit:hover .exhibit-stage .phone, html[data-static="on"] .exhibit:hover .exhibit-art { translate: none; rotate: none; }
+html[data-static="on"] .specimen-stage::before, html[data-static="on"] .handles, html[data-static="on"] .handles i, html[data-static="on"] .specimen-coords, html[data-static="on"] .specimen-name, html[data-static="on"] .specimen-cta { transition: none; }
+html[data-static="on"] .pixel-hover { display: none; }
 html[data-static="on"] .pal, html[data-static="on"] .static-switch { transition: opacity 0.2s; }
 html[data-static="on"].floaters-away :is(.pal, .static-switch) { translate: none; }
 html[data-static="on"] .tv, html[data-static="on"] .scanlines { transition: none; }

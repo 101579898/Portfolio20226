@@ -263,27 +263,73 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .card-art-phone { display: grid; place-items: center; width: 100%; height: 100%; container-type: size; background: radial-gradient(circle at 50% 42%, hsl(var(--hue) 34% 30%), hsl(var(--hue) 40% 8%) 72%); }
 .card-art-phone .phone { --pw: min(46cqw, 44cqh) !important; }
 
-/* ── Gallery (components/work/Gallery.jsx) ─────────────── */
-.gallery-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); margin: clamp(26px, 5vh, 54px) 0 0; padding: 0; list-style: none; }
-.exhibit { height: 100%; border: 1px solid rgba(196, 178, 220, 0.2); border-radius: 26px; background: linear-gradient(160deg, rgba(44, 37, 68, 0.7), rgba(11, 9, 18, 0.9)); box-shadow: 0 50px 90px -50px #000, inset 0 1px 0 rgba(255, 255, 255, 0.07); transition: border-color 0.3s, translate 0.4s var(--ease), box-shadow 0.4s; }
-.exhibit:hover, .exhibit:focus-within { border-color: rgba(220, 177, 194, 0.55); translate: 0 -4px; box-shadow: 0 60px 100px -50px #000, 0 0 60px -30px hsl(var(--hue) 60% 62% / 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
-.exhibit-link { display: grid; grid-template-rows: auto 1fr; height: 100%; color: inherit; text-decoration: none; border-radius: inherit; }
-.exhibit-link:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
-.exhibit-stage { position: relative; display: grid; place-items: center; height: clamp(360px, 34vw, 470px); overflow: hidden; border-radius: 25px 25px 0 0; background: radial-gradient(60% 70% at 50% 46%, hsl(var(--hue) 40% 30% / 0.85), transparent 72%), linear-gradient(180deg, rgba(7, 6, 11, 0.2), rgba(7, 6, 11, 0.55)); }
-.exhibit-stage::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 7%; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7, 6, 11, 0.85), transparent); pointer-events: none; }
-.exhibit-stage .phone { z-index: 1; transition: translate 0.5s var(--ease), rotate 0.5s var(--ease); }
-.exhibit:hover .exhibit-stage .phone { translate: 0 -8px; rotate: -1.5deg; }
-.exhibit-art { z-index: 1; width: min(78%, 400px); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 18px; background: #faf6ef; box-shadow: 0 40px 70px -34px #000, 0 0 70px -24px hsl(var(--hue) 60% 62% / 0.55); transition: translate 0.5s var(--ease); }
-.exhibit:hover .exhibit-art { translate: 0 -8px; }
-.exhibit-art img { display: block; width: 100%; aspect-ratio: 1.06; object-fit: cover; }
-.exhibit-text { display: grid; align-content: start; justify-items: start; gap: 12px; padding: clamp(20px, 2.4vw, 32px); }
-.exhibit-text h3 { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 400; line-height: 1.1; color: var(--title); }
-.exhibit-text > p:not(.pill) { margin: 0; color: var(--soft); line-height: 1.6; }
-.exhibit-text .chips { margin: 2px 0 0; }
-.exhibit-cta { margin-top: 6px; font-family: var(--font-pixel), monospace; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ice); }
-.exhibit:hover .exhibit-cta { color: #fff; }
-@media (max-width: 860px) { .gallery-list { grid-template-columns: minmax(0, 1fr); } .exhibit-stage { height: 400px; } }
-@media (prefers-reduced-motion: reduce) { .exhibit, .exhibit-stage .phone, .exhibit-art { transition: none; } .exhibit:hover, .exhibit:focus-within, .exhibit:hover .exhibit-stage .phone, .exhibit:hover .exhibit-art { translate: none; rotate: none; } }
+/* ── Gallery: a small digital archive (components/work/Gallery.jsx) ──────── */
+.gallery { --neon: 255, 96, 206; }
+.gallery-sub { margin: 10px 0 0; text-align: center; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ff9ee0; text-shadow: 0 0 10px rgba(var(--neon), 0.5); }
+.archive { position: relative; margin-top: clamp(30px, 6vh, 64px); padding: clamp(26px, 4vw, 48px) 0; }
+/* thin technical grid: dashed verticals and two hairlines, very faint */
+.archive-grid { position: absolute; inset: 0 calc(var(--gutter) * -0.5); pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(var(--neon), 0.4) 0 6px, transparent 6px 14px) 0 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(var(--neon), 0.3) 0 6px, transparent 6px 14px) 50% 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(var(--neon), 0.4) 0 6px, transparent 6px 14px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(90deg, transparent, rgba(var(--neon), 0.35) 12% 88%, transparent) 0 0 / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(var(--neon), 0.35) 12% 88%, transparent) 0 100% / 100% 1px no-repeat;
+  opacity: 0.55; }
+.archive-star { position: absolute; z-index: 1; font-family: var(--font-sans), sans-serif; font-size: 2.6rem; font-weight: 300; line-height: 1; color: #fff; text-shadow: 0 0 10px rgba(var(--neon), 0.95), 0 0 24px rgba(var(--neon), 0.6); pointer-events: none; }
+.archive-star.s1 { left: calc(var(--gutter) * -0.5 - 0.3em); top: 14%; }
+.archive-star.s2 { right: calc(var(--gutter) * -0.5 - 0.3em); top: 52%; }
+.archive-star.s3 { left: 46%; bottom: -0.45em; }
+.gallery-list { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4vw, 64px); margin: 0; padding: 0; list-style: none; }
+.specimen-link { display: grid; gap: 22px; color: inherit; text-decoration: none; border-radius: 6px; }
+.specimen-link:focus-visible { outline: 2px solid rgb(var(--neon)); outline-offset: 8px; }
+.specimen-stage { position: relative; display: grid; place-items: center; min-height: clamp(380px, 36vw, 520px); }
+/* a soft pink light behind the work, which grows on hover */
+.specimen-stage::before { content: ""; position: absolute; inset: 8% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--neon), 0.22), transparent 70%); opacity: 0.55; transition: opacity 0.8s ease, scale 0.8s ease; pointer-events: none; }
+.specimen-link.is-active .specimen-stage::before { opacity: 1; scale: 1.08; }
+.specimen-frame { position: relative; width: fit-content; padding: 14px; }
+.specimen-art { position: relative; width: min(38vw, 380px); overflow: hidden; border-radius: 4px; background: #faf6ef; box-shadow: 0 40px 70px -34px #000; }
+.specimen-art img { display: block; width: 100%; aspect-ratio: 1.06; object-fit: cover; }
+.specimen-stage .phone { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), inset 0 0 0 3px rgba(7, 6, 11, 0.9), 0 0 0 1px #05040a, 0 44px 80px -34px #000, 0 0 70px -26px rgba(var(--neon), 0.55); }
+.phone-screen { position: relative; }
+.pixel-hover { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; filter: drop-shadow(0 0 3px rgba(var(--neon, 255, 96, 206), 0.9)); }
+/* selection box with eight handles: faint corners at rest, the full box on hover */
+.handles { position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, 0); transition: border-color 0.6s ease; pointer-events: none; }
+.handles i { position: absolute; width: 7px; height: 7px; border: 1px solid #fff; background: #07060b; translate: -50% -50%; opacity: 0; transition: opacity 0.5s ease; }
+.handles i:nth-child(1) { left: 0; top: 0; } .handles i:nth-child(2) { left: 50%; top: 0; } .handles i:nth-child(3) { left: 100%; top: 0; }
+.handles i:nth-child(4) { left: 100%; top: 50%; } .handles i:nth-child(5) { left: 100%; top: 100%; } .handles i:nth-child(6) { left: 50%; top: 100%; }
+.handles i:nth-child(7) { left: 0; top: 100%; } .handles i:nth-child(8) { left: 0; top: 50%; }
+.handles i:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(7)) { opacity: 0.45; }
+.specimen-link.is-active .handles { border-color: rgba(255, 255, 255, 0.75); }
+.specimen-link.is-active .handles i { opacity: 1; }
+/* small interface details */
+.specimen-tag, .specimen-coords { position: absolute; z-index: 1; font-family: var(--font-pixel), monospace; font-size: 1rem; line-height: 1.5; letter-spacing: 0.06em; color: rgba(243, 236, 244, 0.72); }
+.specimen-tag { left: 0; top: 4px; }
+.specimen-coords { right: 0; bottom: 8px; text-align: right; color: rgba(var(--neon), 0.85); text-shadow: 0 0 8px rgba(var(--neon), 0.5); opacity: 0; transition: opacity 0.5s ease; white-space: pre; }
+.specimen-link.is-active .specimen-coords { opacity: 1; }
+.specimen-name { position: absolute; right: -6px; top: 50%; writing-mode: vertical-rl; translate: 0 -50%; font-family: var(--font-pixel), monospace; font-size: clamp(1.2rem, 1.6vw, 1.6rem); letter-spacing: 0.32em; text-transform: uppercase; white-space: nowrap; color: rgba(255, 220, 245, 0.9); text-shadow: 0 0 10px rgba(var(--neon), 0.9), 0 0 22px rgba(var(--neon), 0.5); opacity: 0.55; transition: opacity 0.6s ease; max-height: 92%; overflow: hidden; }
+.specimen-link.is-active .specimen-name { opacity: 1; }
+.specimen-text { display: grid; justify-items: start; gap: 10px; padding: 0 4px; }
+.specimen-meta { margin: 0; font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.1em; color: rgba(var(--neon), 0.85); }
+.specimen-text h3 { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(1.7rem, 2.5vw, 2.3rem); font-weight: 400; line-height: 1.1; color: var(--title); }
+.specimen-text > p:not(.specimen-meta) { margin: 0; max-width: 46ch; color: var(--soft); line-height: 1.6; }
+.specimen-cta { margin-top: 4px; font-family: var(--font-pixel), monospace; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); transition: color 0.3s, letter-spacing 0.4s ease; }
+.specimen-link.is-active .specimen-cta { color: #fff; letter-spacing: 0.12em; text-shadow: 0 0 10px rgba(var(--neon), 0.7); }
+@media (max-width: 860px) {
+  .gallery-list { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .specimen-stage { min-height: 420px; }
+  .specimen-name { display: none; }
+  .specimen-stage { padding-top: 56px; }
+  .specimen-tag { top: 0; }
+  .archive-star.s2 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .specimen-stage::before, .handles, .handles i, .specimen-coords, .specimen-name, .specimen-cta { transition: none; } .pixel-hover { display: none; } }
 
 /* Case study hero for web apps: the phone stands on its own */
 .case-hero.is-phone { display: grid; place-items: center; padding: clamp(18px, 3vw, 34px) 0; border: 0; background: radial-gradient(55% 60% at 50% 50%, hsl(var(--hue) 40% 28% / 0.8), transparent 72%); box-shadow: none; overflow: visible; }
+/* the way back, again at the end of a project page */
+.case-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: clamp(40px, 8vh, 80px) var(--gutter) clamp(60px, 10vh, 110px); }
+/* The 3D pack never catches clicks (the drag area above it does): it hangs over the
+   Open pack button, and the 3D library sets pointer-events on it inline. */
+.pack-canvas, .pack-canvas * { pointer-events: none !important; }
+.star-canvas, .star-canvas * { pointer-events: none !important; }

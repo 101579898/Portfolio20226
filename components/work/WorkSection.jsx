@@ -92,8 +92,10 @@ export default function WorkSection() {
 
     // Coming back: show the same cards, at the same place.
     const saved = store.get("packPull");
-    const focus = store.get("packFocus"); // set by a project page opened from a link
+    const asked = store.get("packFocus"); // set by a project page opened from a link
     store.set("packFocus", null);
+    // Only a card that is in this pack opens it on the way back (not a Gallery project).
+    const focus = deck.some((c) => c.id === asked) ? asked : null;
     const valid = saved?.length === total && saved.every((s) => deck.some((c) => c.id === s.id));
     if (valid || focus) {
       const p = valid ? saved : rollPull(deck);

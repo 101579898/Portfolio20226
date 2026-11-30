@@ -12,7 +12,12 @@ export const profile = {
   school: "George Brown College",
   status: "Open to work",
   seeking: "I'm looking for a junior or internship-level Experience / Interaction Design role.",
-  bio: "I'm an Interaction Design student at George Brown College. I'm exploring the intersection of UX and front-end development, learning CSS and JavaScript while building prototypes that are clear, accessible, and friendly to real people. I'm also into visual design and love creating visuals that support the story a product is trying to tell.",
+  bio: "I’m a 3rd year Interaction Design student at George Brown who wants to build interactive experiences. I'm passionate about creating digital experiences to uplift others. I believe design should be accessible to everyone, even though it isn’t understood the same way by everyone.",
+  // Opens from the About page, under the bio.
+  story: "That passion grew from supporting a close friend through her mobility progress, and I see it now at work (retail), where I help people build routines and we learn together. I want to bring that same mindset to creating interactive experiences that educate and support people of all abilities.",
+  // Your resume: put the PDF in public/ and write its path, e.g. "/Kiara-Gonzalez-Layne-Resume.pdf".
+  // The "Open my resume" button only shows once this is set.
+  resume: "",
   // Put a photo in public/img/ and write its path here, e.g. "/img/kiara.jpg".
   photo: "/img/kiara.webp",
   photoAlt: "Kiara's picture: a pixel-art kitten inside a glowing star",
@@ -233,6 +238,7 @@ export const projects = [
   },
   {
     slug: "rehab-hci-home",
+    short: "Rehab HCI",
     section: "gallery",
     art: "/work/rehab-hci-art.webp",
     title: "Rehabilitation HCI Systems for Home Use",
@@ -244,12 +250,23 @@ export const projects = [
     objectiveTitle: "The goal",
     objective:
       "Help rehab centres reduce waitlists and travel barriers by supporting at-home therapy that is safe, motivating, and easy for patients to use, and make sure it is tested in real conditions before rollout.",
-    results: [
-      "Researched how HCI and movement-based systems are used in rehab, including evidence that video-game-style exercises improve motivation and outcomes.",
-      "Analyzed the BDRehab case: a home PC and Kinect camera with nothing to wear, where the therapist sets how strict the posture checks are and receives attempts, errors, and time data to adjust the exercise remotely.",
-      "Identified the risk that clinic-tested results may not hold in real homes, which have clutter, different lighting, pets, and family.",
-      "Recommended testing with five real patients and a therapist present, followed by a small pilot, before any full rollout.",
+    processTitle: "The research",
+    process: [
+      {
+        title: "How HCI is used in rehab",
+        text: "Researched how HCI and movement-based systems are used in rehab, including evidence that video-game-style exercises improve motivation and outcomes.",
+      },
+      {
+        title: "The BDRehab case",
+        text: "Analyzed the BDRehab case: a home PC and Kinect camera with nothing to wear, where the therapist sets how strict the posture checks are and receives attempts, errors, and time data to adjust the exercise remotely.",
+      },
+      {
+        title: "The risk",
+        text: "Identified the risk that clinic-tested results may not hold in real homes, which have clutter, different lighting, pets, and family.",
+      },
     ],
+    outcome:
+      "Recommended testing with five real patients and a therapist present, followed by a small pilot, before any full rollout.",
     image: "/work/rehab-hci.webp",
     alt: "Illustration on a phone of a patient and a therapist shaking hands",
     hue: 210,
