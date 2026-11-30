@@ -1,5 +1,7 @@
-// A project's own page (for shared links). The case study itself is the same
-// component the card opens into. One page is generated per project in data/site.js.
+// A project's own page. Gallery projects open here when clicked; Working On cards open
+// the same case study as an overlay, and link here for sharing. One page is generated per
+// project in data/site.js. "Next project" stays within the same section (Gallery or
+// Working On), and the way back returns to that section.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/work/CaseStudy";
@@ -20,21 +22,29 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
-  const index = projects.findIndex((p) => p.slug === slug);
-  if (index < 0) notFound();
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
+  const working = project.section === "working";
+  const group = projects.filter((p) => (p.section === "working") === working);
+  const next = group[(group.indexOf(project) + 1) % group.length];
+  const back = working ? { href: "/#working-on", label: "Back to working on" } : { href: "/#work", label: "Back to the gallery" };
 
   return (
     <div className="case-page" style={{ "--hue": project.hue }}>
       <RememberCard slug={slug} />
       <nav className="case-bar" aria-label="Project navigation">
-        <Link className="btn" href={project.section === "working" ? "/#working-on" : "/#work"}><span aria-hidden="true">←</span> {project.section === "working" ? "Back to working on" : "Back to work"}</Link>
+        <Link className="btn" href={back.href}><span aria-hidden="true">←</span> {back.label}</Link>
         {next.slug !== slug ? (
           <Link className="btn ghost" href={`/work/${next.slug}/`}>Next project <span aria-hidden="true">→</span></Link>
         ) : null}
       </nav>
       <CaseStudy project={project} titleId="case-title" />
+      <nav className="case-end" aria-label="After this project">
+        <Link className="btn" href={back.href}><span aria-hidden="true">←</span> {back.label}</Link>
+        {next.slug !== slug ? (
+          <Link className="btn ghost" href={`/work/${next.slug}/`}>Next: {next.title} <span aria-hidden="true">→</span></Link>
+        ) : null}
+      </nav>
     </div>
   );
 }
