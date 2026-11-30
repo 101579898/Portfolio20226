@@ -1,0 +1,32 @@
+/* GENERATED from every @media (prefers-reduced-motion: reduce) block in the other
+   stylesheets, so static mode (html[data-static="on"]) gets the same calm version.
+   Regenerate after changing those blocks: node digi-space-tools/calm-css.js */
+
+html[data-static="on"] { scroll-behavior: auto; }
+html[data-static="on"] .boot-blink, html[data-static="on"] .boot-title, html[data-static="on"] .boot-parts li span, html[data-static="on"] .boot-bar::after, html[data-static="on"] .boot-bar.is-tuning span { animation: none !important; }
+html[data-static="on"] .boot-bar span { transition: none; }
+html[data-static="on"] .journey { height: 100vh; height: 100svh; }
+html[data-static="on"] .journey-text { display: none; }
+html[data-static="on"] .reveal { opacity: 1; transform: none; transition: none; }
+html[data-static="on"] .pal-bob, html[data-static="on"] .pal-eye, html[data-static="on"] .scroll-dot, html[data-static="on"] .pal-say { animation: none; }
+html[data-static="on"].boot-fade :is(.nav, .pal, .static-switch, .star-rail) { animation: none; }
+html[data-static="on"] .boot, html[data-static="on"] .boot-tv, html[data-static="on"] .boot-run, html[data-static="on"] .boot-start { transition: none; }
+html[data-static="on"] .record, html[data-static="on"] .cosmos-obj img, html[data-static="on"] .transmission, html[data-static="on"] .transmission-disc, html[data-static="on"] .transmission-caret { animation: none !important; }
+html[data-static="on"] .journey { height: 100svh; }
+html[data-static="on"] .star-rail-mover, html[data-static="on"] .xp-row { transition: none; }
+html[data-static="on"] .win-bar::after, html[data-static="on"] .kiwi-aura, html[data-static="on"] .pal-bob, html[data-static="on"] .pal-bits i { animation: none; }
+html[data-static="on"] .pal-bits { opacity: 0.6; }
+html[data-static="on"] .reveal.display { text-shadow: none; transition: none; }
+html[data-static="on"] .pack-stage::after { transition: opacity 0.4s; scale: 1; }
+html[data-static="on"] .pack-stage.is-lit:is(.is-sealed, .is-interacting)::after, html[data-static="on"] .pack-stage.is-calling::after { animation: none; }
+html[data-static="on"] .pack-stage.is-calling :is(.pack-canvas, .flat-pack) { animation: none; }
+html[data-static="on"] .card3d-inner, html[data-static="on"] .pull, html[data-static="on"] .collection-item, html[data-static="on"] .progress svg { transition: none; }
+html[data-static="on"] .zoom, html[data-static="on"] .pull-new, html[data-static="on"] .pull-rare { animation: none; }
+html[data-static="on"] .exhibit, html[data-static="on"] .exhibit-stage .phone, html[data-static="on"] .exhibit-art { transition: none; }
+html[data-static="on"] .exhibit:hover, html[data-static="on"] .exhibit:focus-within, html[data-static="on"] .exhibit:hover .exhibit-stage .phone, html[data-static="on"] .exhibit:hover .exhibit-art { translate: none; rotate: none; }
+html[data-static="on"] .pal, html[data-static="on"] .static-switch { transition: opacity 0.2s; }
+html[data-static="on"].floaters-away :is(.pal, .static-switch) { translate: none; }
+html[data-static="on"] .tv, html[data-static="on"] .scanlines { transition: none; }
+html[data-static="on"] .tv-snow { animation: none; }
+html[data-static="on"] .tv-roll, html[data-static="on"] .tv-burst { display: none !important; }
+html[data-static="on"].boot-fade .tv { animation: none; }

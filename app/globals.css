@@ -215,7 +215,7 @@ button { font: inherit; color: inherit; }
 .nav-status span { padding: 2px 6px; background: var(--ice); color: var(--bg); font-weight: 600; }
 
 @media (max-width: 820px) {
-  .nav-status, .nav-n, .nav-brand-extra { display: none; }
+  .nav-status, .nav-n, .nav-brand-extra, .nav-wide { display: none; }
   .nav { font-size: 0.7rem; letter-spacing: 0.05em; }
 }
 
@@ -684,3 +684,5 @@ html.boot-fade .boot { opacity: 0; pointer-events: none; }
   .boot, .boot-tv, .boot-run, .boot-start { transition: none; }
 }
 
+/* "Working on" stays in the menu on wide screens only; phones have less room */
+@media (max-width: 1180px) { .nav a.nav-wide { display: none; } }

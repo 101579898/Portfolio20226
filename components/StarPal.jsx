@@ -14,6 +14,7 @@ const tapLines = ["Wheee!", "Again, again!", "So dizzy…", "Stardust everywhere
 const sectionLines = {
   about: "That's Kiara! She made me.",
   skills: "Look at those stats go!",
+  work: "Kiara's best work, right up front!",
   music: "A playlist called " + music.title + "?" + (music.title === profile.starName ? " That's me!" : ""),
   contact: "Say hi to her, she's nice.",
 };

@@ -2,6 +2,7 @@
 // Used both when a card opens into a project and on the project's own page.
 // Any part with no content is left out.
 import { asset } from "@/lib/asset";
+import PhoneFrame from "../PhoneFrame";
 
 const url = (href) => (/^https?:/.test(href) ? href : asset(href));
 const id = (p, s) => `${p.slug}-${s}`;
@@ -29,8 +30,8 @@ export default function CaseStudy({ project: p, titleId }) {
       </header>
 
       <div className="case-scene">
-        <figure className="case-hero" data-hero>
-          <img src={asset(p.image)} alt={p.alt || ""} />
+        <figure className={`case-hero ${p.screen ? "is-phone" : ""}`} data-hero>
+          {p.screen ? <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(200px, 22vw, 290px)" lazy={false} /> : <img src={asset(p.art || p.image)} alt={p.alt || ""} />}
         </figure>
         <div className="case-side left">
           {p.role ? (

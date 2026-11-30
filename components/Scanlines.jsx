@@ -1,10 +1,16 @@
 "use client";
 
-// The little switch in the corner. On: the site is seen through an old digital TV
-// (fine lines, light static, a soft roll, colour edges and a thin screen border).
-// Off: clean. It starts on, and the choice is remembered on this device.
-// The look itself is in app/tv.css.
+// The STATIC switch in the corner, and the TV look of normal mode.
+//   Static mode OFF (the default): the full animated site, seen through an old digital TV
+//   (fine lines, light static, a soft roll, colour edges and a thin screen border).
+//   Static mode ON: calm. Motion stops or becomes simple fades, and the TV look goes away,
+//   for anyone who finds the movement too much. Devices set to reduce motion start in it.
+// The choice is remembered on this device. Switching reloads the page in place, so every
+// part of the site (3D star, smooth scrolling, cards) starts cleanly in the new mode.
+// Styles: app/tv.css (the TV look) and app/calm.css (static mode).
 import { useEffect, useRef, useState } from "react";
+
+const SECTIONS = ["intro", "about", "work", "working-on", "music", "contact"];
 
 // A square of TV snow, drawn once.
 function snow() {
@@ -25,23 +31,51 @@ function snow() {
 
 export default function Scanlines() {
   const tv = useRef(null);
-  const [on, setOn] = useState(true);
+  const [calm, setCalm] = useState(false);
   const [burst, setBurst] = useState(0);
+  const [busy, setBusy] = useState(false);
 
-  // layout.jsx has already put the remembered choice on <html>, before the first paint.
+  // layout.jsx has already set the mode on <html>, before the first paint.
   useEffect(() => {
-    setOn(document.documentElement.dataset.static !== "off");
+    setCalm(document.documentElement.dataset.static === "on");
     tv.current.style.setProperty("--snow", snow());
+    // Back from a switch: return to the same place, and play the TV coming on.
+    try {
+      const back = JSON.parse(sessionStorage.getItem("static-return") || "null");
+      sessionStorage.removeItem("static-return");
+      if (back) {
+        const el = document.getElementById(back.id);
+        const to = () => el && back.id !== "intro" && window.scrollTo(0, el.getBoundingClientRect().top + scrollY - back.top);
+        to();
+        setTimeout(to, 350);
+        setTimeout(to, 900);
+        if (back.tv) setBurst(1);
+      }
+    } catch {}
   }, []);
 
   function toggle() {
-    const next = document.documentElement.dataset.static === "off";
-    setOn(next);
-    document.documentElement.dataset.static = next ? "on" : "off";
-    if (next) setBurst((n) => n + 1);
+    if (busy) return;
+    const next = !calm;
+    setBusy(true);
     try {
-      localStorage.setItem("static", next ? "on" : "off");
+      localStorage.setItem("static-mode", next ? "on" : "off");
+      // Remember which chapter is on screen, so the page comes back to it.
+      let id = "intro";
+      let top = 0;
+      for (const s of SECTIONS) {
+        const el = document.getElementById(s);
+        if (!el) continue;
+        const t = el.getBoundingClientRect().top;
+        if (t <= innerHeight * 0.35) {
+          id = s;
+          top = t;
+        }
+      }
+      sessionStorage.setItem("static-return", JSON.stringify({ id, top, tv: !next }));
     } catch {}
+    document.documentElement.classList.add("static-switching");
+    setTimeout(() => location.reload(), 180);
   }
 
   return (
@@ -59,8 +93,14 @@ export default function Scanlines() {
           </span>
         ) : null}
       </div>
-      <button className={`static-switch ${on ? "" : "off"}`} onClick={toggle} aria-pressed={on}>
-        <span className="static-word">STATIC</span> <span className="slot"><span className="knob" /></span>
+      <button
+        className={`static-switch ${calm ? "" : "off"}`}
+        onClick={toggle}
+        aria-pressed={calm}
+        aria-label="Static mode: less motion"
+        title={calm ? "Static mode is on: less motion. Switch off for the full animated site." : "Static mode: switch on for less motion"}
+      >
+        <span className="static-word" aria-hidden="true">STATIC</span> <span className="slot" aria-hidden="true"><span className="knob" /></span>
       </button>
     </>
   );

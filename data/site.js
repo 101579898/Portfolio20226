@@ -92,9 +92,15 @@ export const music = {
 //   results  a list of what you did (shown as "What I did")
 //   image    the main picture (public/work/...)       links     { label, href }
 //   hue      0-360, the tint of the card
+//   section  "gallery" (shown straight away in the Gallery) or "working" (a card in the
+//            Working On pack)
+//   screen   a phone-sized screenshot: the project is shown inside a phone (web apps)
+//   art      the picture for the Gallery, if it should differ from image
 export const projects = [
   {
     slug: "cafe-finder",
+    section: "gallery",
+    screen: "/work/cafe-finder-phone.webp",
     title: "Cafe Finder",
     type: "UX / UI + Code",
     year: "2025",
@@ -177,6 +183,7 @@ export const projects = [
   // Placeholders from Kiara's project slides (school projects); fuller case studies to come.
   {
     slug: "ar-cultural-salon",
+    section: "working",
     title: "Educational AR Cultural Salon",
     type: "AR / XR concept",
     year: "GBC",
@@ -198,55 +205,36 @@ export const projects = [
     hue: 345,
   },
   {
-    slug: "bennys-aac-redesign",
-    title: "Benny's AAC Redesign",
-    type: "Accessibility redesign",
+    slug: "music-player",
+    section: "working",
+    title: "Music Player",
+    type: "Web app / Code",
     year: "2026",
-    role: "Team project with Doyun and Julia, for Physical Interfaces",
-    summary: "A redesign of an AAC communication board for head-switch users, focused on usability, clarity and error prevention.",
+    tools: ["HTML", "CSS", "JavaScript", "Tone.js"],
+    summary: "A playable album that runs in the browser: a vinyl, a playlist and player controls, built with the Tone.js Web Audio framework.",
     intro:
-      "A redesign of the Foundation board in Benny's Access Hub, an AAC (Augmentative and Alternative Communication) system. It's built for Benny, who uses AAC daily, and the caregivers who support them, and it works with a head switch: move left to scan, right to select.",
+      "A playable album built with Tone.js, a Web Audio framework for creating interactive music in the browser. I found Tone.js while looking at previous student examples and wanted to see what a different approach could do, so I turned it into an album you can play right on the page.",
     objectiveTitle: "The goal",
-    objective:
-      "Make the system more intuitive and less physically and mentally demanding, so users can communicate more independently. The redesign focused on usability, clarity, and error prevention.",
+    objective: "Explore Tone.js and see what I could make with it: an album that plays live in the browser, with the feel of a real record player.",
     results: [
-      "Researched the problem: existing AAC interfaces can be inefficient, hard to use, and not suited to individual users' needs.",
-      "Redesigned the phrase board with clearer categories (Core Phrases, Needs & Wants, Feelings, People, Actions, Places) and consistent navigation.",
+      "Built a player with play, pause, previous and next controls, and a playlist you can pick tracks from.",
+      "Loaded each track into Tone.js and kept the vinyl, song title, artist and description in sync with what is playing.",
+      "Added a progress bar with elapsed and total time that you can click to jump through a track.",
+      "Designed the layout around a vinyl record and a clean playlist, in a bold black-and-white style.",
     ],
-    process: [
-      {
-        title: "The problem",
-        text: "Existing alternative communication systems can be unaccommodating, difficult to use, and require high mental or physical demand. Many interfaces are inefficient and aren't suited to users' needs.",
-        image: "/work/benny/problem.webp",
-        alt: "The redesigned phrase board, with an illustrated caregiver and an AAC user in a wheelchair",
-      },
-      {
-        title: "To empower",
-        text: "We targeted individuals and caregivers who rely on AAC tools daily. The goal is to make systems intuitive and effective, supporting user independence for a higher quality of life.",
-      },
-      {
-        title: "Design focus",
-        text: "Using Benny's Access Hub as the foundation, we redesigned the phrase board, improving usability, clarity and error prevention.",
-        image: "/work/benny/design-focus.webp",
-        alt: "The phrase board with Questions and Time open, showing who, what, when, where and why around it",
-      },
-      {
-        title: "Try it yourself",
-        text: "Using the head switch, move your head left to scan (or press space) and right to select (or press return), then use the device to build phrases and communicate.",
-      },
+    screen: "/work/music-player-phone.webp",
+    image: "/work/music-player-phone.webp",
+    alt: "The Music Player: a vinyl record, the song playing, controls and a playlist of three tracks",
+    links: [
+      { label: "Open the player", href: "https://101579898.github.io/Assignment2/" },
+      { label: "See the code", href: "https://github.com/101579898/Assignment2" },
     ],
-    galleryTitle: "The posters",
-    gallery: [
-      { src: "/work/benny/poster-cover.webp", alt: "Poster: Benny's Redesign cover, with the original AAC boards on tablets" },
-      { src: "/work/benny/poster-info.webp", alt: "Poster: what AAC systems are, our changes, and how it works" },
-      { src: "/work/benny/poster-process.webp", alt: "Poster: redesigning for better communication, from the problem to trying it yourself" },
-    ],
-    image: "/work/bennys-aac.webp",
-    alt: "Cover of the Benny's Redesign project, with the old and new AAC phrase boards on tablets",
-    hue: 200,
+    hue: 280,
   },
   {
     slug: "rehab-hci-home",
+    section: "gallery",
+    art: "/work/rehab-hci-art.webp",
     title: "Rehabilitation HCI Systems for Home Use",
     type: "HCI research",
     year: "GBC",

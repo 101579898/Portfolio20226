@@ -1,15 +1,15 @@
 /* ─────────────────────────────────────────────────────────────
-   TV MODE: what the STATIC switch in the corner turns on.
+   TV MODE: the screen look in normal mode. Static mode (the STATIC switch) turns it off.
    Everything here only moves transforms and opacity, sits above the
    page and never takes a click. Off means none of it is shown.
    ───────────────────────────────────────────────────────────── */
 
 /* The boot screen keeps its own simple scanlines; TV mode starts once it has gone. */
 .scanlines { transition: opacity 0.8s; }
-html[data-booted]:not(.boot-hold) .scanlines, html:not(:has(.boot)) .scanlines, html[data-static="off"] .scanlines { opacity: 0; }
+html[data-booted]:not(.boot-hold) .scanlines, html:not(:has(.boot)) .scanlines, html[data-static="on"] .scanlines { opacity: 0; }
 
 .tv { position: fixed; inset: 0; z-index: 300; overflow: hidden; pointer-events: none; transition: opacity 0.35s; }
-html[data-static="off"] .tv { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+html[data-static="on"] .tv { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
 /* a hair above nothing, so it is already drawn when the boot screen lifts */
 html:not([data-booted]):has(.boot) .tv, html.boot-hold .tv { opacity: 0.01; transition: none; }
 html.boot-fade .tv { animation: surface 1.6s ease 0.6s backwards; }
@@ -58,7 +58,7 @@ html.boot-fade .tv { animation: surface 1.6s ease 0.6s backwards; }
   box-shadow: 0 0 0 1px rgba(10, 8, 18, 0.9), inset 0 0 0 1px rgba(226, 222, 255, 0.16), inset 0 0 44px rgba(4, 3, 8, 0.5);
 }
 .tv::before { content: ""; position: absolute; inset: 0; border-radius: 26px; box-shadow: 0 0 0 40px #07060b; }
-html[data-static="on"] .static-switch { left: 22px; bottom: 20px; }
+html[data-static="off"] .static-switch { left: 22px; bottom: 20px; }
 
 /* Switching on: one short burst of snow, a bright line opening, a channel number */
 .tv-burst { inset: 0; }
@@ -70,14 +70,14 @@ html[data-static="on"] .static-switch { left: 22px; bottom: 20px; }
 @keyframes tvOsd { 0%, 12% { opacity: 0; } 16%, 80% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Colour edges and a soft glow, on big titles and the sky only. Small text stays sharp. */
-html[data-static="on"] :is(.reveal.display.is-in, .profile-story .reveal.display.is-in, .journey-text) { text-shadow: -1.5px 0 rgba(255, 84, 140, 0.5), 1.5px 0 rgba(84, 130, 255, 0.6), 0 0 26px rgba(170, 160, 255, 0.34), 0 2px 30px rgba(7, 6, 11, 0.6); }
-html[data-static="on"] .hero-welcome { text-shadow: -1.2px 0 rgba(255, 84, 140, 0.5), 1.2px 0 rgba(84, 130, 255, 0.6), 0 0 22px rgba(170, 160, 255, 0.3); }
+html[data-static="off"] :is(.reveal.display.is-in, .profile-story .reveal.display.is-in, .journey-text) { text-shadow: -1.5px 0 rgba(255, 84, 140, 0.5), 1.5px 0 rgba(84, 130, 255, 0.6), 0 0 26px rgba(170, 160, 255, 0.34), 0 2px 30px rgba(7, 6, 11, 0.6); }
+html[data-static="off"] .hero-welcome { text-shadow: -1.2px 0 rgba(255, 84, 140, 0.5), 1.2px 0 rgba(84, 130, 255, 0.6), 0 0 22px rgba(170, 160, 255, 0.3); }
 @media (min-width: 701px) {
-  html[data-static="on"] .hero-script { filter: drop-shadow(-1.6px 0 0 rgba(255, 84, 140, 0.4)) drop-shadow(1.8px 0 0 rgba(84, 130, 255, 0.5)) drop-shadow(0 6px 22px rgba(7, 6, 11, 0.8)) drop-shadow(0 0 30px rgba(150, 140, 240, 0.5)); }
+  html[data-static="off"] .hero-script { filter: drop-shadow(-1.6px 0 0 rgba(255, 84, 140, 0.4)) drop-shadow(1.8px 0 0 rgba(84, 130, 255, 0.5)) drop-shadow(0 6px 22px rgba(7, 6, 11, 0.8)) drop-shadow(0 0 30px rgba(150, 140, 240, 0.5)); }
 }
 
 /* The snow and lines replace the old dots and grain */
-html[data-static="on"] .cosmos-grain { display: none; }
+html[data-static="off"] .cosmos-grain { display: none; }
 .cosmos-dither { opacity: 0.45; }
 
 /* Phones: out of the way while scrolling down */
@@ -90,7 +90,7 @@ html.floaters-away :is(.pal, .static-switch) { translate: 0 140%; opacity: 0; po
   .tv-frame { --b: 4px; border-radius: 18px; }
   .tv::before { border-radius: 18px; }
   .tv-frame-glass { inset: 4px; border-radius: 15px; }
-  html[data-static="on"] .static-switch { left: 14px; bottom: 14px; }
+  html[data-static="off"] .static-switch { left: 14px; bottom: 14px; }
   .tv-snow { opacity: 0.045; animation-duration: 1.6s; }
   .tv-roll { display: none; }
 }
@@ -100,3 +100,6 @@ html.floaters-away :is(.pal, .static-switch) { translate: 0 140%; opacity: 0; po
   .tv-roll, .tv-burst { display: none !important; }
   html.boot-fade .tv { animation: none; }
 }
+
+/* The moment the switch is flipped, the screen dims before the page restarts in the new mode */
+html.static-switching body { transition: opacity 0.18s; opacity: 0.25; }

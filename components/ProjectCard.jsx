@@ -11,6 +11,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import PixelArt from "./PixelArt";
 import KiwiArt from "./KiwiArt";
+import PhoneFrame from "./PhoneFrame";
 import { asset } from "@/lib/asset";
 import { RARITY_LABEL } from "@/lib/deck";
 import { cardBack } from "@/lib/cardback";
@@ -32,6 +33,13 @@ function CardArt({ card }) {
     return (
       <div className="card-art-empty card-art-star" aria-hidden="true">
         <KiwiArt className="is-happy-art" />
+      </div>
+    );
+  }
+  if (card.screen) {
+    return (
+      <div className="card-art-phone" aria-hidden="true">
+        <PhoneFrame src={card.screen} size="34%" lazy={false} />
       </div>
     );
   }
@@ -135,8 +143,8 @@ export default function ProjectCard({
     el.style.setProperty("--my", `${y * 100}%`);
     el.classList.toggle("is-tilting", tilt && !flipped);
     if (tilt && e.pointerType === "mouse") {
-      el.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
-      el.style.setProperty("--rx", `${(0.5 - y) * 22}deg`);
+      el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+      el.style.setProperty("--rx", `${(0.5 - y) * 12}deg`);
     }
   }
 
