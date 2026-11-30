@@ -379,7 +379,7 @@ body::before { display: none; }
 .cosmos-grain, .cosmos-dither { position: absolute; inset: 0; }
 .cosmos-grain { background: url("./fx/grain.png"); }
 .cosmos-dither { opacity: 0.8; background: url("./fx/dither.png"); image-rendering: pixelated; }
-html[data-static="on"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
+html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 
 /* Headings lock on like a signal: colour fringes close up once, then one clean colour */
 .reveal.display { transition: opacity 1.4s var(--ease), transform 1.4s var(--ease), text-shadow 1.4s var(--ease); text-shadow: -5px 0 rgba(111, 114, 255, 0.75), 5px 0 rgba(220, 120, 170, 0.6); }

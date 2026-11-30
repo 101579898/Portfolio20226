@@ -3,7 +3,6 @@ import "./globals.css";
 import "./digispace.css";
 import "./work.css";
 import "./tv.css";
-import "./calm.css";
 import Cosmos from "@/components/Cosmos";
 import SmoothScroll from "@/components/SmoothScroll";
 import StarRail from "@/components/StarRail";
@@ -28,10 +27,8 @@ const message = Pixelify_Sans({ subsets: ["latin"], weight: "400", variable: "--
 const pixel = VT323({ subsets: ["latin"], weight: "400", variable: "--font-pixel", display: "swap" });
 
 // Runs before the page paints: skip the boot screen if it was seen this session, and
-// set static mode (the STATIC switch). Static mode is off unless the visitor turned it on,
-// or their device asks for reduced motion. When it is on, every reduced-motion check
-// in the code says yes, so the whole site uses its calm version.
-const bootCheck = `try{if(sessionStorage.getItem("booted"))document.documentElement.dataset.booted="1"}catch(e){}var calm=false;try{var m=localStorage.getItem("static-mode");calm=m?m==="on":window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}document.documentElement.dataset.static=calm?"on":"off";if(calm){var mm=window.matchMedia.bind(window);window.matchMedia=function(q){if(String(q).indexOf("prefers-reduced-motion")<0)return mm(q);var on=String(q).split(" ").join("").indexOf(":reduce")>=0;return{matches:on,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}}`;
+// set the STATIC switch (the TV static look; off unless the visitor turned it on).
+const bootCheck = `try{if(sessionStorage.getItem("booted"))document.documentElement.dataset.booted="1"}catch(e){}var st="off";try{if(localStorage.getItem("static-mode")==="on")st="on"}catch(e){}document.documentElement.dataset.static=st;`;
 
 export const metadata = {
   title: `${profile.name} — ${profile.role}`,
