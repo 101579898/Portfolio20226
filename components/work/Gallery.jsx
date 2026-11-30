@@ -54,12 +54,16 @@ function Specimen({ p, n }) {
     if (!active) setFrom({ x, y });
   }
 
+  // Every preview is the same square: a web app stands in a phone on a lit backdrop;
+  // anything else fills the square.
   const picture = p.screen ? (
-    <PhoneFrame src={p.screen} size="clamp(200px, 18vw, 250px)">
-      <PixelHover src={p.screen} active={active} from={from} />
-    </PhoneFrame>
+    <div className="tile-phone">
+      <PhoneFrame src={p.screen}>
+        <PixelHover src={p.screen} active={active} from={from} />
+      </PhoneFrame>
+    </div>
   ) : (
-    <div className="specimen-art">
+    <div className="tile-art">
       <img src={asset(p.art || p.image)} alt="" loading="lazy" draggable="false" />
       <PixelHover src={p.art || p.image} active={active} from={from} />
     </div>
@@ -86,20 +90,17 @@ function Specimen({ p, n }) {
         }}
         onBlur={() => setActive(false)}
       >
-        <div className="specimen-stage" aria-hidden="true">
-          <span className="specimen-tag">Specimen {pad(n + 1)}<br />{p.type}</span>
-          <span className="specimen-coords">{coords}<br />Z: {pad(n + 1)}</span>
-          <div className="specimen-frame">
-            {picture}
-            <span className="handles">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</span>
-          </div>
-          <span className="specimen-name">{p.short || p.title}</span>
+        <div className="specimen-tile" aria-hidden="true">
+          {picture}
+          <span className="specimen-tag">Specimen {pad(n + 1)}</span>
+          <span className="specimen-coords">{coords}</span>
+          <span className="handles">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</span>
         </div>
         <div className="specimen-text">
-          <p className="specimen-meta">No. {pad(n + 1)} · {p.year}</p>
+          <p className="specimen-meta">{[p.year, p.type].filter(Boolean).join(" · ")}</p>
           <h3>{p.title}</h3>
           <p>{p.summary}</p>
-          <span className="specimen-cta">Open the project <span aria-hidden="true">→</span></span>
+          <span className="specimen-cta">View case study <span aria-hidden="true">↗</span></span>
         </div>
       </Link>
     </Reveal>
