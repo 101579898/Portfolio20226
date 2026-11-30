@@ -333,3 +333,29 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
    Open pack button, and the 3D library sets pointer-events on it inline. */
 .pack-canvas, .pack-canvas * { pointer-events: none !important; }
 .star-canvas, .star-canvas * { pointer-events: none !important; }
+
+/* ── Gallery previews: every project is the same square (like a post) ───────── */
+.gallery-list { gap: clamp(22px, 3vw, 44px); }
+.specimen-link { gap: 18px; }
+.specimen-tile { position: relative; aspect-ratio: 1; border-radius: 18px; container-type: size; isolation: isolate;
+  background: radial-gradient(70% 70% at 50% 45%, hsl(var(--hue) 46% 30% / 0.95), hsl(var(--hue) 40% 12%) 62%, #0b0912 100%);
+  box-shadow: 0 40px 80px -46px #000, inset 0 0 0 1px rgba(255, 255, 255, 0.08); transition: box-shadow 0.6s ease; }
+.specimen-link.is-active .specimen-tile { box-shadow: 0 40px 80px -46px #000, inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 70px -26px rgba(var(--neon), 0.6); }
+.tile-phone, .tile-art { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.tile-phone { display: grid; place-items: center; }
+.tile-phone .phone { --pw: 38cqw !important; transition: translate 0.6s var(--ease); }
+.specimen-link.is-active .tile-phone .phone { translate: 0 -2cqh; }
+.tile-art { background: #faf6ef; }
+.tile-art img { width: 100%; height: 100%; object-fit: cover; }
+/* the small interface details sit inside the square */
+.specimen-tile .specimen-tag { left: 16px; top: 14px; font-size: 0.95rem; color: rgba(243, 236, 244, 0.85); text-shadow: 0 0 8px rgba(7, 6, 11, 0.9); }
+.specimen-tile .specimen-coords { right: 16px; bottom: 12px; left: auto; top: auto; font-size: 0.95rem; text-shadow: 0 0 8px rgba(7, 6, 11, 0.9), 0 0 8px rgba(var(--neon), 0.5); }
+.tile-art ~ .specimen-tag, .tile-art ~ .specimen-coords { color: #8a2b6e; text-shadow: none; }
+.specimen-tile .handles { inset: -9px; border-radius: 4px; }
+.specimen-text { gap: 8px; }
+.specimen-meta { color: var(--muted); letter-spacing: 0.04em; }
+.specimen-cta { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+@media (max-width: 860px) { .specimen-tile { max-width: 520px; } }
+@media (prefers-reduced-motion: reduce) { .tile-phone .phone { transition: none; } .specimen-link.is-active .tile-phone .phone { translate: none; } }
+/* the squares sit a little smaller, so a preview and its title fit on one screen */
+@media (min-width: 861px) { .gallery-list { max-width: min(1000px, 100%); margin-inline: auto; } }
