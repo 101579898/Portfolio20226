@@ -9,8 +9,9 @@ const STOPS = [
   { id: "intro", n: "01", label: "Opening" },
   { id: "about", n: "02", label: "About" },
   { id: "work", n: "03", label: "Work" },
-  { id: "music", n: "04", label: "Music" },
-  { id: "contact", n: "05", label: "Contact" },
+  { id: "working-on", n: "04", label: "Working on" },
+  { id: "music", n: "05", label: "Music" },
+  { id: "contact", n: "06", label: "Contact" },
 ];
 
 export default function StarRail() {

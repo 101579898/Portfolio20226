@@ -5,8 +5,9 @@ const links = [
   { n: "02.", label: "About", href: "/#about" },
   { n: "↳", label: "Skills", href: "/#skills" },
   { n: "03.", label: "Work", href: "/#work" },
-  { n: "04.", label: "Music", href: "/#music" },
-  { n: "05.", label: "Contact", href: "/#contact" },
+  { n: "04.", label: "Working on", href: "/#working-on", wide: true },
+  { n: "05.", label: "Music", href: "/#music" },
+  { n: "06.", label: "Contact", href: "/#contact" },
 ];
 
 export default function Nav() {
@@ -17,7 +18,7 @@ export default function Nav() {
       </Link>
       <nav aria-label="Sections">
         {links.map((l) => (
-          <Link key={l.href} href={l.href}>
+          <Link key={l.href} href={l.href} className={l.wide ? "nav-wide" : undefined}>
             <span className="nav-n" aria-hidden="true">{l.n}</span>
             {l.label}
           </Link>

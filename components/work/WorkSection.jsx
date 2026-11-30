@@ -1,6 +1,6 @@
 "use client";
 
-// Chapter 03: the work pack. This file owns the state (see machine.js) and the
+// Chapter 04: Working On, the card pack (projects in progress, plus Kiwi). This file owns the state (see machine.js) and the
 // opening sequence. The pieces it arranges:
 //   PackScene  the 3D foil pack            FlatPack   the same pack without WebGL
 //   Collection the cards, one at a time    Spread     every card at once
@@ -333,13 +333,13 @@ export default function WorkSection() {
         : "";
 
   return (
-    <section className="chapter work" id="work" aria-labelledby="work-title">
+    <section className="chapter work" id="working-on" aria-labelledby="work-title">
       <div className="chapter-head">
-        <Decode text="Work / Card pack" />
-        <Decode text="Chapter 03" />
+        <Decode text="Work / Working on" />
+        <Decode text="Chapter 04" />
       </div>
       <Reveal as="h2" id="work-title" className="display center">
-        {showCards ? "The collection." : "Open the work pack."}
+        {showCards ? "Working on." : "Open what I'm working on."}
       </Reveal>
 
       <div

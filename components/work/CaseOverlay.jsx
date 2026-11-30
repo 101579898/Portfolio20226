@@ -126,7 +126,7 @@ export default function CaseOverlay({ project, hasNext, getCard, onClosed, onNex
         <div className="case-scroll" ref={scroller} data-lenis-prevent tabIndex={-1}>
           <div className="case-bar">
             <button className="btn" ref={back} onClick={() => history.back()}>
-              <span aria-hidden="true">←</span> Back to collection
+              <span aria-hidden="true">←</span> Back to the cards
             </button>
             {hasNext ? (
               <button className="btn ghost" onClick={() => !busy.current && onNext()}>

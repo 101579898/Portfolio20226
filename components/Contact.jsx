@@ -22,7 +22,7 @@ export default function Contact() {
     <section className="chapter contact" id="contact" aria-labelledby="contact-title">
       <Reveal className="chapter-head">
         <Decode text="Contact / Transmission" />
-        <Decode text="Chapter 05" />
+        <Decode text="Chapter 06" />
       </Reveal>
 
       <Reveal as="h2" id="contact-title" className="display huge">

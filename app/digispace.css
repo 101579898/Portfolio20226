@@ -37,7 +37,7 @@ body::before { display: none; }
 .cosmos-light { position: absolute; inset: -5%; opacity: 0; }
 .light-intro { background: radial-gradient(46% 52% at 82% 14%, rgba(220, 177, 194, 0.15), transparent 70%), radial-gradient(60% 60% at 18% 92%, rgba(53, 54, 156, 0.3), transparent 70%), radial-gradient(60% 50% at 70% 60%, rgba(63, 37, 72, 0.5), transparent 75%); }
 .light-about { background: radial-gradient(52% 60% at 92% 24%, rgba(124, 103, 158, 0.32), transparent 70%), radial-gradient(60% 60% at 6% 80%, rgba(53, 54, 156, 0.24), transparent 70%), radial-gradient(50% 50% at 40% 10%, rgba(63, 37, 72, 0.45), transparent 75%); }
-.light-work { background: radial-gradient(48% 52% at 50% 52%, rgba(53, 54, 156, 0.36), transparent 72%), radial-gradient(50% 50% at 90% 20%, rgba(220, 177, 194, 0.12), transparent 70%), radial-gradient(60% 50% at 8% 40%, rgba(63, 37, 72, 0.5), transparent 75%); }
+.light-work, .light-working-on { background: radial-gradient(48% 52% at 50% 52%, rgba(53, 54, 156, 0.36), transparent 72%), radial-gradient(50% 50% at 90% 20%, rgba(220, 177, 194, 0.12), transparent 70%), radial-gradient(60% 50% at 8% 40%, rgba(63, 37, 72, 0.5), transparent 75%); }
 .light-music { background: radial-gradient(70% 46% at 50% 50%, rgba(63, 37, 72, 0.6), transparent 72%), radial-gradient(40% 40% at 50% 46%, rgba(53, 54, 156, 0.3), transparent 70%); }
 .light-contact { background: radial-gradient(54% 60% at 80% 76%, rgba(220, 177, 194, 0.15), transparent 70%), radial-gradient(60% 60% at 16% 30%, rgba(53, 54, 156, 0.26), transparent 70%), radial-gradient(60% 50% at 50% 100%, rgba(63, 37, 72, 0.55), transparent 75%); }
 .light-else { background: radial-gradient(54% 60% at 82% 12%, rgba(124, 103, 158, 0.26), transparent 70%), radial-gradient(60% 60% at 10% 70%, rgba(53, 54, 156, 0.26), transparent 70%); }
@@ -379,7 +379,7 @@ body::before { display: none; }
 .cosmos-grain, .cosmos-dither { position: absolute; inset: 0; }
 .cosmos-grain { background: url("./fx/grain.png"); }
 .cosmos-dither { opacity: 0.8; background: url("./fx/dither.png"); image-rendering: pixelated; }
-html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
+html[data-static="on"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 
 /* Headings lock on like a signal: colour fringes close up once, then one clean colour */
 .reveal.display { transition: opacity 1.4s var(--ease), transform 1.4s var(--ease), text-shadow 1.4s var(--ease); text-shadow: -5px 0 rgba(111, 114, 255, 0.75), 5px 0 rgba(220, 120, 170, 0.6); }

@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }) {
     <div className="case-page" style={{ "--hue": project.hue }}>
       <RememberCard slug={slug} />
       <nav className="case-bar" aria-label="Project navigation">
-        <Link className="btn" href="/#work"><span aria-hidden="true">←</span> Back to collection</Link>
+        <Link className="btn" href={project.section === "working" ? "/#working-on" : "/#work"}><span aria-hidden="true">←</span> {project.section === "working" ? "Back to working on" : "Back to work"}</Link>
         {next.slug !== slug ? (
           <Link className="btn ghost" href={`/work/${next.slug}/`}>Next project <span aria-hidden="true">→</span></Link>
         ) : null}

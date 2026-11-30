@@ -1,6 +1,6 @@
 "use client";
 
-// Chapter 04: the playlist. A turntable drawn in CSS, driven by Spotify's official
+// Chapter 05: the playlist. A turntable drawn in CSS, driven by Spotify's official
 // player: its play button really plays, the record turns only while music plays,
 // and the ring shows the real position in the track. Skipping songs is done in the
 // Spotify panel itself, because Spotify does not offer that to web pages.
@@ -126,7 +126,7 @@ export default function Music() {
       <div className="chapter">
         <div className="chapter-head">
           <Decode text="Music / Playlist" />
-        <Decode text="Chapter 04" />
+        <Decode text="Chapter 05" />
         </div>
         <Reveal as="h2" id="music-title" className="display center">What I listen to.</Reveal>
 
