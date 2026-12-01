@@ -1,8 +1,10 @@
 // A project's case study, drawn entirely from its entry in data/site.js.
 // Used both when a card opens into a project and on the project's own page.
-// Any part with no content is left out.
+// Any part with no content is left out. Screens (tall steps, the coded screens) are
+// shown inside a phone; the coded screens swipe sideways inside one phone.
 import { asset } from "@/lib/asset";
 import PhoneFrame from "../PhoneFrame";
+import PhoneCarousel from "./PhoneCarousel";
 
 const url = (href) => (/^https?:/.test(href) ? href : asset(href));
 const id = (p, s) => `${p.slug}-${s}`;
@@ -77,7 +79,7 @@ export default function CaseStudy({ project: p, titleId }) {
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                {s.image ? <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" /> : null}
+                {s.image ? (s.tall ? <PhoneFrame src={s.image} alt={s.alt || ""} size="clamp(200px, 19vw, 250px)" className="is-tall-screen" /> : <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" />) : null}
               </li>
             ))}
           </ol>
@@ -106,15 +108,7 @@ export default function CaseStudy({ project: p, titleId }) {
       {p.screens?.items?.length ? (
         <section className="case-block" aria-labelledby={id(p, "scr")}>
           <h2 className="case-h" id={id(p, "scr")}>{p.screens.title}</h2>
-          <ul className="case-screens">
-            {p.screens.items.map((x) => (
-              <li key={x.title}>
-                <img src={asset(x.image)} alt={x.alt} loading="lazy" />
-                <h3>{x.title}</h3>
-                <p>{x.text}</p>
-              </li>
-            ))}
-          </ul>
+          <PhoneCarousel items={p.screens.items} label={p.screens.title} />
         </section>
       ) : null}
 

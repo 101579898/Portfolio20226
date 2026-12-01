@@ -101,11 +101,13 @@ export const music = {
 //            Working On pack)
 //   screen   a phone-sized screenshot: the project is shown inside a phone (web apps)
 //   art      the picture for the Gallery, if it should differ from image
+//   galleryTitle, gallerySummary  shorter versions for the Gallery, so both sides match
 export const projects = [
   {
     slug: "cafe-finder",
     section: "gallery",
     screen: "/work/cafe-finder-phone.webp",
+    archive: "Digital cafe archive",
     title: "Cafe Finder",
     type: "UX / UI + Code",
     year: "2025",
@@ -239,6 +241,9 @@ export const projects = [
   {
     slug: "rehab-hci-home",
     short: "Rehab HCI",
+    archive: "Motion-sensing rehab archive",
+    galleryTitle: "Rehab HCI at Home",
+    gallerySummary: "A research proposal for using motion-sensing tech so patients can keep up rehab at home.",
     section: "gallery",
     art: "/work/rehab-hci-art.webp",
     title: "Rehabilitation HCI Systems for Home Use",
