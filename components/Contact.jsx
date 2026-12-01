@@ -50,8 +50,8 @@ export default function Contact() {
           <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
         </div>
         <div>
-          <dt>[ INSTAGRAM ]</dt>
-          <dd><a href={profile.instagram.url} target="_blank" rel="noreferrer">{profile.instagram.label}</a></dd>
+          <dt>[ LINKEDIN ]</dt>
+          <dd><a href={profile.linkedin.url} target="_blank" rel="noreferrer">{profile.linkedin.label}</a></dd>
         </div>
         <div>
           <dt>[ GITHUB ]</dt>
