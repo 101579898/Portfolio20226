@@ -22,7 +22,7 @@ export const profile = {
   photo: "/img/kiara.webp",
   photoAlt: "Kiara's picture: a pixel-art kitten inside a glowing star",
   email: "kiaraglayne@gmail.com",
-  instagram: { label: "@Kiwish1", url: "https://instagram.com/Kiwish1" },
+  linkedin: { label: "Kiara Gonzalez-Layne", url: "https://www.linkedin.com/in/kiara-gonzalez-layne-3517b2254/" },
   github: { label: "101579898", url: "https://github.com/101579898" },
   // The little star in the corner. Rename her to whatever you like.
   starName: "Kiwi",
