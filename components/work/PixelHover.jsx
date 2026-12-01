@@ -1,55 +1,88 @@
 "use client";
 
-// The Gallery's hover effect: the picture slowly rebuilds itself out of small pink-lit
-// pixel squares, spreading out from where the pointer is, like a digital scan. It never
-// covers more than part of the picture, so the work stays recognisable underneath.
-// On touch screens it plays once when the picture scrolls into view. Off in static mode
-// and for reduced motion. It only draws while it is changing, so it costs nothing at rest.
-//   src     – the picture to rebuild (the same one shown underneath)
+// The Gallery's pixel veil, after the "digital specimen" look: at rest the picture is
+// covered by a soft, blurred field of pink-lit pixels made from the picture itself.
+// The longer and more the visitor moves over it, the more the pixels pull apart and
+// scatter outward from the pointer, uncovering the real work underneath. Moving away
+// lets them drift back together.
+// Touch screens: the pixels part on their own as the project scrolls into view, and stay
+// apart, so the work is always visible there. Reduced motion shows the clean picture.
+// It draws only while something changes.
+//   src     – the picture under the veil (the same one shown underneath)
 //   active  – true while the visitor points at (or focuses) the project
+//   from    – where the pointer is, as { x, y } from 0 to 1
+//   push    – grows as the pointer moves; each step parts the pixels a little more
+//   reveal  – part them fully and keep them parted (touch screens)
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 
-const CELL = 7; // size of one pixel square, in screen pixels
-const COVER = 0.58; // the most of the picture the squares ever cover
-const IN = 1500; // ms to build up
-const OUT = 700; // ms to fade away
+const CELL = 5; // one pixel square, in screen pixels
+const GROW = 0.32; // how far the pixels part per second of simply pointing
+const MOVE = 1.6; // how far they part per full width of pointer movement
+const BACK = 0.55; // how fast they come back together per second
 
-// 4 x 4 ordered dither, so the squares appear in a scattered, even pattern.
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-
-export default function PixelHover({ src, active, from }) {
+export default function PixelHover({ src, active, from, push = 0, reveal = false }) {
   const canvas = useRef(null);
-  const state = useRef({ p: 0, goal: 0, raf: 0, cells: null, cols: 0, rows: 0, w: 0, h: 0, fx: 0.5, fy: 0.5, last: 0 });
+  const mask = useRef(null);
+  const s = useRef({ p: 0, raf: 0, cells: null, cols: 0, rows: 0, w: 0, h: 0, fx: 0.5, fy: 0.45, last: 0, push: 0, on: false, off: false, hold: 0 });
 
-  // Sample the picture once, at one colour per square.
+  // Sample the picture once per size, one colour per square.
   useEffect(() => {
     const c = canvas.current;
-    if (!c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const s = state.current;
+    const st = s.current;
+    if (!c) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      st.off = true;
+      return;
+    }
     let gone = false;
     const img = new Image();
     img.decoding = "async";
     img.src = asset(src);
     const measure = () => {
       const r = c.parentElement.getBoundingClientRect();
-      s.w = Math.max(1, Math.round(r.width));
-      s.h = Math.max(1, Math.round(r.height));
-      s.cols = Math.ceil(s.w / CELL);
-      s.rows = Math.ceil(s.h / CELL);
-      c.width = s.w;
-      c.height = s.h;
+      st.w = Math.max(1, Math.round(r.width));
+      st.h = Math.max(1, Math.round(r.height));
+      st.cols = Math.ceil(st.w / CELL);
+      st.rows = Math.ceil(st.h / CELL);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      c.width = st.w * dpr;
+      c.height = st.h * dpr;
+      c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (mask.current) {
+        mask.current.width = st.w * dpr;
+        mask.current.height = st.h * dpr;
+      }
       if (!img.naturalWidth) return;
-      // draw the picture the way it is shown (cover, from the top) into a tiny canvas
       const t = document.createElement("canvas");
-      t.width = s.cols;
-      t.height = s.rows;
+      t.width = st.cols;
+      t.height = st.rows;
       const g = t.getContext("2d", { willReadFrequently: true });
-      const scale = Math.max(s.cols / img.naturalWidth, s.rows / img.naturalHeight);
-      const dw = img.naturalWidth * scale;
-      const dh = img.naturalHeight * scale;
-      g.drawImage(img, (s.cols - dw) / 2, 0, dw, dh);
-      s.cells = g.getImageData(0, 0, s.cols, s.rows).data;
+      const k = Math.max(st.cols / img.naturalWidth, st.rows / img.naturalHeight);
+      g.drawImage(img, (st.cols - img.naturalWidth * k) / 2, 0, img.naturalWidth * k, img.naturalHeight * k);
+      const d = g.getImageData(0, 0, st.cols, st.rows).data;
+      // How strongly each square glows. Like the specimen poster, the subject glows and
+      // the empty background goes dark: lines, edges, photos and darker areas light up,
+      // flat light backgrounds do not.
+      const lums = new Float32Array(st.cols * st.rows);
+      for (let i = 0; i < lums.length; i++) lums[i] = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255;
+      st.cells = new Array(lums.length);
+      for (let y = 0; y < st.rows; y++) {
+        for (let x = 0; x < st.cols; x++) {
+          const i = y * st.cols + x;
+          let edge = 0;
+          for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const j = (Math.min(st.rows - 1, Math.max(0, y + ay))) * st.cols + Math.min(st.cols - 1, Math.max(0, x + ax));
+            edge = Math.max(edge, Math.abs(lums[i] - lums[j]));
+          }
+          const v = Math.min(1, Math.max(0, (1 - lums[i]) * 1.15 - 0.08 + edge * 2.4));
+          // bright glow is white-pink, softer glow hot pink
+          const r = 210 + 45 * v;
+          const gg = 50 + 190 * v * v;
+          const b = 170 + 80 * v;
+          st.cells[i] = { lum: v, c: `rgb(${r | 0},${gg | 0},${b | 0})` };
+        }
+      }
       draw();
     };
     img.onload = () => !gone && measure();
@@ -58,72 +91,113 @@ export default function PixelHover({ src, active, from }) {
     return () => {
       gone = true;
       ro.disconnect();
-      cancelAnimationFrame(s.raf);
+      cancelAnimationFrame(st.raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
 
   function draw() {
-    const s = state.current;
+    const st = s.current;
     const c = canvas.current;
-    if (!c || !s.cells) return;
-    const g = c.getContext("2d", { willReadFrequently: false });
-    g.clearRect(0, 0, s.w, s.h);
-    if (s.p <= 0.001) return;
-    const reach = s.p * COVER;
-    const fx = s.fx * s.cols;
-    const fy = s.fy * s.rows;
-    const far = Math.hypot(Math.max(fx, s.cols - fx), Math.max(fy, s.rows - fy)) || 1;
-    for (let y = 0; y < s.rows; y++) {
-      for (let x = 0; x < s.cols; x++) {
-        // nearer the pointer first, scattered by the dither
-        const d = Math.hypot(x - fx, y - fy) / far;
-        const t = d * 0.62 + BAYER[(y & 3) * 4 + (x & 3)] * 0.38;
-        if (t > reach) continue;
-        const edge = Math.min(1, (reach - t) / 0.14); // new squares start as dots and grow
-        const i = (y * s.cols + x) * 4;
-        const lum = (0.3 * s.cells[i] + 0.59 * s.cells[i + 1] + 0.11 * s.cells[i + 2]) / 255;
-        // the picture's own colour, lit by the pink light (lighter parts glow paler)
-        const k = 0.5 + lum * 0.55;
-        const r = Math.min(255, s.cells[i] * 0.4 + 255 * 0.62 * k);
-        const gg = Math.min(255, s.cells[i + 1] * 0.4 + 96 * 0.62 * k + 60 * lum * lum);
-        const b = Math.min(255, s.cells[i + 2] * 0.4 + 214 * 0.62 * k);
-        g.globalAlpha = 0.5 + edge * 0.32;
-        g.fillStyle = `rgb(${r | 0},${gg | 0},${b | 0})`;
-        const size = 1.5 + (CELL - 3) * edge;
-        const o = (CELL - size) / 2;
-        g.fillRect(x * CELL + o, y * CELL + o, size, size);
+    if (!c || !st.cells) return;
+    const g = c.getContext("2d");
+    g.clearRect(0, 0, st.w, st.h);
+    const p = st.p;
+    c.style.setProperty("--veil-blur", `${(Math.max(0, 1 - p * 3) * 0.5).toFixed(2)}px`);
+    c.style.setProperty("--veil-glow", (1 - p * 0.6).toFixed(2));
+    // the glow is costly to redraw; it goes while the pixels are moving apart
+    if ((p > 0.02) !== (c.dataset.parting === "1")) c.dataset.parting = p > 0.02 ? "1" : "0";
+    if (p >= 0.999) return;
+    // The specimen look: black behind the glowing pixels, fading as they part.
+    const m = mask.current;
+    if (m) {
+      const mg = m.getContext("2d");
+      mg.setTransform(1, 0, 0, 1, 0, 0);
+      mg.clearRect(0, 0, m.width, m.height);
+      mg.globalAlpha = Math.max(0, 1 - p * 1.4);
+      mg.fillStyle = "#050308";
+      mg.fillRect(0, 0, m.width, m.height);
+    }
+    const fx = st.fx * st.cols;
+    const fy = st.fy * st.rows;
+    const far = Math.hypot(Math.max(fx, st.cols - fx), Math.max(fy, st.rows - fy)) || 1;
+    for (let y = 0; y < st.rows; y++) {
+      for (let x = 0; x < st.cols; x++) {
+        const cell = st.cells[y * st.cols + x];
+        if (cell.lum < 0.1 || (cell.lum < 0.3 && ((x * 7 + y * 13) % 5) > cell.lum * 12)) continue;
+        const dx = x - fx;
+        const dy = y - fy;
+        const dist = Math.hypot(dx, dy) / far;
+        // nearer the pointer parts first; a little jitter so it breaks up like pixels
+        const jit = ((x * 73 + y * 151) % 17) / 17;
+        const sep = Math.min(1, Math.max(0, (p * 1.9 - dist * 0.9 - jit * 0.25) / 0.6));
+        if (sep >= 0.98) continue;
+        const size = (CELL - 1.2) * (1 - sep * 0.82);
+        const push = sep * sep * 26;
+        const len = Math.hypot(dx, dy) || 1;
+        g.globalAlpha = (0.25 + cell.lum * 0.75) * (1 - sep * 0.9);
+        g.fillStyle = cell.c;
+        g.fillRect(x * CELL + (CELL - size) / 2 + (dx / len) * push, y * CELL + (CELL - size) / 2 + (dy / len) * push, size, size);
       }
     }
     g.globalAlpha = 1;
   }
 
   function tick(now) {
-    const s = state.current;
-    const dt = Math.min(64, now - (s.last || now));
-    s.last = now;
-    const step = dt / (s.goal > s.p ? IN : OUT);
-    s.p = s.goal > s.p ? Math.min(s.goal, s.p + step) : Math.max(s.goal, s.p - step);
+    const st = s.current;
+    const dt = Math.min(64, now - (st.last || now)) / 1000;
+    st.last = now;
+    const before = st.p;
+    if (st.hold) st.p = Math.min(1, st.p + dt * 0.7);
+    else if (st.on) st.p = Math.min(1, st.p + dt * GROW);
+    else st.p = Math.max(0, st.p - dt * BACK);
     draw();
-    if (s.p !== s.goal) s.raf = requestAnimationFrame(tick);
-    else s.raf = 0;
+    const moving = st.on || st.hold ? st.p < 1 : st.p > 0;
+    st.raf = moving || st.p !== before ? requestAnimationFrame(tick) : 0;
   }
+  const wake = () => {
+    const st = s.current;
+    if (st.off || st.raf) return;
+    st.last = 0;
+    st.raf = requestAnimationFrame(tick);
+  };
 
-  // Start or reverse whenever the visitor points at or away from the project.
+  // pointing at it, or not
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const s = state.current;
-    s.goal = active ? 1 : 0;
+    const st = s.current;
+    st.on = !!active;
     if (from) {
-      s.fx = from.x;
-      s.fy = from.y;
+      st.fx = from.x;
+      st.fy = from.y;
     }
-    if (!s.raf) {
-      s.last = 0;
-      s.raf = requestAnimationFrame(tick);
-    }
+    wake();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, from]);
 
-  return <canvas ref={canvas} className="pixel-hover" aria-hidden="true" />;
+  // every movement parts the pixels a bit more
+  useEffect(() => {
+    const st = s.current;
+    const step = push - st.push;
+    st.push = push;
+    if (step > 0 && st.on) {
+      st.p = Math.min(1, st.p + step * MOVE);
+      wake();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [push]);
+
+  // touch screens: part on their own, and stay parted
+  useEffect(() => {
+    if (!reveal) return;
+    s.current.hold = 1;
+    wake();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reveal]);
+
+  return (
+    <>
+      <canvas ref={mask} className="pixel-mask" aria-hidden="true" />
+      <canvas ref={canvas} className="pixel-hover" aria-hidden="true" />
+    </>
+  );
 }
