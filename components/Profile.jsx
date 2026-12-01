@@ -38,8 +38,8 @@ export default function Profile() {
       <div className="profile-grid">
         <div className="profile-story">
           <Reveal as="h2" id="about-title" className="display">
-            Hello, I'm {profile.shortName}.
-            <br />A designer from {profile.location}.
+            <span className="about-hi">Hi! I'm {profile.shortName}.</span>
+            <span className="about-sub">An interaction designer from {profile.location}.</span>
           </Reveal>
           <Reveal as="p" className="lede" delay={80}>{profile.bio}</Reveal>
 
@@ -66,7 +66,10 @@ export default function Profile() {
             <a className="btn" href="#work">See my work <span aria-hidden="true">↓</span></a>
             <a className="btn text" href="#contact">Start a conversation</a>
           </Reveal>
-          <p className="about-seeking">{profile.seeking}</p>
+          <p className="about-seeking">
+            <span className="seeking-dot" aria-hidden="true" />
+            {profile.seeking}
+          </p>
         </div>
 
         <div className="profile-side">

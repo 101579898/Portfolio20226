@@ -458,3 +458,7 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .specimen-tile .specimen-coords { bottom: 2.5%; }
 .pixel-hover[data-parting="1"] { filter: none; }
 @media (max-width: 860px) { .tile-stage .phone { --pw: 29cqw !important; } .tile-card { width: 54cqw; height: 54cqw; } }
+
+/* coordinates: back to one quiet line in the bottom-right corner, brighter while pointing */
+.specimen-tile .specimen-coords { top: auto; left: auto; right: 5%; bottom: 4%; text-align: right; white-space: pre; font-size: clamp(0.8rem, 2.9cqw, 1rem); line-height: 1; letter-spacing: 0.08em; color: rgba(255, 158, 224, 0.95); text-shadow: 0 0 8px rgba(var(--neon), 0.45); opacity: 0.45; transition: opacity 0.4s ease; }
+.specimen-link.is-active .specimen-tile .specimen-coords, .specimen-link:focus-visible .specimen-tile .specimen-coords { opacity: 1; }

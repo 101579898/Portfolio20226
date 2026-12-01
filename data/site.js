@@ -17,7 +17,7 @@ export const profile = {
   story: "That passion grew from supporting a close friend through her mobility progress, and I see it now at work (retail), where I help people build routines and we learn together. I want to bring that same mindset to creating interactive experiences that educate and support people of all abilities.",
   // Your resume: put the PDF in public/ and write its path, e.g. "/Kiara-Gonzalez-Layne-Resume.pdf".
   // The "Open my resume" button only shows once this is set.
-  resume: "",
+  resume: "/Kiara-Gonzalez-Layne-Resume.pdf",
   // Put a photo in public/img/ and write its path here, e.g. "/img/kiara.jpg".
   photo: "/img/kiara.webp",
   photoAlt: "Kiara's picture: a pixel-art kitten inside a glowing star",
