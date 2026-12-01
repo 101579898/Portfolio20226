@@ -96,7 +96,7 @@ function Specimen({ p, n }) {
           <span className="tile-star t1">*</span>
           <span className="tile-star t2">*</span>
           <span className="specimen-tag">Specimen {pad(n + 1)}<br />{p.archive || p.type}</span>
-          <span className="specimen-coords">X: {coords.x}<br />Y: {coords.y}<br />Z: {pad(n + 1)}</span>
+          <span className="specimen-coords">X: {coords.x}{"   "}Y: {coords.y}</span>
           <span className="tile-name">{p.short || p.galleryTitle || p.title}</span>
           <span className="handles">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</span>
         </div>

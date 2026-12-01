@@ -420,7 +420,12 @@ html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 .id-portrait { height: min(30vh, 250px); }
 .stats { scroll-margin-top: 90px; }
 .about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.about-seeking { margin: -8px 0 0; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--muted); }
+.about-hi, .about-sub { display: block; }
+.about-sub { margin-top: 0.12em; font-size: 0.56em; line-height: 1.1; color: var(--pink); }
+/* the roles she's looking for, in a little text box */
+.about-seeking { justify-self: start; display: inline-flex; align-items: center; gap: 10px; max-width: 62ch; margin: -6px 0 0; padding: 9px 14px; border: 1px solid rgba(220, 177, 194, 0.45); border-radius: 6px; background: rgba(11, 9, 18, 0.78); box-shadow: 0 0 18px rgba(124, 103, 158, 0.3); font-family: var(--font-pixel), monospace; font-size: 1.02rem; letter-spacing: 0.04em; line-height: 1.4; color: var(--ink); }
+.seeking-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px var(--pink); animation: bootBlink 1.6s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .seeking-dot { animation: none; } }
 /* the philosophy box: the same pixel message box as the quote in the opening */
 .story-box { max-width: 62ch; border: 3px solid #efe6f2; border-radius: 7px; background: #0b0912; box-shadow: 0 0 0 2px #0b0912, 0 0 0 4px rgba(220, 177, 194, 0.55), 0 0 26px rgba(124, 103, 158, 0.55); font-family: var(--font-message), monospace; color: #f6f0f8; text-shadow: 0 0 8px rgba(220, 177, 194, 0.55); }
 .story-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 54px; padding: 12px 18px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.06rem; text-align: left; cursor: pointer; }
