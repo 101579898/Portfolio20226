@@ -462,3 +462,95 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 /* coordinates: back to one quiet line in the bottom-right corner, brighter while pointing */
 .specimen-tile .specimen-coords { top: auto; left: auto; right: 5%; bottom: 4%; text-align: right; white-space: pre; font-size: clamp(0.8rem, 2.9cqw, 1rem); line-height: 1; letter-spacing: 0.08em; color: rgba(255, 158, 224, 0.95); text-shadow: 0 0 8px rgba(var(--neon), 0.45); opacity: 0.45; transition: opacity 0.4s ease; }
 .specimen-link.is-active .specimen-tile .specimen-coords, .specimen-link:focus-visible .specimen-tile .specimen-coords { opacity: 1; }
+
+/* phone steps in the process: one phone with words beside it, like the coded screens */
+.case-step-phones { margin-top: clamp(36px, 6vw, 72px); }
+/* the words glide in from the side the screen moved to */
+.carousel-copy { display: grid; justify-items: start; gap: 10px; }
+.carousel-copy.from-right { animation: copyIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; --from: 28px; }
+.carousel-copy.from-left { animation: copyIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; --from: -28px; }
+.carousel-copy > p:not(.carousel-count) { margin: 0; color: var(--soft); min-height: 3.2em; }
+.carousel-copy .carousel-count { animation: none; }
+@keyframes copyIn { from { opacity: 0; transform: translateX(var(--from)); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .carousel-copy.from-right, .carousel-copy.from-left { animation: none; } }
+
+/* ── Case study titles: a digital-modern font, in a little screen tab, glowing ── */
+.case-tab { display: inline-grid; justify-items: start; max-width: 100%; margin-bottom: clamp(22px, 4vh, 40px); border: 1px solid rgba(220, 177, 194, 0.42); border-radius: 12px 12px 6px 6px; background: linear-gradient(160deg, rgba(42, 33, 64, 0.82), rgba(13, 10, 22, 0.88)); box-shadow: 0 0 0 1px rgba(7, 6, 11, 0.6), 0 0 34px -6px rgba(162, 120, 220, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12); overflow: hidden; }
+.case-tab-bar { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 14px; border-bottom: 1px solid rgba(220, 177, 194, 0.24); background: rgba(220, 177, 194, 0.07); font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.04em; line-height: 1; color: var(--ice); }
+.case-tab-bar i { flex: none; width: 8px; height: 8px; border: 1px solid var(--muted); border-radius: 2px; }
+.case-tab-bar i:nth-child(3) { background: var(--ice); border-color: var(--ice); }
+.case-tab-bar span { margin-left: 6px; opacity: 0.85; text-transform: lowercase; }
+.case-tab-text { position: relative; padding: 12px 22px 14px; font-family: var(--font-tech), sans-serif; font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1.1; letter-spacing: 0.01em; color: var(--title); text-shadow: 0 0 18px rgba(196, 160, 255, 0.55), 0 0 2px rgba(255, 255, 255, 0.4); }
+/* the small glow behind the words */
+.case-tab-text::before { content: ""; position: absolute; inset: 20% 10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(188, 140, 255, 0.35), transparent); filter: blur(10px); }
+.case-palette .case-tab, .case-outcome .case-tab { margin-bottom: 14px; }
+/* smaller titles share the font and a softer glow */
+.case-steps h3, .carousel-text h3, .case-cards h3, .case-group h3, .persona h3, .case-journey h3, .case-decisions h3, .case-sub { font-family: var(--font-tech), sans-serif; font-weight: 600; letter-spacing: 0.01em; text-shadow: 0 0 14px rgba(196, 160, 255, 0.4); }
+.case-steps h3 { font-size: 1.55rem; }
+.carousel-text h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+/* ── The story ── */
+.case-eyebrow { margin: 0 0 10px; font-family: var(--font-pixel), monospace; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ice); }
+.case-lead { max-width: 34ch; margin: 0 0 clamp(24px, 4vh, 40px); font-family: var(--font-serif), serif; font-size: clamp(1.45rem, 2.5vw, 2.1rem); line-height: 1.35; color: var(--title); }
+.case-lead.is-small { max-width: 60ch; font-family: var(--font-sans), sans-serif; font-size: 1.12rem; line-height: 1.6; color: var(--soft); }
+.case-chapter.is-big .case-lead { max-width: 30ch; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.case-prose { display: grid; gap: 16px; max-width: 68ch; margin-bottom: clamp(28px, 5vh, 48px); }
+.case-prose p { margin: 0; font-size: 1.08rem; line-height: 1.75; color: var(--soft); }
+.case-chapter.is-big .case-prose { columns: 2 320px; column-gap: clamp(28px, 4vw, 56px); display: block; max-width: none; }
+.case-chapter.is-big .case-prose p { margin: 0 0 16px; break-inside: avoid; }
+.case-sub { margin: 0 0 16px; font-size: 1.3rem; font-weight: 600; color: var(--title); }
+.case-note { max-width: 70ch; margin: 12px 0 0; font-family: var(--font-pixel), monospace; font-size: 1rem; color: var(--muted); }
+.case-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.case-cards li, .case-group, .case-stats li { padding: 20px 20px 22px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; background: linear-gradient(150deg, rgba(58, 48, 84, 0.78), rgba(18, 15, 29, 0.9)); box-shadow: 0 30px 50px -36px #000, inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.case-card-n { font-family: var(--font-pixel), monospace; font-size: 1.1rem; color: var(--ice); }
+.case-cards h3 { margin: 4px 0 8px; font-size: 1.25rem; color: var(--title); }
+.case-cards p { margin: 0; line-height: 1.6; color: var(--soft); }
+.case-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.case-stats strong { display: block; font-family: var(--font-tech), sans-serif; font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 600; line-height: 1; color: var(--title); text-shadow: 0 0 20px rgba(196, 160, 255, 0.55); }
+.case-stats span { display: block; margin-top: 10px; line-height: 1.5; color: var(--soft); }
+
+/* who it's for, and the goals */
+.case-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.case-group h3 { margin: 0 0 10px; font-size: 1.25rem; color: var(--title); }
+.case-group .case-list li { line-height: 1.55; }
+
+/* user profiles: windows like the profile on About */
+.personas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; margin-top: 18px; }
+.persona-body { display: grid; gap: 16px; padding: 18px 20px 22px; }
+.persona-head { display: flex; align-items: center; gap: 14px; }
+.persona-avatar { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border: 1px solid rgba(220, 177, 194, 0.55); border-radius: 14px; background: radial-gradient(circle at 35% 30%, #c2a6c8, #5f4672); font-family: var(--font-tech), sans-serif; font-size: 1.3rem; font-weight: 600; color: #fff; box-shadow: 0 0 18px rgba(196, 160, 255, 0.4); }
+.persona h3 { margin: 0; font-size: 1.5rem; color: var(--title); }
+.persona-meta { margin: 2px 0 0; font-size: 0.95rem; color: var(--muted); }
+.persona-quote { margin: 0; padding: 12px 16px; border-left: 3px solid var(--pink); border-radius: 0 10px 10px 0; background: rgba(220, 177, 194, 0.08); font-family: var(--font-serif), serif; font-size: 1.2rem; font-style: italic; line-height: 1.45; color: var(--title); }
+.persona-bio { margin: 0; line-height: 1.65; color: var(--soft); }
+.persona-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 20px; }
+.persona-lists h4 { margin: 0 0 6px; font-family: var(--font-pixel), monospace; font-size: 1.02rem; font-weight: 400; letter-spacing: 0.06em; color: var(--ice); }
+.persona-lists ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; color: var(--soft); line-height: 1.5; }
+.persona.is-small .persona-quote { font-size: 1.08rem; }
+
+/* the journey: one row per moment, before and after side by side */
+.case-journey-key { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 16px; margin-bottom: 10px; font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.case-journey-key .is-before { grid-column: 2; color: var(--muted); }
+.case-journey-key .is-after { color: var(--ice); }
+.case-journey { display: grid; gap: 12px; padding: 0; list-style: none; }
+.case-journey li { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 16px; align-items: stretch; }
+.case-journey-when span { font-family: var(--font-pixel), monospace; font-size: 1.05rem; color: var(--ice); }
+.case-journey h3 { margin: 2px 0 0; font-size: 1.15rem; color: var(--title); }
+.case-journey-before, .case-journey-after { margin: 0; padding: 14px 16px; border-radius: 14px; line-height: 1.55; }
+.case-journey-before { border: 1px dashed rgba(217, 207, 226, 0.25); color: var(--muted); }
+.case-journey-after { border: 1px solid rgba(220, 177, 194, 0.45); background: linear-gradient(150deg, rgba(58, 48, 84, 0.7), rgba(18, 15, 29, 0.85)); color: var(--ink); box-shadow: 0 0 22px -10px rgba(196, 160, 255, 0.5); }
+
+/* sources */
+.case-sources { max-width: 80ch; margin-top: clamp(48px, 8vh, 80px); padding-top: 20px; border-top: 1px solid var(--line); }
+.case-sources h2 { margin: 0 0 10px; font-family: var(--font-pixel), monospace; font-size: 1.1rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); }
+.case-sources ol { display: grid; gap: 8px; margin: 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.55; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .personas { grid-template-columns: minmax(0, 1fr); }
+  .case-journey-key { display: none; }
+  .case-journey li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .case-journey-before::before { content: "Without the app"; display: block; margin-bottom: 4px; font-family: var(--font-pixel), monospace; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .case-journey-after::before { content: "With Cafe Finder"; display: block; margin-bottom: 4px; font-family: var(--font-pixel), monospace; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ice); }
+  .case-tab-text { padding: 10px 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .case-tab-text::before { filter: none; } }
