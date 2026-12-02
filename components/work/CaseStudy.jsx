@@ -142,7 +142,7 @@ export default function CaseStudy({ project: p, titleId }) {
               </div>
             ))
           ) : (
-            <PhoneCarousel items={p.screens.items} label={p.screens.title} />
+            <PhoneCarousel items={p.screens.items} label={p.screens.title} status={p.screens.status} />
           )}
         </section>
       ) : null}

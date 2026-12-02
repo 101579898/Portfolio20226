@@ -112,7 +112,7 @@ export const projects = [
     type: "UX / UI + Code",
     year: "2025",
     role: "Everything: research, creative brief, site map, interface design and front-end code",
-    tools: ["Adobe Illustrator", "HTML", "CSS", "Bootstrap 5", "GitHub Pages"],
+    tools: ["Adobe Illustrator", "HTML", "CSS", "JavaScript", "Bootstrap 5", "Leaflet maps", "GitHub Pages"],
     summary: "A cafe map for Toronto students who study late, showing who's open, Wi-Fi and outlets at a glance.",
     intro:
       "Cafe Finder is a map of Toronto cafes made for college students who study late. A lot of us study in cafes after class, but many close early and some don't have Wi-Fi, so finding the right one turns into homework of its own. I took it from the first idea to a working site: the creative brief, a site map, the interface in Adobe Illustrator, and the code.",
@@ -219,8 +219,8 @@ export const projects = [
       },
       {
         title: "Turn it into code",
-        text: "Then I rebuilt the designs as a phone-sized site with HTML, CSS and Bootstrap 5, kept the same palette and spacing as my Illustrator files, and published it on GitHub Pages so anyone can try it.",
-        image: "/work/cafe/cafe.webp",
+        text: "Then I rebuilt the designs as a phone-sized site with HTML, CSS and Bootstrap 5, kept the same palette and spacing as my Illustrator files, and published it on GitHub Pages. Later I came back and added JavaScript and a live Leaflet map, so it now shows 69 real Toronto cafes you can search, filter and save.",
+        image: "/work/cafe/v2/cafe.webp",
         alt: "The coded ICHA TEA cafe page",
         tall: true,
       },
@@ -232,7 +232,7 @@ export const projects = [
       { title: "Saved for next time", text: "A bookmark in the bottom menu keeps the cafes you love close, so a good find doesn't get lost." },
     ],
     outcome:
-      "A working app you can open today, built from a brief I wrote around a real problem in my own student life. Version 2 turned it into a real map of 69 Toronto cafes. Next, I'd like to add verified opening hours, the Wi-Fi and outlet filters from my brief, and test it with classmates who study late.",
+      "A working app you can open today, built from a brief I wrote around a real problem in my own student life. It now maps 69 real Toronto cafes. Next, I'd like to add verified opening hours, the Wi-Fi and outlet filters from my brief, and test it with classmates who study late.",
     palette: {
       title: "A warm, simple palette",
       text: "Deep berry red and warm brown for accents and headers, for coffee and cafe vibes. Beige and cream for a soft, neutral background that feels calm. Bolder reds highlight important things, like \"open now\".",
@@ -247,27 +247,12 @@ export const projects = [
     },
     screens: {
       title: "The coded screens",
-      // newest first; a little of the original stays below it
-      versions: [
-        {
-          label: "Version 2 · Updated",
-          status: "#66281F",
-          text: "I came back and rebuilt it: an interactive map with 69 real Toronto cafes, an Explore page, saved cafes and a profile, in the same warm palette with more berry red.",
-          items: [
-            { title: "Home", text: "A greeting, search, quick categories like Coffee, Matcha & tea and Pastries, and a map of nearby cafes.", image: "/work/cafe/v2/home.webp", alt: "Updated Cafe Finder home screen with search, four category cards and a map" },
-            { title: "The map", text: "Every cafe pinned on a live map of Toronto, with a pull-up list and filters underneath.", image: "/work/cafe/v2/map.webp", alt: "Updated map screen with cafe pins across Toronto and a list below" },
-            { title: "Explore", text: "Search your collection by name, street or type, and save cafes with one tap.", image: "/work/cafe/v2/explore.webp", alt: "Explore screen with search, filter chips and cafe cards" },
-            { title: "Cafe page", text: "Photo, type, address and tags, with Directions, Save, Favourite and View on map.", image: "/work/cafe/v2/cafe.webp", alt: "Updated ICHA TEA cafe page with Directions, Save, Favourite and View on map buttons" },
-          ],
-        },
-        {
-          label: "Version 1 · The original",
-          text: "Where it started: my first coded version, built straight from the Illustrator designs.",
-          items: [
-            { title: "Home", text: "Your location, search and a map, with nearby cafes below.", image: "/work/cafe/homepage.webp", alt: "Original Cafe Finder home screen with a map and two nearby cafes" },
-            { title: "Cafe page", text: "Photo, rating, address, story, hours and photos.", image: "/work/cafe/cafe.webp", alt: "Original cafe page for ICHA TEA" },
-          ],
-        },
+      status: "#F4F1EA",
+      items: [
+        { title: "Home", text: "Your location, search and a live map of nearby cafes, with Nearby Cafes and quick filters like Saved, Coffee and Matcha underneath.", image: "/work/cafe/v2/home.webp", alt: "Cafe Finder home screen with location, search, a map of Toronto cafe pins and nearby cafe cards" },
+        { title: "Find a Cafe", text: "All 69 cafes in one place. Search by name, street or type, filter with one tap, and bookmark any cafe.", image: "/work/cafe/v2/find.webp", alt: "Find a Cafe screen with search, filter chips and a grid of cafe cards" },
+        { title: "Cafe page", text: "A big photo, then the name, type and address, with Directions, Save and Favourite, the cafe's story, hours and photos.", image: "/work/cafe/v2/cafe.webp", alt: "ICHA TEA cafe page with Directions, Save and Favourite buttons, its story and hours" },
+        { title: "Saved", text: "Cafes you want to try and the ones you keep going back to, ready for your next late night.", image: "/work/cafe/v2/saved.webp", alt: "Saved screen showing Project Seoul and ICHA TEA under Want to try" },
       ],
     },
     gallery: [],
