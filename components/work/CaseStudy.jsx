@@ -1,10 +1,12 @@
 // A project's case study, drawn entirely from its entry in data/site.js.
 // Used both when a card opens into a project and on the project's own page.
 // Any part with no content is left out. Screens (tall steps, the coded screens) are
-// shown inside a phone; the coded screens swipe sideways inside one phone.
+// shown inside a phone; the coded screens swipe sideways inside one phone. The longer
+// story parts (why, personas, journey, chapters...) live in CaseParts.jsx.
 import { asset } from "@/lib/asset";
 import PhoneFrame from "../PhoneFrame";
 import PhoneCarousel from "./PhoneCarousel";
+import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
 
 const url = (href) => (/^https?:/.test(href) ? href : asset(href));
 const id = (p, s) => `${p.slug}-${s}`;
@@ -68,28 +70,48 @@ export default function CaseStudy({ project: p, titleId }) {
         </div>
       </div>
 
+      {/* the story first: why it was made, and who it's for */}
+      {p.why ? <Chapter id={id(p, "why")} chapter={p.why} big /> : null}
+      {p.audience ? <Audience id={id(p, "aud")} audience={p.audience} /> : null}
+      {p.personas?.length ? <Personas id={id(p, "users")} personas={p.personas} note={p.personasNote} /> : null}
+      {p.journey ? <Journey id={id(p, "journey")} journey={p.journey} /> : null}
+      {p.goals ? <Goals id={id(p, "goals")} goals={p.goals} /> : null}
+
       {p.process?.length ? (
         <section className="case-block" aria-labelledby={id(p, "process")}>
-          <h2 className="case-h" id={id(p, "process")}>{p.processTitle || "The process"}</h2>
+          <CaseTitle id={id(p, "process")}>{p.processTitle || "The process"}</CaseTitle>
           <ol className="case-steps">
-            {p.process.map((s, i) => (
-              <li key={s.title} className={!s.image ? "no-image" : s.tall ? "is-tall" : undefined}>
+            {p.process.map((s, i) => (s.tall ? null : (
+              <li key={s.title} className={!s.image ? "no-image" : undefined}>
                 <div>
                   <span className="case-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                {s.image ? (s.tall ? <PhoneFrame src={s.image} alt={s.alt || ""} size="clamp(200px, 19vw, 250px)" className="is-tall-screen" /> : <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" />) : null}
+                {s.image ? <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" /> : null}
               </li>
-            ))}
+            )))}
           </ol>
+          {/* steps that are phone screens share one phone you can click or swipe through */}
+          {p.process.some((s) => s.tall) ? (
+            <div className="case-step-phones">
+              <PhoneCarousel
+                items={p.process.filter((s) => s.tall)}
+                label={`${p.processTitle || "The process"}: screens`}
+                first={p.process.findIndex((s) => s.tall) + 1}
+                total={p.process.length}
+              />
+            </div>
+          ) : null}
         </section>
       ) : null}
+
+      {p.chapters?.map((c, i) => <Chapter key={c.title} id={id(p, `ch${i}`)} chapter={c} />)}
 
       {p.palette ? (
         <section className="case-block case-palette" aria-labelledby={id(p, "pal")}>
           <div>
-            <h2 className="case-h" id={id(p, "pal")}>{p.palette.title}</h2>
+            <CaseTitle id={id(p, "pal")}>{p.palette.title}</CaseTitle>
             <p>{p.palette.text}</p>
             {p.palette.credit ? <small>{p.palette.credit}</small> : null}
           </div>
@@ -107,14 +129,14 @@ export default function CaseStudy({ project: p, titleId }) {
 
       {p.screens?.items?.length ? (
         <section className="case-block" aria-labelledby={id(p, "scr")}>
-          <h2 className="case-h" id={id(p, "scr")}>{p.screens.title}</h2>
+          <CaseTitle id={id(p, "scr")}>{p.screens.title}</CaseTitle>
           <PhoneCarousel items={p.screens.items} label={p.screens.title} />
         </section>
       ) : null}
 
       {p.results?.length ? (
         <section className="case-block" aria-labelledby={id(p, "res")}>
-          <h2 className="case-h" id={id(p, "res")}>{p.resultsTitle || "What I did"}</h2>
+          <CaseTitle id={id(p, "res")}>{p.resultsTitle || "What I did"}</CaseTitle>
           <ul className="case-results">
             {p.results.map((r) => <li key={r}>{r}</li>)}
           </ul>
@@ -123,7 +145,7 @@ export default function CaseStudy({ project: p, titleId }) {
 
       {p.decisions?.length ? (
         <section className="case-block" aria-labelledby={id(p, "dec")}>
-          <h2 className="case-h" id={id(p, "dec")}>Design decisions</h2>
+          <CaseTitle id={id(p, "dec")}>Design decisions</CaseTitle>
           <ul className="case-decisions">
             {p.decisions.map((d) => (
               <li key={d.title} className="lit">
@@ -137,7 +159,7 @@ export default function CaseStudy({ project: p, titleId }) {
 
       {p.gallery?.length ? (
         <section className="case-block" aria-labelledby={id(p, "gal")}>
-          <h2 className="case-h" id={id(p, "gal")}>{p.galleryTitle || "Gallery"}</h2>
+          <CaseTitle id={id(p, "gal")}>{p.galleryTitle || "Gallery"}</CaseTitle>
           <ul className="case-gallery">
             {p.gallery.map((g) => (
               <li key={g.src}><img src={asset(g.src)} alt={g.alt} loading="lazy" /></li>
@@ -148,11 +170,12 @@ export default function CaseStudy({ project: p, titleId }) {
 
       {p.outcome ? (
         <section className="case-outcome" aria-labelledby={id(p, "out")}>
-          <h2 className="case-h" id={id(p, "out")}>The outcome</h2>
+          <CaseTitle id={id(p, "out")}>The outcome</CaseTitle>
           <p>{p.outcome}</p>
           <Links project={p} />
         </section>
       ) : null}
+      {p.sources?.length ? <Sources id={id(p, "src")} sources={p.sources} /> : null}
     </article>
   );
 }

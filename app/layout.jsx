@@ -1,4 +1,4 @@
-import { Hanken_Grotesk, Playfair_Display, Great_Vibes, VT323, Pixelify_Sans } from "next/font/google";
+import { Hanken_Grotesk, Playfair_Display, Great_Vibes, VT323, Pixelify_Sans, Chakra_Petch } from "next/font/google";
 import "./globals.css";
 import "./digispace.css";
 import "./work.css";
@@ -24,6 +24,8 @@ const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--fon
 // Rounded pixel letters, for the message box and Kiwi's speech.
 const message = Pixelify_Sans({ subsets: ["latin"], weight: "400", variable: "--font-message", display: "swap" });
 
+// case study titles: between digital and modern
+const tech = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-tech", display: "swap" });
 const pixel = VT323({ subsets: ["latin"], weight: "400", variable: "--font-pixel", display: "swap" });
 
 // Runs before the page paints: skip the boot screen if it was seen this session, and
@@ -46,7 +48,7 @@ export const viewport = { themeColor: "#07060b" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${script.variable} ${message.variable} ${pixel.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${script.variable} ${message.variable} ${pixel.variable} ${tech.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootCheck }} />
         <noscript><style>{`.boot{display:none}.reveal{opacity:1;transform:none}`}</style></noscript>

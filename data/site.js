@@ -111,47 +111,128 @@ export const projects = [
     title: "Cafe Finder",
     type: "UX / UI + Code",
     year: "2025",
-    role: "Everything: ideation, interface design and front-end code",
-    tools: ["Adobe Illustrator", "HTML", "CSS", "Bootstrap 5"],
-    summary: "A minimal guide to local cafes nearby. I planned it, designed it in Illustrator, then built it in code.",
+    role: "Everything: research, creative brief, site map, interface design and front-end code",
+    tools: ["Adobe Illustrator", "HTML", "CSS", "Bootstrap 5", "GitHub Pages"],
+    summary: "A cafe map for Toronto students who study late, showing who's open, Wi-Fi and outlets at a glance.",
     intro:
-      "Cafe Finder is a simple guide to the cafes around you in Toronto. I took it from the first idea to a working site: the ideation, the interface design in Adobe Illustrator, and then the code.",
-    objectiveTitle: "The goal",
+      "Cafe Finder is a map of Toronto cafes made for college students who study late. A lot of us study in cafes after class, but many close early and some don't have Wi-Fi, so finding the right one turns into homework of its own. I took it from the first idea to a working site: the creative brief, a site map, the interface in Adobe Illustrator, and the code.",
+    objectiveTitle: "The problem",
     objective:
-      "Keep the interface super minimal and simple, without overcomplicating the idea. The app should be a guide that keeps information about different local cafes in the nearby area.",
+      "Students in Toronto study in cafes after class, but there's no easy way to see which ones are still open, have Wi-Fi and outlets, and won't cost $8 a drink. Most of us end up piecing it together from Google, TikTok and word of mouth.",
     responsibilities: [
-      "Ideation and design goals",
-      "Site map",
+      "Creative brief: users, goals and features",
+      "Proto-personas and a user journey",
+      "Site map and information structure",
       "Interface design in Illustrator",
-      "HTML and CSS build",
+      "HTML, CSS and Bootstrap build",
       "Publishing on GitHub Pages",
     ],
+    // The reason the app exists: shown first, right after the opening.
+    why: {
+      eyebrow: "The story",
+      title: "Why I made it",
+      lead: "I study at George Brown, and cafes are where I get most of my work done after class. Finding one that was still open, with Wi-Fi and a seat near an outlet, was sometimes harder than the homework.",
+      paragraphs: [
+        "In Toronto, a lot of students study in cafes. They're lively but comfortable, full of remote workers and people catching up, and they feel better than another night at home or in the library. The catch is that every cafe keeps different hours. Some open early and close early, some don't open until later, and class schedules, shifts and group meetings never line up with any of them.",
+        "I usually looked on Google or TikTok. Sometimes I found a hidden gem I never would have known about, but only after scrolling for an hour. Even then, I'd sometimes get there and find out it was closing soon or didn't have Wi-Fi.",
+        "Price matters too. With a drink costing around $8 at a lot of cafes, students need to know where they can sit for a few hours without spending too much.",
+        "So I designed the app I wanted: one map with every cafe nearby, sorted by what students actually need, like open late, Wi-Fi, outlets and a quiet space, with your favourite spots saved for next time.",
+      ],
+      cardsTitle: "What gets in the way",
+      cards: [
+        { title: "Closing early", text: "Many cafes close in the early evening, right when students get out of class and want to settle in and study." },
+        { title: "No Wi-Fi or outlets", text: "Not every cafe has Wi-Fi or outlets, and you often can't tell until you've bought a drink and sat down." },
+        { title: "Scattered tips", text: "Good spots are spread across Google, TikTok and friends' recommendations, so finding one takes ages." },
+        { title: "The cost", text: "Drinks around $8 add up fast when you study out a few nights a week." },
+      ],
+    },
+    audience: {
+      title: "Who it's for",
+      groups: [
+        { title: "Main users", items: ["College and university students who need somewhere to study, meet friends or work on group projects, often late into the evening"] },
+        { title: "Also for", items: ["Remote workers who need cafes with flexible hours", "People who grab their morning coffee at local cafes", "Anyone who uses cafes as a place to hang out or meet up"] },
+      ],
+    },
+    personasNote: "Proto-personas, built from my own experience as a student and the people I see studying in Toronto cafes.",
+    personas: [
+      {
+        name: "Maya Tran",
+        initials: "MT",
+        meta: ["20", "2nd-year college student", "Commutes downtown on the TTC"],
+        quote: "I just need somewhere open past 9 with Wi-Fi and a plug. Is that too much to ask?",
+        bio: "Maya studies best away from home, where her younger siblings make it hard to focus. After evening classes she looks for a cafe near campus or along her ride home, and usually stays two to four hours. She finds most of her spots on TikTok.",
+        lists: [
+          { title: "Goals", items: ["Find a cafe open late enough to finish her work", "Wi-Fi and an outlet so her laptop lasts", "A quiet corner to focus, or a bigger table for group projects", "Keep each visit under about $10"] },
+          { title: "Frustrations", items: ["Cafes that close at 7 or 8 pm", "Arriving to find no Wi-Fi, or every outlet taken", "Losing track of good spots she saw on TikTok", "Checking several apps for hours, location and reviews"] },
+          { title: "What she needs", items: ["\"Open now\" and \"Open late\" filters", "Amenities shown before she goes", "A map of what's close to her route", "A place to save cafes she loves"] },
+        ],
+      },
+      {
+        name: "Daniel Osei",
+        initials: "DO",
+        meta: ["28", "Remote worker", "Works from cafes three days a week"],
+        quote: "I need to know which cafes won't close on me halfway through the afternoon.",
+        bio: "Daniel works from home but gets restless, so he moves to a cafe for a change of scene. He cares about reliable Wi-Fi, outlets, and staying a few hours without feeling rushed.",
+        lists: [
+          { title: "Goals", items: ["Reliable Wi-Fi for video calls", "Hours that cover his whole workday", "A few go-to spots in different neighbourhoods"] },
+          { title: "Frustrations", items: ["Cafes with no outlets or slow Wi-Fi", "Not knowing the price before he goes"] },
+        ],
+      },
+    ],
+    journey: {
+      title: "A weeknight, before and after",
+      text: "Maya has an assignment due tomorrow and wants to study near campus after her 6 pm class.",
+      steps: [
+        { time: "6:15 pm", title: "Class ends", before: "Opens Google Maps and searches \"cafes near me\".", after: "Opens Cafe Finder. The map already shows the cafes around campus." },
+        { time: "6:20 pm", title: "Checking hours", before: "Taps into each cafe to find its hours. Half of them close at 7 or 8.", after: "Turns on \"Open late\". Only cafes open past 9 stay on the map." },
+        { time: "6:25 pm", title: "Wi-Fi and outlets", before: "Scrolls reviews and TikToks to guess whether there's Wi-Fi.", after: "Adds \"Wi-Fi\" and \"Outlets\". Each card shows them at a glance." },
+        { time: "6:30 pm", title: "Choosing a spot", before: "Picks one and hopes for the best. It's packed, with no outlets free.", after: "Opens the cafe page to check photos, price and hours, then gets directions." },
+        { time: "Next week", title: "Coming back", before: "Can't remember the name of the good cafe she found last month.", after: "It's saved in Favourites, ready for her next late night." },
+      ],
+    },
+    goals: {
+      title: "What it had to do",
+      text: "From my creative brief: the goals I set before designing anything.",
+      groups: [
+        { title: "Features", items: ["Show nearby cafes with hours, location and amenities", "Filter by open now, early opens, late closers, Wi-Fi, outlets and quiet space", "Give directions", "Link to each cafe's website", "Bookmark and save cafes"] },
+        { title: "Experience", items: ["Easy navigation with a simple, clear menu", "Quick to use on the go", "Clear filters to narrow things down fast", "Map and list together for browsing", "Practical info first: hours, Wi-Fi, atmosphere and price ($ to $$$)"] },
+        { title: "Interface", items: ["Minimal design that never overcomplicates the idea", "Home splits a map and a scrollable list, with \"Open now\" highlighted", "Simple toggle filters", "Cafe pages with hours, photos, address, ratings and price", "Cards with name, hours and key amenities", "A bottom menu for Home, Favourites and Profile"] },
+      ],
+    },
     process: [
       {
         title: "Set the goals",
-        text: "I started by writing down what the app had to do: a homepage split between a map and a scrollable list of nearby cafes, simple toggle filters, a detail page for each cafe, and a bottom menu for home, favourites and profile.",
+        text: "I started with a creative brief: who the app is for, what it has to do and how it should feel. Students came first, with remote workers and coffee lovers second. Then I listed the must-haves: a home page split between a map and a list of nearby cafes, simple toggle filters, a page for each cafe and a bottom menu for Home, Favourites and Profile.",
       },
       {
         title: "Map the app",
-        text: "Everything branches from Home: Profile, Search & Filters, the Cafe Detail Page and Favourites. Filters cover what people look for, like open now, Wi-Fi, outlets and a quiet space.",
+        text: "Everything branches from Home. Profile holds settings and preferences. Search & Filters covers what students look for: open now, open early, open late, Wi-Fi, outlets and a quiet space. Each Cafe Detail Page shows hours, location, photos, reviews, price and a link to the website, and Favourites keeps your saved cafes.",
         image: "/work/cafe/sitemap.webp",
         alt: "Site map: Home leads to Profile, Search and Filters, Cafe Detail Page and Favourites, each with its own list",
       },
       {
         title: "Design it in Illustrator",
-        text: "The base design came first: a big rounded photo, then the name, rating, address, tags, the cafe's story, hours and more photos, on a calm cream background.",
+        text: "I designed the cafe page first, because it holds the most information: a big rounded photo, then the name, rating and address, tags, the cafe's story, hours and more photos, on a calm cream background so the photos stand out.",
         image: "/work/cafe/illustrator.webp",
         alt: "Illustrator design of the ICHA TEA cafe page",
         tall: true,
       },
       {
         title: "Turn it into code",
-        text: "Then I rebuilt the design as a phone-sized site with HTML, CSS and Bootstrap, and published it on GitHub Pages.",
+        text: "Then I rebuilt the designs as a phone-sized site with HTML, CSS and Bootstrap 5, kept the same palette and spacing as my Illustrator files, and published it on GitHub Pages so anyone can try it.",
         image: "/work/cafe/cafe.webp",
         alt: "The coded ICHA TEA cafe page",
         tall: true,
       },
     ],
+    decisions: [
+      { title: "Built around late nights", text: "Hours are the first thing students check, so the filter chips sit right under the map, one tap away." },
+      { title: "Minimal first", text: "Each screen only shows what helps you choose a cafe quickly. The full story lives one tap away on the cafe page." },
+      { title: "Map and list together", text: "The map shows what's close at a glance. The list under it gives names, ratings and tags, so you can compare without opening every cafe." },
+      { title: "Saved for next time", text: "A bookmark in the bottom menu keeps the cafes you love close, so a good find doesn't get lost." },
+    ],
+    outcome:
+      "A working, phone-sized site you can open today, built from a brief I wrote around a real problem in my own student life. Next, I'd like to add live opening hours, the Wi-Fi and outlet filters from my brief, and test it with classmates who study late.",
     palette: {
       title: "A warm, simple palette",
       text: "Deep berry red and warm brown for accents and headers, for coffee and cafe vibes. Beige and cream for a soft, neutral background that feels calm. Bolder reds highlight important things, like \"open now\".",
@@ -172,13 +253,7 @@ export const projects = [
         { title: "Cafe page", text: "Photo, rating, address, story, hours and photos.", image: "/work/cafe/cafe.webp", alt: "Cafe page for ICHA TEA" },
       ],
     },
-    decisions: [
-      { title: "Minimal first", text: "Only what helps someone choose a cafe quickly." },
-      { title: "Map and list together", text: "The map gives a quick visual; the list gives the details." },
-      { title: "Simple cards", text: "Each cafe is a card for quick looking, with the full story one tap away." },
-    ],
     gallery: [],
-    outcome: "",
     image: "/work/cafe-finder.webp",
     alt: "Three Cafe Finder screens on phones",
     links: [
@@ -269,6 +344,62 @@ export const projects = [
         title: "The risk",
         text: "Identified the risk that clinic-tested results may not hold in real homes, which have clutter, different lighting, pets, and family.",
       },
+    ],
+    // From Kiara's HCI Trends paper: the bigger trend this proposal sits in.
+    chapters: [
+      {
+        eyebrow: "The bigger trend",
+        title: "Why rehab is moving home",
+        lead: "Most of physical therapy happens outside the clinic. Patients go home with exercises to do between appointments, and the ones who keep them up recover better. But home exercises are repetitive and nobody is watching, so many people stop.",
+        paragraphs: [
+          "One way the industry is trying to fix this is with exergames: video games you play by moving your body. They are part of mobile health, or mHealth, which uses phones, tablets and apps to care for people outside the clinic and keep patients and providers in touch.",
+          "Many of these apps use gamification, adding game features like points, levels, progress bars and challenges to something that isn't a game, so people feel more motivated to keep going. Regular games show how strong this can be. Pokémon GO wasn't made as a health app, but it still raised daily step counts by 25% across more than 32,000 users.",
+          "Rehab apps are still early with game features, and there isn't strong proof yet that they help patients heal. That's exactly why the HCI design matters so much.",
+        ],
+        stats: [
+          { value: "350K+", label: "health apps available in app stores worldwide" },
+          { value: "+25%", label: "daily steps from Pokémon GO, across 32,000+ users" },
+          { value: "80%+", label: "of VR rehab research published in the last ten years" },
+          { value: "US$2.3B", label: "expected virtual rehab market by 2030, growing about 24.4% a year" },
+        ],
+        statsNote: "Exergaming research jumped after 2010 and peaked in 2020 to 2021 (Kayhan et al., 2025). Market estimate from P&S Intelligence.",
+      },
+      {
+        eyebrow: "Who's investing",
+        title: "The industry is already here",
+        cards: [
+          { title: "Penumbra", text: "Makes the REAL y-Series, a full-body VR rehab system, and has teamed up with the U.S. Veterans Health Administration to test, build and roll out VR rehab tools." },
+          { title: "Hinge Health", text: "Uses motion tracking to guide people through exercise therapy at home. It went public in May 2025, raised about $437 million and grew its revenue by 51% that year." },
+          { title: "Clinics", text: "Therapists are starting to use game features like levelling up, feedback and task-based challenges as a way to deliver therapy, not replace it (Exergame Fitness, 2026)." },
+        ],
+      },
+      {
+        eyebrow: "Designing for patients",
+        title: "What good rehab HCI needs",
+        lead: "These tools only work if they're designed with the patient in mind. If an app is confusing, patients will quit it the same way they quit their home exercises.",
+        cards: [
+          { title: "Easy to use", text: "Simple screens and clear steps, so patients spend their energy on the exercise, not the interface." },
+          { title: "Clear about what to do", text: "Show exactly which movement comes next and whether it was done right." },
+          { title: "Fun, not too much", text: "Points and challenges should motivate without overwhelming or distracting." },
+          { title: "Made for every body", text: "Many rehab patients are older, in pain or can't move very well. The app has to work for them, not just for people who already like video games." },
+          { title: "Supports the therapist", text: "A game can track movement, but it doesn't have a therapist's experience or personal connection. It should help therapy, never replace it." },
+        ],
+      },
+      {
+        eyebrow: "What's next",
+        title: "Where AI could help",
+        paragraphs: [
+          "Some healthcare facilities are looking into AI tools that compare a patient's movements to data from healthy people (Patel, 2026). Since every body and injury is different, this could help therapists build plans that fit each patient, faster than they could by hand.",
+          "AI could also correct a patient's form in real time and predict how their recovery will go. For someone exercising alone at home, that means knowing right away if a movement is wrong, and fixing it before they get hurt.",
+          "If designers, developers and therapists work together, exergames and AI can help solve the real problem: keeping patients motivated after they leave the clinic.",
+        ],
+      },
+    ],
+    sources: [
+      "Dawson, J., Nee, R., Ramirez, C., Reyes, S., Sanchez, D., Sukhadia, T., & Bartlett, A. (2025). Gamification in mHealth apps for rehabilitation: Protocol for a scoping review. JMIR Research Protocols, 14, e63600.",
+      "Exergame Fitness. (2026, February 26). Integrating gamified movement into physical therapy: Best practices for clinicians.",
+      "Kang, D., Park, J., & Eun, S.-D. (2023). Home-based virtual reality exergame program after stroke rehabilitation for patients with stroke. Life, 13(12), 2256.",
+      "Patel, M. (2026, June 21). 2026 advancements in physical therapy: Technology transforming rehabilitation. SPRY.",
     ],
     outcome:
       "Recommended testing with five real patients and a therapist present, followed by a small pilot, before any full rollout.",
