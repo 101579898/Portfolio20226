@@ -127,10 +127,23 @@ export default function CaseStudy({ project: p, titleId }) {
         </section>
       ) : null}
 
-      {p.screens?.items?.length ? (
+      {p.screens?.items?.length || p.screens?.versions?.length ? (
         <section className="case-block" aria-labelledby={id(p, "scr")}>
           <CaseTitle id={id(p, "scr")}>{p.screens.title}</CaseTitle>
-          <PhoneCarousel items={p.screens.items} label={p.screens.title} />
+          {p.screens.versions?.length ? (
+            // each version of the app gets its own phone, newest first
+            p.screens.versions.map((v, i) => (
+              <div key={v.label} className={`case-version ${i ? "is-older" : ""}`}>
+                <div className="case-version-head">
+                  <span className="case-version-tag">{v.label}</span>
+                  {v.text ? <p>{v.text}</p> : null}
+                </div>
+                <PhoneCarousel items={v.items} label={`${p.screens.title}: ${v.label}`} status={v.status} />
+              </div>
+            ))
+          ) : (
+            <PhoneCarousel items={p.screens.items} label={p.screens.title} />
+          )}
         </section>
       ) : null}
 
