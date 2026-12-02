@@ -6,13 +6,15 @@
 //   items – [{ title, text, image, alt }]
 //   first – the number of the first item (so steps can read 03, 04)
 //   total – the number to count up to (defaults to the number of items)
+//   status – colour of a status bar above the screens, so the notch sits on it
+//            (for screenshots taken without the phone's own status bar)
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 
 const pad = (n) => String(n).padStart(2, "0");
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export default function PhoneCarousel({ items, label = "Screens", first = 1, total }) {
+export default function PhoneCarousel({ items, label = "Screens", first = 1, total, status }) {
   const track = useRef(null);
   const glide = useRef(0);
   const [at, setAt] = useState(0);
@@ -74,7 +76,7 @@ export default function PhoneCarousel({ items, label = "Screens", first = 1, tot
   const now = items[at] || items[0];
   return (
     <div className="carousel" role="group" aria-roledescription="carousel" aria-label={label}>
-      <div className="phone carousel-phone is-tall-screen">
+      <div className={`phone carousel-phone is-tall-screen ${status ? "has-status" : ""}`} style={status ? { "--status": status } : undefined}>
         <div className="phone-screen">
           <div
             className="carousel-track"

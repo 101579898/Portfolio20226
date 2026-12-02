@@ -554,3 +554,13 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
   .case-tab-text { padding: 10px 16px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .case-tab-text::before { filter: none; } }
+
+/* app versions in the coded screens: newest first, the original smaller below */
+.case-version + .case-version { margin-top: clamp(48px, 8vh, 88px); padding-top: clamp(32px, 5vh, 56px); border-top: 1px dashed rgba(220, 177, 194, 0.25); }
+.case-version-head { display: grid; justify-items: center; gap: 10px; max-width: 60ch; margin: 0 auto clamp(20px, 4vh, 36px); text-align: center; }
+.case-version-tag { padding: 6px 14px; border: 1px solid rgba(220, 177, 194, 0.5); border-radius: 999px; background: rgba(220, 177, 194, 0.1); font-family: var(--font-pixel), monospace; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); box-shadow: 0 0 18px -6px rgba(196, 160, 255, 0.6); }
+.case-version-head p { margin: 0; line-height: 1.6; color: var(--soft); }
+.case-version.is-older .carousel-phone { --pw: clamp(190px, 18vw, 240px); }
+.case-version.is-older .case-version-tag { border-color: rgba(217, 207, 226, 0.3); background: none; color: var(--muted); box-shadow: none; }
+.carousel-phone.has-status .phone-screen { background: var(--status); }
+.carousel-phone.has-status .carousel-track { box-sizing: border-box; padding-top: 9%; background: var(--status); }
