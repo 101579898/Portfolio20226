@@ -82,7 +82,7 @@ export function Audience({ id, audience: a }) {
 export function Personas({ id, personas, note }) {
   return (
     <section className="case-block" aria-labelledby={id}>
-      <CaseTitle id={id} label="user_profiles.exe">User profiles</CaseTitle>
+      <CaseTitle id={id} label="user_profiles.exe">{personas.length > 1 ? "User profiles" : "User profile"}</CaseTitle>
       {note ? <p className="case-note">{note}</p> : null}
       <div className="personas">
         {personas.map((u, i) => (
