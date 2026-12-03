@@ -467,3 +467,25 @@ html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 /* the paragraph and the "Where does that come from?" drop-down share one width */
 .profile-story { --read-w: 44rem; }
 .profile-story .lede, .profile-story .story-box { width: 100%; max-width: var(--read-w); box-sizing: border-box; }
+
+/* ── The small playlist in Contact, where bloom_09 was: same frame and tag, a lavender
+   CD that turns while music plays, and Spotify's compact player under it ── */
+.contact-art:has(.mini-player) { flex: 0 1 340px; }
+.mini-player { width: 100%; padding: 46px 14px 14px; background: rgba(7, 6, 11, 0.72); border-color: rgba(196, 178, 220, 0.3); }
+.mini-player .tag { top: 12px; left: 12px; }
+.mini-cd { position: relative; display: block; width: 46%; aspect-ratio: 1; margin: 0 auto 16px; border-radius: 50%;
+  background:
+    conic-gradient(from 30deg, transparent 0 12%, rgba(255, 255, 255, 0.28) 16%, transparent 22% 58%, rgba(255, 255, 255, 0.2) 62%, transparent 68%),
+    repeating-radial-gradient(circle, #b9a6e0 0 3px, #a592d2 3px 6px, #9581c4 6px 9px);
+  box-shadow: 0 0 0 2px #6d5a9c, 0 0 26px rgba(159, 139, 198, 0.45);
+  animation: miniSpin 4s linear infinite; animation-play-state: paused; }
+.mini-cd i { position: absolute; inset: 36%; border-radius: 50%; background: #d8cbf2; box-shadow: 0 0 0 2px #6d5a9c; }
+.mini-cd i::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: #07060b; box-shadow: inset 0 0 0 2px #6d5a9c; }
+.mini-player.is-playing .mini-cd { animation-play-state: running; }
+@keyframes miniSpin { to { rotate: 360deg; } }
+.mini-body { position: relative; }
+.mini-host { height: 80px; border-radius: 12px; overflow: hidden; }
+.mini-host iframe { display: block; border: 0; border-radius: 12px; }
+.mini-loading, .mini-fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; border: 1px dashed rgba(196, 178, 220, 0.35); border-radius: 12px; color: var(--muted); text-align: center; }
+.mini-fallback { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .mini-cd { animation: none; } }
