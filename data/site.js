@@ -105,6 +105,7 @@ export const music = {
 export const projects = [
   {
     slug: "cafe-finder",
+    layout: "simple", // the calmer case study layout (CaseSimple.jsx)
     section: "gallery",
     screen: "/work/cafe-finder-phone.webp",
     archive: "Digital cafe archive",
@@ -153,7 +154,7 @@ export const projects = [
         { title: "Also for", items: ["Remote workers who need cafes with flexible hours", "People who grab their morning coffee at local cafes", "Anyone who uses cafes as a place to hang out or meet up"] },
       ],
     },
-    personasNote: "Proto-personas, built from my own experience as a student and the people I see studying in Toronto cafes.",
+    personasNote: "A proto-persona, built from my own experience as a student and the people I see studying in Toronto cafes.",
     personas: [
       {
         name: "Maya Tran",
@@ -167,17 +168,6 @@ export const projects = [
           { title: "What she needs", items: ["\"Open now\" and \"Open late\" filters", "Amenities shown before she goes", "A map of what's close to her route", "A place to save cafes she loves"] },
         ],
       },
-      {
-        name: "Daniel Osei",
-        initials: "DO",
-        meta: ["28", "Remote worker", "Works from cafes three days a week"],
-        quote: "I need to know which cafes won't close on me halfway through the afternoon.",
-        bio: "Daniel works from home but gets restless, so he moves to a cafe for a change of scene. He cares about reliable Wi-Fi, outlets, and staying a few hours without feeling rushed.",
-        lists: [
-          { title: "Goals", items: ["Reliable Wi-Fi for video calls", "Hours that cover his whole workday", "A few go-to spots in different neighbourhoods"] },
-          { title: "Frustrations", items: ["Cafes with no outlets or slow Wi-Fi", "Not knowing the price before he goes"] },
-        ],
-      },
     ],
     journey: {
       title: "A weeknight, before and after",
@@ -188,22 +178,15 @@ export const projects = [
         { time: "Next week", title: "Coming back", before: "Forgets the good cafe's name.", after: "It's in Saved." },
       ],
     },
-    goals: {
-      title: "What it had to do",
-      text: "From my creative brief: the goals I set before designing anything.",
-      groups: [
-        { title: "Features", items: ["Show nearby cafes with hours, location and amenities", "Filter by open now, early opens, late closers, Wi-Fi, outlets and quiet space", "Give directions", "Link to each cafe's website", "Bookmark and save cafes"] },
-        { title: "Experience", items: ["Easy navigation with a simple, clear menu", "Quick to use on the go", "Clear filters to narrow things down fast", "Map and list together for browsing", "Practical info first: hours, Wi-Fi, atmosphere and price ($ to $$$)"] },
-        { title: "Interface", items: ["Minimal design that never overcomplicates the idea", "Home splits a map and a scrollable list, with \"Open now\" highlighted", "Simple toggle filters", "Cafe pages with hours, photos, address, ratings and price", "Cards with name, hours and key amenities", "A bottom menu for Home, Favourites and Profile"] },
-      ],
-    },
     process: [
       {
         title: "Set the goals",
+        short: "A creative brief: who it's for, what it has to do and how it should feel.",
         text: "I started with a creative brief: who the app is for, what it has to do and how it should feel. Students came first, with remote workers and coffee lovers second. Then I listed the must-haves: a home page split between a map and a list of nearby cafes, simple toggle filters, a page for each cafe and a bottom menu for Home, Favourites and Profile.",
       },
       {
         title: "Map the app",
+        short: "A site map with everything branching from Home.",
         text: "Everything branches from Home. Profile holds settings and preferences. Search & Filters covers what students look for: open now, open early, open late, Wi-Fi, outlets and a quiet space. Each Cafe Detail Page shows hours, location, photos, reviews, price and a link to the website, and Favourites keeps your saved cafes.",
         image: "/work/cafe/sitemap.webp",
         tag: "sitemap_02 0.98",
@@ -211,6 +194,7 @@ export const projects = [
       },
       {
         title: "Design it in Illustrator",
+        short: "The cafe page first, since it holds the most information.",
         text: "I designed the cafe page first, because it holds the most information: a big rounded photo, then the name, rating and address, tags, the cafe's story, hours and more photos, on a calm cream background so the photos stand out.",
         image: "/work/cafe/illustrator.webp",
         alt: "Illustrator design of the ICHA TEA cafe page",
@@ -218,6 +202,7 @@ export const projects = [
       },
       {
         title: "Turn it into code",
+        short: "HTML, CSS and Bootstrap in 2025, then JavaScript and a live Leaflet map in 2026.",
         text: "Then I rebuilt the designs as a phone-sized site with HTML, CSS and Bootstrap 5, kept the same palette and spacing as my Illustrator files, and published it on GitHub Pages. Later I came back and added JavaScript and a live Leaflet map, so it now shows 69 real Toronto cafes you can search, filter and save.",
         image: "/work/cafe/v2/cafe.webp",
         alt: "The coded ICHA TEA cafe page",

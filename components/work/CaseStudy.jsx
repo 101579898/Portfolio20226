@@ -7,6 +7,7 @@ import { asset } from "@/lib/asset";
 import PhoneFrame from "../PhoneFrame";
 import PhoneCarousel from "./PhoneCarousel";
 import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
+import CaseSimple from "./CaseSimple";
 
 const url = (href) => (/^https?:/.test(href) ? href : asset(href));
 const id = (p, s) => `${p.slug}-${s}`;
@@ -25,6 +26,8 @@ function Links({ project }) {
 }
 
 export default function CaseStudy({ project: p, titleId }) {
+  // a calmer, template-like layout for projects that ask for it
+  if (p.layout === "simple") return <CaseSimple project={p} titleId={titleId} />;
   return (
     <article className="case" style={{ "--hue": p.hue }}>
       <header className="case-top">
