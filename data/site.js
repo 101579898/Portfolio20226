@@ -356,54 +356,19 @@ export const projects = [
         text: "Identified the risk that clinic-tested results may not hold in real homes, which have clutter, different lighting, pets, and family.",
       },
     ],
-    // From Kiara's HCI Trends paper: the bigger trend this proposal sits in.
+    // From Kiara's HCI Trends paper (linked below): kept short on purpose.
     chapters: [
       {
         eyebrow: "The bigger trend",
         title: "Why rehab is moving home",
-        lead: "Most of physical therapy happens outside the clinic. Patients go home with exercises to do between appointments, and the ones who keep them up recover better. But home exercises are repetitive and nobody is watching, so many people stop.",
-        paragraphs: [
-          "One way the industry is trying to fix this is with exergames: video games you play by moving your body. They are part of mobile health, or mHealth, which uses phones, tablets and apps to care for people outside the clinic and keep patients and providers in touch.",
-          "Many of these apps use gamification, adding game features like points, levels, progress bars and challenges to something that isn't a game, so people feel more motivated to keep going. Regular games show how strong this can be. Pokémon GO wasn't made as a health app, but it still raised daily step counts by 25% across more than 32,000 users.",
-          "Rehab apps are still early with game features, and there isn't strong proof yet that they help patients heal. That's exactly why the HCI design matters so much.",
-        ],
+        lead: "Most physical therapy happens at home, between appointments. But home exercises are repetitive and nobody is watching, so many people stop. Gamified exergames, games you play by moving your body, are one way the industry is trying to fix that.",
         stats: [
           { value: "350K+", label: "health apps available in app stores worldwide" },
           { value: "+25%", label: "daily steps from Pokémon GO, across 32,000+ users" },
           { value: "80%+", label: "of VR rehab research published in the last ten years" },
-          { value: "US$2.3B", label: "expected virtual rehab market by 2030, growing about 24.4% a year" },
+          { value: "US$2.3B", label: "expected virtual rehab market by 2030" },
         ],
-        statsNote: "Exergaming research jumped after 2010 and peaked in 2020 to 2021 (Kayhan et al., 2025). Market estimate from P&S Intelligence.",
-      },
-      {
-        eyebrow: "Who's investing",
-        title: "The industry is already here",
-        cards: [
-          { title: "Penumbra", text: "Makes the REAL y-Series, a full-body VR rehab system, and has teamed up with the U.S. Veterans Health Administration to test, build and roll out VR rehab tools." },
-          { title: "Hinge Health", text: "Uses motion tracking to guide people through exercise therapy at home. It went public in May 2025, raised about $437 million and grew its revenue by 51% that year." },
-          { title: "Clinics", text: "Therapists are starting to use game features like levelling up, feedback and task-based challenges as a way to deliver therapy, not replace it (Exergame Fitness, 2026)." },
-        ],
-      },
-      {
-        eyebrow: "Designing for patients",
-        title: "What good rehab HCI needs",
-        lead: "These tools only work if they're designed with the patient in mind. If an app is confusing, patients will quit it the same way they quit their home exercises.",
-        cards: [
-          { title: "Easy to use", text: "Simple screens and clear steps, so patients spend their energy on the exercise, not the interface." },
-          { title: "Clear about what to do", text: "Show exactly which movement comes next and whether it was done right." },
-          { title: "Fun, not too much", text: "Points and challenges should motivate without overwhelming or distracting." },
-          { title: "Made for every body", text: "Many rehab patients are older, in pain or can't move very well. The app has to work for them, not just for people who already like video games." },
-          { title: "Supports the therapist", text: "A game can track movement, but it doesn't have a therapist's experience or personal connection. It should help therapy, never replace it." },
-        ],
-      },
-      {
-        eyebrow: "What's next",
-        title: "Where AI could help",
-        paragraphs: [
-          "Some healthcare facilities are looking into AI tools that compare a patient's movements to data from healthy people (Patel, 2026). Since every body and injury is different, this could help therapists build plans that fit each patient, faster than they could by hand.",
-          "AI could also correct a patient's form in real time and predict how their recovery will go. For someone exercising alone at home, that means knowing right away if a movement is wrong, and fixing it before they get hurt.",
-          "If designers, developers and therapists work together, exergames and AI can help solve the real problem: keeping patients motivated after they leave the clinic.",
-        ],
+        statsNote: "More in my HCI Trends paper, linked above.",
       },
     ],
     sources: [
@@ -416,6 +381,7 @@ export const projects = [
       "Recommended testing with five real patients and a therapist present, followed by a small pilot, before any full rollout.",
     image: "/work/rehab-hci.webp",
     alt: "Illustration on a phone of a patient and a therapist shaking hands",
+    links: [{ label: "Read my paper (PDF)", href: "/Kiara-Gonzalez-Layne-HCI-Trends.pdf" }],
     hue: 210,
   },
 ];
