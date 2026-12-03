@@ -11,8 +11,8 @@ export default function Home() {
     <>
       <BootScreen />
       <Journey />
-      <Profile />
       <Gallery />
+      <Profile />
       <WorkSection />
       <Music />
       <Contact />

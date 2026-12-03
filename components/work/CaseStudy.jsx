@@ -70,6 +70,14 @@ export default function CaseStudy({ project: p, titleId }) {
         </div>
       </div>
 
+      {/* a wide look at the app, framed like the pixel pictures (bloom_09) */}
+      {p.showcase ? (
+        <figure className="case-shot case-showcase" data-in>
+          <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} loading="lazy" />
+          {p.showcase.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
+        </figure>
+      ) : null}
+
       {/* the story first: why it was made, and who it's for */}
       {p.why ? <Chapter id={id(p, "why")} chapter={p.why} big /> : null}
       {p.audience ? <Audience id={id(p, "aud")} audience={p.audience} /> : null}
@@ -88,7 +96,12 @@ export default function CaseStudy({ project: p, titleId }) {
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                {s.image ? <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" /> : null}
+                {s.image ? (
+                  <figure className="case-shot">
+                    <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" />
+                    {s.tag ? <span className="tag" aria-hidden="true">{s.tag}</span> : null}
+                  </figure>
+                ) : null}
               </li>
             )))}
           </ol>

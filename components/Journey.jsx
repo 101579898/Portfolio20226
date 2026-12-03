@@ -67,12 +67,12 @@ export default function Journey() {
     };
   }, []);
 
-  // Following the star takes one scroll (wheel, swipe or key): down flies to About,
-  // up from the top of About flies back. Anything lower on the page scrolls normally.
+  // Following the star takes one scroll (wheel, swipe or key): down flies to the Gallery
+  // (selected work), up from its top flies back. Anything lower on the page scrolls normally.
   // Scrolling again on the way hurries the flight, or turns it around. Reduced motion
   // has no smooth scroll, so nothing is taken over there.
   useEffect(() => {
-    const about = document.getElementById("about");
+    const about = document.getElementById("work");
     if (!about || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const landing = () => Math.round(about.getBoundingClientRect().top + scrollY - 80);
 
@@ -264,7 +264,7 @@ export default function Journey() {
               <span className="scroll-dot" aria-hidden="true" />
               Scroll to follow the star
             </p>
-            <a className="skip-intro" href="#about">Skip to about ↓</a>
+            <a className="skip-intro" href="#work">Skip to work ↓</a>
           </div>
         </div>
         <div className="transmission-dock" ref={message}>

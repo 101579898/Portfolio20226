@@ -264,8 +264,8 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .card-art-phone .phone { --pw: min(46cqw, 44cqh) !important; }
 
 /* ── Gallery: a small digital archive (components/work/Gallery.jsx) ──────── */
-.gallery { --neon: 255, 96, 206; }
-.gallery-sub { margin: 10px 0 0; text-align: center; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ff9ee0; text-shadow: 0 0 10px rgba(var(--neon), 0.5); }
+.gallery { --neon: 172, 152, 224; }
+.gallery-sub { margin: 10px 0 0; text-align: center; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: #cdbdf0; text-shadow: 0 0 10px rgba(var(--neon), 0.5); }
 .archive { position: relative; margin-top: clamp(30px, 6vh, 64px); padding: clamp(26px, 4vw, 48px) 0; }
 /* thin technical grid: dashed verticals and two hairlines, very faint */
 .archive-grid { position: absolute; inset: 0 calc(var(--gutter) * -0.5); pointer-events: none;
@@ -307,7 +307,7 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .specimen-tag { left: 0; top: 4px; }
 .specimen-coords { right: 0; bottom: 8px; text-align: right; color: rgba(var(--neon), 0.85); text-shadow: 0 0 8px rgba(var(--neon), 0.5); opacity: 0; transition: opacity 0.5s ease; white-space: pre; }
 .specimen-link.is-active .specimen-coords { opacity: 1; }
-.specimen-name { position: absolute; right: -6px; top: 50%; writing-mode: vertical-rl; translate: 0 -50%; font-family: var(--font-pixel), monospace; font-size: clamp(1.2rem, 1.6vw, 1.6rem); letter-spacing: 0.32em; text-transform: uppercase; white-space: nowrap; color: rgba(255, 220, 245, 0.9); text-shadow: 0 0 10px rgba(var(--neon), 0.9), 0 0 22px rgba(var(--neon), 0.5); opacity: 0.55; transition: opacity 0.6s ease; max-height: 92%; overflow: hidden; }
+.specimen-name { position: absolute; right: -6px; top: 50%; writing-mode: vertical-rl; translate: 0 -50%; font-family: var(--font-pixel), monospace; font-size: clamp(1.2rem, 1.6vw, 1.6rem); letter-spacing: 0.32em; text-transform: uppercase; white-space: nowrap; color: rgba(232, 224, 250, 0.9); text-shadow: 0 0 10px rgba(var(--neon), 0.9), 0 0 22px rgba(var(--neon), 0.5); opacity: 0.55; transition: opacity 0.6s ease; max-height: 92%; overflow: hidden; }
 .specimen-link.is-active .specimen-name { opacity: 1; }
 .specimen-text { display: grid; justify-items: start; gap: 10px; padding: 0 4px; }
 .specimen-meta { margin: 0; font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.1em; color: rgba(var(--neon), 0.85); }
@@ -375,12 +375,12 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .specimen-link.is-active :is(.tile-stage .phone, .tile-card) { translate: 0 -1.5cqh; }
 .tile-phone, .tile-art { display: none; }
 /* the veil: soft and glowing at rest, sharp as it parts */
-.pixel-hover { filter: blur(var(--veil-blur, 1px)) drop-shadow(0 0 calc(5px * var(--veil-glow, 1)) rgba(var(--neon, 255, 96, 206), 0.95)); mix-blend-mode: normal; }
+.pixel-hover { filter: drop-shadow(0 0 calc(5px * var(--veil-glow, 1)) rgba(var(--neon, 255, 96, 206), 0.95)); mix-blend-mode: normal; }
 /* under the veil the picture sits dimmer, so the glowing pixels read first */
 .phone-screen > img, .tile-card > img { transition: filter 0.8s ease; }
 .specimen-link:not(.is-active) :is(.phone-screen, .tile-card) > img { filter: brightness(0.55) saturate(0.7); }
 .specimen-tile .specimen-tag, .specimen-tile .specimen-coords { z-index: 2; color: rgba(243, 236, 244, 0.85); text-shadow: 0 0 8px rgba(7, 6, 11, 0.9); }
-.specimen-tile .specimen-coords { color: rgba(255, 158, 224, 0.95); }
+.specimen-tile .specimen-coords { color: rgba(190, 172, 232, 0.95); }
 @media (max-width: 860px) { .specimen-text h3 { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .pixel-hover { display: none; } .tile-stage .phone, .tile-card { transition: none; } }
 
@@ -425,7 +425,7 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 @media (max-width: 860px) { .case-steps li.is-tall, .case-steps li.is-tall:nth-child(even) { grid-template-columns: minmax(0, 1fr); justify-items: center; } .case-steps li.is-tall > div { justify-self: stretch; } }
 
 /* ── Gallery v4: the specimen poster look on each square ─────────────────── */
-.specimen-tile { background: radial-gradient(80% 70% at 50% 45%, rgba(var(--neon), 0.1), transparent 70%), #050308; box-shadow: 0 40px 80px -46px #000, inset 0 0 0 1px rgba(255, 158, 224, 0.16); overflow: hidden; }
+.specimen-tile { background: radial-gradient(80% 70% at 50% 45%, rgba(var(--neon), 0.1), transparent 70%), #050308; box-shadow: 0 40px 80px -46px #000, inset 0 0 0 1px rgba(190, 172, 232, 0.16); overflow: hidden; }
 .tile-lines { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
   background:
     repeating-linear-gradient(180deg, rgba(var(--neon), 0.7) 0 5px, transparent 5px 12px) 9% 0 / 1px 100% no-repeat,
@@ -438,16 +438,16 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .tile-star { position: absolute; z-index: 2; font-family: var(--font-sans), sans-serif; font-size: 7cqw; font-weight: 300; line-height: 1; color: #fff; text-shadow: 0 0 8px rgba(var(--neon), 1), 0 0 20px rgba(var(--neon), 0.7); pointer-events: none; }
 .tile-star.t1 { left: 5%; top: 20%; }
 .tile-star.t2 { right: 5%; bottom: 6%; }
-.specimen-tile .specimen-tag { left: 13%; top: 11%; font-size: clamp(0.75rem, 2.2cqw, 1rem); line-height: 1.7; color: rgba(255, 236, 248, 0.9); text-shadow: 0 0 8px rgba(var(--neon), 0.6); }
-.specimen-tile .specimen-coords { opacity: 1; right: 22%; left: auto; bottom: 30%; top: auto; text-align: left; font-size: clamp(0.75rem, 2.2cqw, 1rem); line-height: 1.5; color: rgba(255, 236, 248, 0.9); text-shadow: 0 0 8px rgba(var(--neon), 0.6); white-space: normal; }
-.tile-name { position: absolute; z-index: 2; right: 10%; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font-family: var(--font-pixel), monospace; font-size: clamp(1.2rem, 5cqw, 2.1rem); letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; color: #ffe6f6; text-shadow: 0 0 10px rgba(var(--neon), 1), 0 0 26px rgba(var(--neon), 0.7); pointer-events: none; }
+.specimen-tile .specimen-tag { left: 13%; top: 11%; font-size: clamp(0.75rem, 2.2cqw, 1rem); line-height: 1.7; color: rgba(236, 230, 250, 0.9); text-shadow: 0 0 8px rgba(var(--neon), 0.6); }
+.specimen-tile .specimen-coords { opacity: 1; right: 22%; left: auto; bottom: 30%; top: auto; text-align: left; font-size: clamp(0.75rem, 2.2cqw, 1rem); line-height: 1.5; color: rgba(236, 230, 250, 0.9); text-shadow: 0 0 8px rgba(var(--neon), 0.6); white-space: normal; }
+.tile-name { position: absolute; z-index: 2; right: 10%; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font-family: var(--font-pixel), monospace; font-size: clamp(1.2rem, 5cqw, 2.1rem); letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; color: #ece6fa; text-shadow: 0 0 10px rgba(var(--neon), 1), 0 0 26px rgba(var(--neon), 0.7); pointer-events: none; }
 /* the subjects sit a little left, leaving room for the name, like the poster */
 .tile-stage { justify-items: start; padding-left: 16%; }
 .tile-stage .phone { --pw: 34cqw !important; }
 .tile-card { width: 58cqw; height: 58cqw; border-radius: 4cqw; }
 /* the real work underneath is at full colour: shown as the pixels part */
 .specimen-link:not(.is-active) :is(.phone-screen, .tile-card) > img { filter: none; }
-.pixel-hover { filter: blur(var(--veil-blur, 0.4px)) drop-shadow(0 0 calc(3px * var(--veil-glow, 1)) rgba(var(--neon, 255, 96, 206), 1)) drop-shadow(0 0 calc(9px * var(--veil-glow, 1)) rgba(var(--neon, 255, 96, 206), 0.55)); }
+.pixel-hover { filter: drop-shadow(0 0 calc(3px * var(--veil-glow, 1)) rgba(var(--neon, 255, 96, 206), 1)) drop-shadow(0 0 calc(9px * var(--veil-glow, 1)) rgba(var(--neon, 255, 96, 206), 0.55)); }
 .pixel-mask { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .specimen-tile .specimen-coords { right: auto; left: 13%; bottom: 9%; }
 @media (prefers-reduced-motion: reduce) { .pixel-mask { display: none; } }
@@ -460,7 +460,7 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 @media (max-width: 860px) { .tile-stage .phone { --pw: 29cqw !important; } .tile-card { width: 54cqw; height: 54cqw; } }
 
 /* coordinates: back to one quiet line in the bottom-right corner, brighter while pointing */
-.specimen-tile .specimen-coords { top: auto; left: auto; right: 5%; bottom: 4%; text-align: right; white-space: pre; font-size: clamp(0.8rem, 2.9cqw, 1rem); line-height: 1; letter-spacing: 0.08em; color: rgba(255, 158, 224, 0.95); text-shadow: 0 0 8px rgba(var(--neon), 0.45); opacity: 0.45; transition: opacity 0.4s ease; }
+.specimen-tile .specimen-coords { top: auto; left: auto; right: 5%; bottom: 4%; text-align: right; white-space: pre; font-size: clamp(0.8rem, 2.9cqw, 1rem); line-height: 1; letter-spacing: 0.08em; color: rgba(190, 172, 232, 0.95); text-shadow: 0 0 8px rgba(var(--neon), 0.45); opacity: 0.45; transition: opacity 0.4s ease; }
 .specimen-link.is-active .specimen-tile .specimen-coords, .specimen-link:focus-visible .specimen-tile .specimen-coords { opacity: 1; }
 
 /* phone steps in the process: one phone with words beside it, like the coded screens */
@@ -564,3 +564,20 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .case-version.is-older .case-version-tag { border-color: rgba(217, 207, 226, 0.3); background: none; color: var(--muted); box-shadow: none; }
 .carousel-phone.has-status .phone-screen { background: var(--status); }
 .carousel-phone.has-status .carousel-track { box-sizing: border-box; padding-top: 9%; background: var(--status); }
+
+/* the tracking tag on each Gallery project, like bloom_09 on Contact */
+.specimen-tile .specimen-track { z-index: 3; left: 11%; top: 21%; font-size: clamp(0.8rem, 2.6cqw, 1rem); border-color: #cdbdf0; color: #e6dcfa; background: rgba(5, 3, 8, 0.8); transition: opacity 0.5s ease; }
+.specimen-link.is-active .specimen-track { opacity: 0.55; }
+.pixel-hover { filter: drop-shadow(0 0 calc(2px * var(--veil-glow, 1)) rgba(var(--neon), 0.45)); }
+
+/* pictures in a case study, framed like the pixel pictures on Contact (bloom_09):
+   a thin outline like a webpage window, the picture inset, and a tracking tag */
+.case-shot { position: relative; margin: 0; padding: clamp(16px, 2.6vw, 34px); border: 1px solid rgba(150, 128, 190, 0.5); background: #050308; box-shadow: 0 40px 70px -44px #000; }
+.case-shot .tag { top: 10px; left: 10px; z-index: 1; }
+.case-steps .case-shot img { border-radius: 10px; box-shadow: none; }
+.case-showcase { margin-top: clamp(40px, 8vh, 90px); padding: clamp(20px, 3.4vw, 44px); }
+.case-showcase img { display: block; width: 100%; border-radius: 10px; }
+/* a small glow behind each step's words, so they don't float in empty space */
+.case-steps li > div { position: relative; isolation: isolate; }
+.case-steps li > div::before { content: ""; position: absolute; inset: -30% -20%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(150, 112, 220, 0.2), rgba(150, 112, 220, 0.07) 60%, transparent); filter: blur(12px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .case-steps li > div::before { filter: none; } }
