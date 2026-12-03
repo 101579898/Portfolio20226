@@ -1,6 +1,6 @@
 "use client";
 
-// Chapter 02: About, on one screen. Left: the profile card and skills. Right: who Kiara
+// Chapter 03: About (after the Gallery), on one screen. Left: the profile card and skills. Right: who Kiara
 // is, her design philosophy, a pixel message box that opens to tell where that passion
 // comes from, and one click to open her resume. (Education, experience and awards live
 // on the resume, not here.)
@@ -32,7 +32,7 @@ export default function Profile() {
     <section className="chapter profile" id="about" aria-labelledby="about-title">
       <div className="chapter-head">
         <Decode text="About / Profile" />
-        <Decode text="Chapter 02" />
+        <Decode text="Chapter 03" />
       </div>
 
       <div className="profile-grid">
@@ -63,7 +63,7 @@ export default function Profile() {
                 Open my resume <span aria-hidden="true">↗</span>
               </a>
             ) : null}
-            <a className="btn" href="#work">See my work <span aria-hidden="true">↓</span></a>
+            <a className="btn" href="#work">See my work <span aria-hidden="true">↑</span></a>
             <a className="btn text" href="#contact">Start a conversation</a>
           </Reveal>
           <p className="about-seeking">

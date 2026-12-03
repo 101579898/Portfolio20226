@@ -2,9 +2,9 @@ import Link from "next/link";
 import { profile } from "@/data/site";
 
 const links = [
-  { n: "02.", label: "About", href: "/#about" },
+  { n: "02.", label: "Work", href: "/#work" },
+  { n: "03.", label: "About", href: "/#about" },
   { n: "↳", label: "Skills", href: "/#skills" },
-  { n: "03.", label: "Work", href: "/#work" },
   { n: "04.", label: "Working on", href: "/#working-on", wide: true },
   { n: "05.", label: "Music", href: "/#music" },
   { n: "06.", label: "Contact", href: "/#contact" },

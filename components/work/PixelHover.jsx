@@ -1,7 +1,8 @@
 "use client";
 
-// The Gallery's pixel veil, after the "digital specimen" look: at rest the picture is
-// covered by a soft, blurred field of pink-lit pixels made from the picture itself.
+// The Gallery's pixel veil, in the same look as the bloom_09 lotus on Contact: at rest
+// the picture is covered by chunky, solid lavender pixels made from the picture itself,
+// shaded in a few flat steps like pixel art.
 // The longer and more the visitor moves over it, the more the pixels pull apart and
 // scatter outward from the pointer, uncovering the real work underneath. Moving away
 // lets them drift back together.
@@ -16,7 +17,7 @@
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 
-const CELL = 5; // one pixel square, in screen pixels
+const CELL = 7; // one pixel square, in screen pixels
 const GROW = 0.32; // how far the pixels part per second of simply pointing
 const MOVE = 1.6; // how far they part per full width of pointer movement
 const BACK = 0.55; // how fast they come back together per second
@@ -61,11 +62,15 @@ export default function PixelHover({ src, active, from, push = 0, reveal = false
       const k = Math.max(st.cols / img.naturalWidth, st.rows / img.naturalHeight);
       g.drawImage(img, (st.cols - img.naturalWidth * k) / 2, 0, img.naturalWidth * k, img.naturalHeight * k);
       const d = g.getImageData(0, 0, st.cols, st.rows).data;
-      // How strongly each square glows. Like the specimen poster, the subject glows and
-      // the empty background goes dark: lines, edges, photos and darker areas light up,
-      // flat light backgrounds do not.
+      // Like the bloom_09 lotus: the subject (lines, edges, photos, darker areas) becomes
+      // a shape of solid lavender pixels on black, and flat light backgrounds drop out.
+      // The shape is shaded in a few flat steps, pale lilac at the top to deeper violet
+      // at the bottom, the way the lotus is lit.
       const lums = new Float32Array(st.cols * st.rows);
       for (let i = 0; i < lums.length; i++) lums[i] = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255;
+      const STEPS = 5;
+      const dark = [92, 74, 140];
+      const light = [212, 198, 242];
       st.cells = new Array(lums.length);
       for (let y = 0; y < st.rows; y++) {
         for (let x = 0; x < st.cols; x++) {
@@ -76,11 +81,11 @@ export default function PixelHover({ src, active, from, push = 0, reveal = false
             edge = Math.max(edge, Math.abs(lums[i] - lums[j]));
           }
           const v = Math.min(1, Math.max(0, (1 - lums[i]) * 1.15 - 0.08 + edge * 2.4));
-          // bright glow is white-pink, softer glow hot pink
-          const r = 210 + 45 * v;
-          const gg = 50 + 190 * v * v;
-          const b = 170 + 80 * v;
-          st.cells[i] = { lum: v, c: `rgb(${r | 0},${gg | 0},${b | 0})` };
+          if (v < 0.16) { st.cells[i] = { lum: 0 }; continue; }
+          const t = (0.45 + 0.55 * v) * (1 - 0.5 * (y / st.rows)) + 0.2 * (1 - y / st.rows);
+          const q = Math.round(Math.min(1, t) * (STEPS - 1)) / (STEPS - 1);
+          const mix = (k) => Math.round(dark[k] + (light[k] - dark[k]) * q);
+          st.cells[i] = { lum: 1, c: `rgb(${mix(0)},${mix(1)},${mix(2)})` };
         }
       }
       draw();
@@ -103,7 +108,6 @@ export default function PixelHover({ src, active, from, push = 0, reveal = false
     const g = c.getContext("2d");
     g.clearRect(0, 0, st.w, st.h);
     const p = st.p;
-    c.style.setProperty("--veil-blur", `${(Math.max(0, 1 - p * 3) * 0.5).toFixed(2)}px`);
     c.style.setProperty("--veil-glow", (1 - p * 0.6).toFixed(2));
     // the glow is costly to redraw; it goes while the pixels are moving apart
     if ((p > 0.02) !== (c.dataset.parting === "1")) c.dataset.parting = p > 0.02 ? "1" : "0";
@@ -124,7 +128,7 @@ export default function PixelHover({ src, active, from, push = 0, reveal = false
     for (let y = 0; y < st.rows; y++) {
       for (let x = 0; x < st.cols; x++) {
         const cell = st.cells[y * st.cols + x];
-        if (cell.lum < 0.1 || (cell.lum < 0.3 && ((x * 7 + y * 13) % 5) > cell.lum * 12)) continue;
+        if (!cell.lum) continue;
         const dx = x - fx;
         const dy = y - fy;
         const dist = Math.hypot(dx, dy) / far;
@@ -132,10 +136,10 @@ export default function PixelHover({ src, active, from, push = 0, reveal = false
         const jit = ((x * 73 + y * 151) % 17) / 17;
         const sep = Math.min(1, Math.max(0, (p * 1.9 - dist * 0.9 - jit * 0.25) / 0.6));
         if (sep >= 0.98) continue;
-        const size = (CELL - 1.2) * (1 - sep * 0.82);
+        const size = CELL * (1 - sep * 0.82);
         const push = sep * sep * 26;
         const len = Math.hypot(dx, dy) || 1;
-        g.globalAlpha = (0.25 + cell.lum * 0.75) * (1 - sep * 0.9);
+        g.globalAlpha = 1 - sep * 0.9;
         g.fillStyle = cell.c;
         g.fillRect(x * CELL + (CELL - size) / 2 + (dx / len) * push, y * CELL + (CELL - size) / 2 + (dy / len) * push, size, size);
       }

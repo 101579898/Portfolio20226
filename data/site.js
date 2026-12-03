@@ -110,7 +110,7 @@ export const projects = [
     archive: "Digital cafe archive",
     title: "Cafe Finder",
     type: "UX / UI + Code",
-    year: "2025",
+    year: "2025 – 2026",
     role: "Everything: research, creative brief, site map, interface design and front-end code",
     tools: ["Adobe Illustrator", "HTML", "CSS", "JavaScript", "Bootstrap 5", "Leaflet maps", "GitHub Pages"],
     summary: "A cafe map for Toronto students who study late, showing who's open, Wi-Fi and outlets at a glance.",
@@ -181,13 +181,11 @@ export const projects = [
     ],
     journey: {
       title: "A weeknight, before and after",
-      text: "Maya has an assignment due tomorrow and wants to study near campus after her 6 pm class.",
+      text: "Maya wants to study near campus after her 6 pm class.",
       steps: [
-        { time: "6:15 pm", title: "Class ends", before: "Opens Google Maps and searches \"cafes near me\".", after: "Opens Cafe Finder. The map already shows the cafes around campus." },
-        { time: "6:20 pm", title: "Checking hours", before: "Taps into each cafe to find its hours. Half of them close at 7 or 8.", after: "Turns on \"Open late\". Only cafes open past 9 stay on the map." },
-        { time: "6:25 pm", title: "Wi-Fi and outlets", before: "Scrolls reviews and TikToks to guess whether there's Wi-Fi.", after: "Adds \"Wi-Fi\" and \"Outlets\". Each card shows them at a glance." },
-        { time: "6:30 pm", title: "Choosing a spot", before: "Picks one and hopes for the best. It's packed, with no outlets free.", after: "Opens the cafe page to check photos, price and hours, then gets directions." },
-        { time: "Next week", title: "Coming back", before: "Can't remember the name of the good cafe she found last month.", after: "It's saved in Favourites, ready for her next late night." },
+        { time: "6:15 pm", title: "Finding a spot", before: "Taps through Google Maps for hours. Half close at 8.", after: "Turns on \"Open late\" and sees what's open." },
+        { time: "6:20 pm", title: "Wi-Fi and outlets", before: "Guesses from reviews and TikToks.", after: "Sees Wi-Fi and outlets on each card." },
+        { time: "Next week", title: "Coming back", before: "Forgets the good cafe's name.", after: "It's in Saved." },
       ],
     },
     goals: {
@@ -208,6 +206,7 @@ export const projects = [
         title: "Map the app",
         text: "Everything branches from Home. Profile holds settings and preferences. Search & Filters covers what students look for: open now, open early, open late, Wi-Fi, outlets and a quiet space. Each Cafe Detail Page shows hours, location, photos, reviews, price and a link to the website, and Favourites keeps your saved cafes.",
         image: "/work/cafe/sitemap.webp",
+        tag: "sitemap_02 0.98",
         alt: "Site map: Home leads to Profile, Search and Filters, Cafe Detail Page and Favourites, each with its own list",
       },
       {
@@ -225,14 +224,8 @@ export const projects = [
         tall: true,
       },
     ],
-    decisions: [
-      { title: "Built around late nights", text: "Hours are the first thing students check, so the filter chips sit right under the map, one tap away." },
-      { title: "Minimal first", text: "Each screen only shows what helps you choose a cafe quickly. The full story lives one tap away on the cafe page." },
-      { title: "Map and list together", text: "The map shows what's close at a glance. The list under it gives names, ratings and tags, so you can compare without opening every cafe." },
-      { title: "Saved for next time", text: "A bookmark in the bottom menu keeps the cafes you love close, so a good find doesn't get lost." },
-    ],
     outcome:
-      "A working app you can open today, built from a brief I wrote around a real problem in my own student life. It now maps 69 real Toronto cafes. Next, I'd like to add verified opening hours, the Wi-Fi and outlet filters from my brief, and test it with classmates who study late.",
+      "A working app you can open today, built from a brief I wrote around a real problem in my own student life. The 2026 update turned it into a live map of 69 real Toronto cafes. Next, I'd like to add verified opening hours, the Wi-Fi and outlet filters from my brief, and test it with classmates who study late.",
     palette: {
       title: "A warm, simple palette",
       text: "Deep berry red and warm brown for accents and headers, for coffee and cafe vibes. Beige and cream for a soft, neutral background that feels calm. Bolder reds highlight important things, like \"open now\".",
@@ -247,17 +240,33 @@ export const projects = [
     },
     screens: {
       title: "The coded screens",
-      status: "#F4F1EA",
-      items: [
-        { title: "Home", text: "Your location, search and a live map of nearby cafes, with Nearby Cafes and quick filters like Saved, Coffee and Matcha underneath.", image: "/work/cafe/v2/home.webp", alt: "Cafe Finder home screen with location, search, a map of Toronto cafe pins and nearby cafe cards" },
-        { title: "Find a Cafe", text: "All 69 cafes in one place. Search by name, street or type, filter with one tap, and bookmark any cafe.", image: "/work/cafe/v2/find.webp", alt: "Find a Cafe screen with search, filter chips and a grid of cafe cards" },
-        { title: "Cafe page", text: "A big photo, then the name, type and address, with Directions, Save and Favourite, the cafe's story, hours and photos.", image: "/work/cafe/v2/cafe.webp", alt: "ICHA TEA cafe page with Directions, Save and Favourite buttons, its story and hours" },
-        { title: "Saved", text: "Cafes you want to try and the ones you keep going back to, ready for your next late night.", image: "/work/cafe/v2/saved.webp", alt: "Saved screen showing Project Seoul and ICHA TEA under Want to try" },
+      // newest first, with the original below it
+      versions: [
+        {
+          label: "2026 · Updated",
+          status: "#F4F1EA",
+          text: "I came back to it a year later: a live map of 69 real Toronto cafes, search and filters, and saved cafes, in the same warm palette.",
+          items: [
+            { title: "Home", text: "Your location, search and a live map of nearby cafes, with Nearby Cafes and quick filters like Saved, Coffee and Matcha underneath.", image: "/work/cafe/v2/home.webp", alt: "Cafe Finder home screen with location, search, a map of Toronto cafe pins and nearby cafe cards" },
+            { title: "Find a Cafe", text: "All 69 cafes in one place. Search by name, street or type, filter with one tap, and bookmark any cafe.", image: "/work/cafe/v2/find.webp", alt: "Find a Cafe screen with search, filter chips and a grid of cafe cards" },
+            { title: "Cafe page", text: "A big photo, then the name, type and address, with Directions, Save and Favourite, the cafe's story, hours and photos.", image: "/work/cafe/v2/cafe.webp", alt: "ICHA TEA cafe page with Directions, Save and Favourite buttons, its story and hours" },
+            { title: "Saved", text: "Cafes you want to try and the ones you keep going back to, ready for your next late night.", image: "/work/cafe/v2/saved.webp", alt: "Saved screen showing Project Seoul and ICHA TEA under Want to try" },
+          ],
+        },
+        {
+          label: "2025 · The original",
+          text: "Where it started: my first coded version, built straight from the Illustrator designs.",
+          items: [
+            { title: "Home", text: "Your location, search and a map, with nearby cafes below.", image: "/work/cafe/homepage.webp", alt: "Original Cafe Finder home screen with a map and two nearby cafes" },
+            { title: "Cafe page", text: "Photo, rating, address, story, hours and photos.", image: "/work/cafe/cafe.webp", alt: "Original cafe page for ICHA TEA" },
+          ],
+        },
       ],
     },
     gallery: [],
     image: "/work/cafe-finder.webp",
     alt: "Three Cafe Finder screens on phones",
+    showcase: { src: "/work/cafe-finder.webp", alt: "The 2026 Cafe Finder on three phones: the home map, the ICHA TEA cafe page and Find a Cafe", tag: "cafefind_26 0.99" },
     links: [
       { label: "Open the app", href: "https://101579898.github.io/Cafefind/" },
       { label: "See the code", href: "https://github.com/101579898/Cafefind" },

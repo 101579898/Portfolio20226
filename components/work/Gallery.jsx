@@ -1,9 +1,9 @@
 "use client";
 
-// Chapter 03: the Gallery, a small digital archive of finished work. It is shown straight
+// Chapter 02: the Gallery, a small digital archive of finished work. It is shown straight
 // away with no pack to open, so anyone (recruiters especially) can see the work and click
 // through to its case study. Each project is a "specimen" in a square: its picture rests
-// under a soft field of pink-lit pixels, and the more the visitor moves over it, the more
+// under chunky lavender pixels (like bloom_09 on Contact), and the more the visitor moves over it, the more
 // the pixels part to uncover the work (PixelHover), inside a selection box.
 // Projects appear here when they have section: "gallery" in data/site.js. A web app
 // (screen) stands in a phone; anything else sits on a card the same height, so the two
@@ -96,6 +96,7 @@ function Specimen({ p, n }) {
           <span className="tile-star t1">*</span>
           <span className="tile-star t2">*</span>
           <span className="specimen-tag">Specimen {pad(n + 1)}<br />{p.archive || p.type}</span>
+          <span className="tag specimen-track">{`${p.slug.split("-")[0]}_${pad(n + 1)} ${[0.97, 0.94, 0.96][n % 3]}`}</span>
           <span className="specimen-coords">X: {coords.x}{"   "}Y: {coords.y}</span>
           <span className="tile-name">{p.short || p.galleryTitle || p.title}</span>
           <span className="handles">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</span>
@@ -116,7 +117,7 @@ export default function Gallery() {
     <section className="chapter gallery" id="work" aria-labelledby="gallery-title">
       <div className="chapter-head">
         <Decode text="Work / Gallery" />
-        <Decode text="Chapter 03" />
+        <Decode text="Chapter 02" />
       </div>
       <Reveal as="h2" id="gallery-title" className="display center">Selected work.</Reveal>
       <p className="gallery-sub" aria-hidden="true">Digital work archive · {pad(shown.length)} specimens</p>
