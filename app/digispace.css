@@ -464,3 +464,6 @@ html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 .story-caret { border-top-color: var(--pink); }
 .story-body { padding: 0 14px 12px; }
 .story-body p { font-size: 1.1rem; line-height: 1.5; }
+/* the paragraph and the "Where does that come from?" drop-down share one width */
+.profile-story { --read-w: 44rem; }
+.profile-story .lede, .profile-story .story-box { width: 100%; max-width: var(--read-w); box-sizing: border-box; }
