@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import Decode from "./Decode";
-import PixelArt from "./PixelArt";
 import Signature from "./Signature";
+import MiniPlayer from "./MiniPlayer";
 import { profile } from "@/data/site";
 
 export default function Contact() {
@@ -22,7 +22,7 @@ export default function Contact() {
     <section className="chapter contact" id="contact" aria-labelledby="contact-title">
       <Reveal className="chapter-head">
         <Decode text="Contact / Transmission" />
-        <Decode text="Chapter 06" />
+        <Decode text="Chapter 05" />
       </Reveal>
 
       <Reveal as="h2" id="contact-title" className="display huge">
@@ -40,7 +40,7 @@ export default function Contact() {
           </Reveal>
         </div>
         <Reveal className="contact-art" delay={200}>
-          <PixelArt src="/img/lotus.svg" tags={[{ text: "bloom_09 0.96", style: { top: "8%", left: "8%" } }]} />
+          <MiniPlayer />
         </Reveal>
       </div>
 

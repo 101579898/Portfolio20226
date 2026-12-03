@@ -31,8 +31,6 @@ const OBJECTS = [
   { img: "nebula", at: "work", x: 62, y: 60, w: 96, min: 760, depth: 2, o: 0.45, move: "drift" },
   { img: "moon", at: "work", x: 88, y: 46, w: 22, min: 172, depth: 3, o: 0.85, move: "drift" },
   { img: "blossom", at: "working-on", x: -3, y: 98, w: 36, min: 280, depth: 5, o: 0.45, blur: 7, move: "sway" },
-  // Music
-  { img: "blackhole", at: "music", x: 50, y: 42, w: 70, min: 560, depth: 2, o: 0.5 },
   // Contact
   { img: "nebula", at: "contact", x: 40, y: 74, w: 96, min: 760, depth: 2, o: 0.5, move: "drift" },
   { img: "planet", at: "contact", x: 88, y: 88, w: 46, min: 420, depth: 3, o: 0.62, move: "drift" },
@@ -244,7 +242,7 @@ export default function Cosmos() {
 
   return (
     <div className="cosmos" ref={root} aria-hidden="true">
-      {["intro", "about", "work", "working-on", "music", "contact", ""].map((id) => (
+      {["intro", "about", "work", "working-on", "contact", ""].map((id) => (
         <span key={id || "else"} className={`cosmos-light light-${id || "else"}`} data-at={id} />
       ))}
       <span className="cosmos-stars" />

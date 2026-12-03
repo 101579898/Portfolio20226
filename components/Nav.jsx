@@ -6,8 +6,7 @@ const links = [
   { n: "03.", label: "About", href: "/#about" },
   { n: "↳", label: "Skills", href: "/#skills" },
   { n: "04.", label: "Working on", href: "/#working-on", wide: true },
-  { n: "05.", label: "Music", href: "/#music" },
-  { n: "06.", label: "Contact", href: "/#contact" },
+  { n: "05.", label: "Contact", href: "/#contact" },
 ];
 
 export default function Nav() {
