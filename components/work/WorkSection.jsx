@@ -21,7 +21,7 @@ import { projects } from "@/data/site";
 
 // How much of the pack must be on screen before it calls for attention.
 const CALL_AT = 0.55;
-import { buildDeck, rollPull } from "@/lib/deck";
+import { buildDeck, rollPull, startIndex } from "@/lib/deck";
 
 const PackScene = dynamic(() => import("./PackScene"), { ssr: false });
 const FX = { hover: 0, mx: 0, my: 0, tear: 0, dir: 1, strip: 0, gape: 0, light: 0, rise: 0, fan: 0, drop: 0, cards: 1 };
@@ -209,7 +209,7 @@ export default function WorkSection() {
     if (!go("opening")) return;
     const rolled = rollPull(deck);
     setPull(rolled);
-    setIndex(0);
+    setIndex(startIndex(total));
     setSeen(new Set());
     setView("browse");
     setComplete(false);
@@ -217,7 +217,7 @@ export default function WorkSection() {
     store.set("packView", null);
     store.set("packPull", rolled);
     store.set("packSeen", []);
-    store.set("packIndex", 0);
+    store.set("packIndex", startIndex(total));
     hover(0);
 
     if (reduced()) {
@@ -330,7 +330,7 @@ export default function WorkSection() {
       ? "Drag across the pack to tear it open, or click it."
       : phase === "collection" || phase === "detail"
         ? view === "browse"
-          ? "Drag, swipe or use the arrows. Click a card to open it."
+          ? "Drag · swipe · arrow keys · or the buttons"
           : "Your full collection. Pick any card to open it again."
         : "";
 
@@ -343,6 +343,7 @@ export default function WorkSection() {
       <Reveal as="h2" id="work-title" className="display center">
         {showCards ? "Working on." : "Open what I'm working on."}
       </Reveal>
+      {showCards ? <p className="work-sub">{view === "browse" ? "Slide through the collection. Pick a card to open it." : "Every card at once. Pick one to open it."}</p> : null}
 
       <div
         className={`pack-stage is-${phase} view-${view} ${lit ? "is-lit" : ""} ${calling ? "is-calling" : ""}`}
@@ -389,7 +390,7 @@ export default function WorkSection() {
         {showCards && view === "spread" ? <Spread ref={collection} cards={cards} seen={seen} from={fly} onSeen={discover} onOpen={openCard} /> : null}
       </div>
 
-      <p className="pack-hint" role="status">{hint}</p>
+      <p className={`pack-hint ${showCards && view === "browse" ? "is-label" : ""}`} role="status">{hint}</p>
       <div className="pack-controls">
         {phase === "sealed" || phase === "interacting" ? <button className="btn primary" onClick={open}>Open pack</button> : null}
         {phase === "opening" ? <button className="btn ghost" onClick={skip}>Skip</button> : null}

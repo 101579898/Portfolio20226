@@ -36,7 +36,7 @@ const Collection = forwardRef(function Collection(
   function layout() {
     const W = items.current[0]?.offsetWidth || 280;
     const room = root.current?.clientWidth || 800;
-    const gap = Math.min(W * 0.82, room * 0.42);
+    const gap = Math.min(W * 1.1, room * 0.42); // side cards sit beside the middle one, not under it
     const t = stage.current.t;
     items.current.forEach((el, i) => {
       if (!el) return;
@@ -46,11 +46,11 @@ const Collection = forwardRef(function Collection(
       // the row
       let x = s * (Math.min(ad, 1) * gap + Math.max(0, ad - 1) * gap * 0.46);
       let y = 0;
-      let z = -(Math.min(ad, 1) * 150 + Math.max(0, ad - 1) * 120);
-      let ry = -s * Math.min(ad, 1) * 34;
+      let z = -(Math.min(ad, 1) * 90 + Math.max(0, ad - 1) * 120);
+      let ry = -s * Math.min(ad, 1) * 16;
       let rz = 0;
-      let sc = 1;
-      let dim = Math.min(0.62, ad * 0.42);
+      let sc = 1 - Math.min(ad, 1) * 0.1;
+      let dim = Math.min(0.62, ad * 0.5);
       let op = ad > 2.4 ? Math.max(0, 1 - (ad - 2.4) * 2) : 1;
       if (t < 2) {
         // the fan (from the 3D pack) and the stack (index 0 on top)
@@ -114,14 +114,17 @@ const Collection = forwardRef(function Collection(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
-  // Turn the current card over the first time it is reached.
+  // Once the cards are dealt, every card turns face up, one after another from the
+  // current one, so the whole row can be seen and admired (not just the middle card).
   useEffect(() => {
     if (!ready) return;
-    const id = cards[index].card.id;
-    if (seen.has(id)) return;
-    const timer = setTimeout(() => onSeen(id), calm() ? 0 : 320);
-    return () => clearTimeout(timer);
-  }, [ready, index, cards, seen, onSeen]);
+    const timers = cards
+      .map((c, i) => ({ id: c.card.id, d: Math.abs(i - index) }))
+      .filter((c) => !seen.has(c.id))
+      .map((c) => setTimeout(() => onSeen(c.id), calm() ? 0 : 240 + c.d * 200));
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   // At the last card, once it has turned over, the whole collection lays itself out.
   // Doing anything with the card (dragging, flipping, opening, pointing at it) waits.
@@ -283,12 +286,12 @@ const Collection = forwardRef(function Collection(
       </p>
       <div className="pack-controls" inert={!ready || away}>
         {now.kind === "project" ? (
-          <button className="btn" onClick={() => onOpen(index)}>Open project</button>
+          <button className="btn text" onClick={() => onOpen(index)}>Open project</button>
         ) : (
-          <Link className="btn" href={now.href}>{now.cta}</Link>
+          <Link className="btn text" href={now.href}>{now.cta}</Link>
         )}
-        <button className="btn ghost" onClick={() => setFlipped((f) => !f)} aria-pressed={flipped}>Flip card</button>
-        <button className="btn ghost" onClick={() => onInspect(index)}>Spin in 3D</button>
+        <button className="btn text" onClick={() => setFlipped((f) => !f)} aria-pressed={flipped}>Flip card</button>
+        <button className="btn text" onClick={() => onInspect(index)}>Spin in 3D</button>
       </div>
     </div>
   );

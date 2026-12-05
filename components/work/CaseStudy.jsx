@@ -8,6 +8,20 @@ import PhoneFrame from "../PhoneFrame";
 import PhoneCarousel from "./PhoneCarousel";
 import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
 import CaseSimple from "./CaseSimple";
+import { projects } from "@/data/site";
+
+const pad = (n) => String(n).padStart(2, "0");
+// A project's number within its own group (Gallery or Working On), as on its page.
+const caseNumber = (p) => {
+  const group = projects.filter((q) => (q.section === "working") === (p.section === "working"));
+  return group.findIndex((q) => q.slug === p.slug) + 1;
+};
+// The challenge line is the first sentence of the project's problem or goal; the rest
+// of it opens the overview.
+function firstSentence(text = "") {
+  const m = text.match(/^(.+?[.!?])\s+(.*)$/s);
+  return m ? [m[1], m[2]] : [text, ""];
+}
 
 const url = (href) => (/^https?:/.test(href) ? href : asset(href));
 const id = (p, s) => `${p.slug}-${s}`;
@@ -28,59 +42,61 @@ function Links({ project }) {
 export default function CaseStudy({ project: p, titleId }) {
   // a calmer, template-like layout for projects that ask for it
   if (p.layout === "simple") return <CaseSimple project={p} titleId={titleId} />;
+  const [challenge, challengeRest] = firstSentence(p.objective);
   return (
     <article className="case" style={{ "--hue": p.hue }}>
-      <header className="case-top">
-        <p className="pill">{[p.type, p.year].filter(Boolean).join(" · ")}</p>
+      {/* the opening, easy to scan: name, one line, the facts, the challenge, the picture */}
+      <header className="case-top case-intro">
+        <p className="label case-file">Case file {pad(caseNumber(p))} · {p.galleryTitle || p.title}</p>
         <h1 className="display" id={titleId}>{p.title}</h1>
-        <p className="lede">{p.intro || p.summary}</p>
+        <p className="case-desc">{p.summary || p.intro}</p>
         {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
+        <dl className="case-meta">
+          {p.type ? <div><dt>Type</dt><dd>{p.type}</dd></div> : null}
+          {p.year ? <div><dt>Year</dt><dd>{p.year}</dd></div> : null}
+          {p.role ? <div><dt>My role</dt><dd>{p.role}</dd></div> : null}
+          {p.tools?.length ? <div><dt>Tools</dt><dd>{p.tools.join(", ")}</dd></div> : null}
+        </dl>
+        {challenge ? (
+          <div className="case-challenge">
+            <span className="label">{p.objectiveTitle || "The challenge"}</span>
+            <p>{challenge}</p>
+          </div>
+        ) : null}
       </header>
 
-      <div className="case-scene">
-        <figure className={`case-hero ${p.screen ? "is-phone" : ""}`} data-hero>
-          {p.screen ? <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(200px, 22vw, 290px)" lazy={false} /> : <img src={asset(p.art || p.image)} alt={p.alt || ""} />}
-        </figure>
-        <div className="case-side left">
-          {p.role ? (
-            <section className="case-panel lit" data-in aria-labelledby={id(p, "role")}>
-              <h2 id={id(p, "role")}>My role</h2>
-              <p>{p.role}</p>
-            </section>
-          ) : null}
-          {p.responsibilities?.length ? (
-            <section className="case-panel lit" data-in aria-labelledby={id(p, "resp")}>
-              <h2 id={id(p, "resp")}>What I did</h2>
-              <ul className="case-list">
-                {p.responsibilities.map((r) => <li key={r}>{r}</li>)}
-              </ul>
-            </section>
-          ) : null}
-        </div>
-        <div className="case-side right">
-          {p.objective ? (
-            <section className="case-panel lit" data-in aria-labelledby={id(p, "goal")}>
-              <h2 id={id(p, "goal")}>{p.objectiveTitle || "The problem"}</h2>
-              <p>{p.objective}</p>
-            </section>
-          ) : null}
-          {p.tools?.length ? (
-            <section className="case-panel lit" data-in aria-labelledby={id(p, "tools")}>
-              <h2 id={id(p, "tools")}>Tools</h2>
-              <ul className="chips">{p.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-            </section>
-          ) : null}
-          <div data-in><Links project={p} /></div>
-        </div>
-      </div>
+      <figure className={`case-main ${p.showcase ? "is-showcase" : p.screen ? "is-phone" : ""}`} data-hero>
+        {p.showcase ? (
+          <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} />
+        ) : p.screen ? (
+          <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(200px, 22vw, 280px)" lazy={false} />
+        ) : (
+          <img src={asset(p.art || p.image)} alt={p.alt || ""} />
+        )}
+        {p.showcase?.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
+      </figure>
 
-      {/* a wide look at the app, framed like the pixel pictures (bloom_09) */}
-      {p.showcase ? (
-        <figure className="case-shot case-showcase" data-in>
-          <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} loading="lazy" />
-          {p.showcase.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
-        </figure>
-      ) : null}
+      {/* the overview: the longer introduction, the rest of the challenge, what I did */}
+      <section className="case-block case-overview" aria-labelledby={id(p, "over")}>
+        <CaseTitle id={id(p, "over")}>Overview</CaseTitle>
+        <div className="case-overview-grid">
+          <div className="case-prose">
+            {p.intro && p.intro !== p.summary ? <p>{p.intro}</p> : null}
+            {challengeRest ? <p>{challengeRest}</p> : null}
+          </div>
+          <div className="case-overview-side" data-in>
+            {p.responsibilities?.length ? (
+              <>
+                <p className="label">What I did</p>
+                <ul className="case-list">
+                  {p.responsibilities.map((r) => <li key={r}>{r}</li>)}
+                </ul>
+              </>
+            ) : null}
+            <Links project={p} />
+          </div>
+        </div>
+      </section>
 
       {/* the story first: why it was made, and who it's for */}
       {p.why ? <Chapter id={id(p, "why")} chapter={p.why} big /> : null}
