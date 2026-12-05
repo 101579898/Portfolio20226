@@ -34,6 +34,7 @@ export default function CaseStudy({ project: p, titleId }) {
         <p className="pill">{[p.type, p.year].filter(Boolean).join(" · ")}</p>
         <h1 className="display" id={titleId}>{p.title}</h1>
         <p className="lede">{p.intro || p.summary}</p>
+        {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
       </header>
 
       <div className="case-scene">

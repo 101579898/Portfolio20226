@@ -47,6 +47,7 @@ export default function CaseSimple({ project: p, titleId }) {
         <p className="pill">{[p.type, p.year].filter(Boolean).join(" · ")}</p>
         <h1 className="display" id={titleId}>{p.title}</h1>
         <p className="lede">{p.summary}</p>
+        {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
         <Links links={p.links} />
       </header>
 
