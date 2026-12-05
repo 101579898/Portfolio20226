@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // ALL THE WORDS ON THE SITE LIVE HERE.
-// Change text, skill levels and projects in this file — you don't
+// Change text, tools and projects in this file — you don't
 // need to touch the components to update your content.
 // ─────────────────────────────────────────────────────────────
 
@@ -66,15 +66,28 @@ export const awards = [
   { title: "Dotty Nicholas Sickle Cell Scholarship", date: "Jun 2026" },
 ];
 
-// SKILL BARS
-// level: 1-10, halves allowed (fills the bar). Change the numbers any time.
-// short: the letters shown in the tile.
-export const skills = [
-  { name: "Adobe", short: "Ad", level: 8, note: "Photoshop, Illustrator and After Effects" },
-  { name: "Figma", short: "Fg", level: 7, note: "Wireframes, prototypes, design systems" },
-  { name: "JavaScript", short: "Js", level: 7, note: "Interactions and animation" },
-  { name: "Code / HTML / CSS", short: "</>", level: 7.5, note: "Responsive, accessible layouts, with VS Code and GitHub" },
-  { name: "Maya", short: "My", level: 4, note: "3D modelling" },
+// DIGITAL TOOLKIT (the About page)
+// Grouped tools, no levels. icon: figma, ps, ai, ae, html, css, js or maya.
+// note (optional): shown when someone hovers, focuses or taps the tile.
+export const toolkit = [
+  {
+    group: "Design",
+    tools: [
+      { name: "Figma", icon: "figma", note: "Wireframes, prototypes, design systems" },
+      { name: "Photoshop", icon: "ps" },
+      { name: "Illustrator", icon: "ai" },
+      { name: "After Effects", icon: "ae" },
+    ],
+  },
+  {
+    group: "Development",
+    tools: [
+      { name: "HTML", icon: "html", note: "Responsive, accessible layouts, with VS Code and GitHub" },
+      { name: "CSS", icon: "css", note: "Responsive, accessible layouts, with VS Code and GitHub" },
+      { name: "JavaScript", icon: "js", note: "Interactions and animation" },
+    ],
+  },
+  { group: "3D", tools: [{ name: "Maya", icon: "maya", note: "3D modelling" }] },
 ];
 
 // MUSIC

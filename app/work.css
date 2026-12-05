@@ -639,3 +639,35 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .specimen-shows, .case-shows { padding: 0; border: 0; background: none; font-size: 1.08rem; color: var(--pink); }
 .specimen-shows { margin: -2px 0 4px; }
 .specimen-text .specimen-shows { max-width: none; color: var(--pink); letter-spacing: 0.08em; text-transform: uppercase; font-size: 1rem; }
+
+/* Working On: a soft light behind the cards (a thin flare line with a faint rainbow
+   glow), and sideways trackpad swipes stay inside the row instead of going "back". */
+.collection-row { overscroll-behavior-x: contain; }
+.collection-row::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.28) 50%, transparent 92%) center / 100% 1px no-repeat,
+    radial-gradient(closest-side, rgba(220, 177, 194, 0.16), rgba(159, 139, 198, 0.1) 55%, transparent) 50% 50% / 62% 70% no-repeat,
+    radial-gradient(circle, rgba(150, 220, 255, 0.12), transparent 70%) 64% 44% / 70px 70px no-repeat,
+    radial-gradient(circle, rgba(255, 150, 220, 0.12), transparent 70%) 35% 56% / 90px 90px no-repeat; }
+
+/* The case study rail: the home page's star rail, one stop per part. The part you
+   reach shows its name for a moment; hover or focus any stop to read its name. */
+.case-rail { grid-auto-rows: clamp(26px, calc(68vh / var(--n)), 48px); }
+.case-rail a { height: auto; }
+.case-rail a.is-past::after, .case-rail a[aria-current]::after { background: var(--ice); }
+.case-rail a[aria-current] .star-rail-label { animation: railName 2.4s var(--ease) both; }
+@keyframes railName { 0% { opacity: 0; translate: 6px 0; } 12%, 70% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.case-rail a:hover .star-rail-label, .case-rail a:focus-visible .star-rail-label { animation: none; opacity: 1; translate: 0 0; }
+.case-rail a:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; border-radius: 4px; }
+.case-rail-mini { display: none; }
+@media (max-width: 1024px) {
+  .case-rail-mini { position: fixed; left: 50%; bottom: 16px; z-index: 48; display: grid; justify-items: center; width: min(78vw, 340px); translate: -50% 0; }
+  .case-rail-now { display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; padding: 6px 14px; border: 1px solid rgba(220, 177, 194, 0.45); border-radius: 999px; background: rgba(11, 9, 18, 0.88); backdrop-filter: blur(6px); color: var(--soft); font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.05em; cursor: pointer; }
+  .case-rail-now svg { flex: none; width: 14px; fill: #f5eef8; filter: drop-shadow(0 0 5px rgba(220, 177, 194, 0.9)); }
+  .case-rail-now > span:not(.sr-only) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .case-rail-now i, .case-rail-list i { font-style: normal; color: var(--ice); }
+  .case-rail-list { order: -1; width: 100%; max-height: 56vh; overflow: auto; margin: 0 0 8px; padding: 8px; list-style: none; border: 1px solid rgba(220, 177, 194, 0.3); border-radius: 14px; background: rgba(11, 9, 18, 0.95); }
+  .case-rail-list a { display: block; padding: 9px 10px; border-radius: 8px; font-family: var(--font-pixel), monospace; font-size: 1.08rem; color: var(--soft); text-decoration: none; }
+  .case-rail-list a[aria-current] { background: rgba(220, 177, 194, 0.12); color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { .case-rail a[aria-current] .star-rail-label { animation: none; } }

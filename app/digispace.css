@@ -489,3 +489,84 @@ html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 .mini-loading, .mini-fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; border: 1px dashed rgba(196, 178, 220, 0.35); border-radius: 12px; color: var(--muted); text-align: center; }
 .mini-fallback { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .mini-cd { animation: none; } }
+
+/* ── About, option B (December 2026): one character card, one reading column, then the
+   Digital Toolkit. Fewer boxes: only the card and the tool tiles have edges. ── */
+.profile.ab { min-height: 0; }
+.ab-top { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: clamp(40px, 7vw, 104px); align-items: start; }
+.ab-card { position: relative; padding: 16px; border-radius: 24px; background: linear-gradient(160deg, rgba(220, 177, 194, 0.12), rgba(159, 139, 198, 0.06) 42%, rgba(7, 6, 11, 0.35)); box-shadow: inset 0 0 0 1px rgba(220, 177, 194, 0.25), 0 40px 90px -50px rgba(159, 139, 198, 0.7); }
+.ab-avatar { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: #0b0912; }
+.ab-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 46%; image-rendering: pixelated; display: block; }
+.ab-avatar .tag { top: 10px; left: 10px; }
+.ab-name { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 4px 0; }
+.ab-first { font-family: var(--font-serif), serif; font-size: 1.75rem; color: var(--title); }
+.ab-plate { display: grid; gap: 4px; margin: 12px 4px 4px; }
+.ab-plate div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; align-items: baseline; }
+.ab-plate dt { font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ab-plate dd { margin: 0; font-size: 0.98rem; color: var(--soft); }
+
+.ab-main { position: relative; isolation: isolate; display: grid; gap: clamp(22px, 3.4vh, 34px); justify-items: start; padding-top: clamp(0px, 2vh, 20px); }
+.ab-main::before { content: ""; position: absolute; inset: -8% -10% -8% -12%; z-index: -1; background: radial-gradient(closest-side, rgba(7, 6, 11, 0.72), rgba(7, 6, 11, 0.4) 70%, transparent); pointer-events: none; }
+.ab-title { margin: 0; font-size: clamp(2.6rem, 5.6vw, 5.4rem); line-height: 1; text-shadow: 0 2px 30px rgba(7, 6, 11, 0.7); }
+.ab-lede { max-width: 40rem; margin: 0; font-size: clamp(1.08rem, 1.35vw, 1.22rem); line-height: 1.7; color: var(--ink); text-shadow: 0 1px 2px rgba(7, 6, 11, 0.9), 0 0 18px #07060b; }
+.ab-story { max-width: 40rem; padding: 4px 0 4px 22px; border-left: 2px solid var(--pink); }
+.ab-quote { margin: 0; font-family: var(--font-serif), serif; font-style: italic; font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.45; color: var(--title); }
+.ab-story-rest p { margin: 12px 0 0; font-size: 1.05rem; line-height: 1.7; color: var(--soft); animation: abOpen 0.5s var(--ease); }
+@keyframes abOpen { from { opacity: 0; translate: 0 6px; } }
+.ab-story-toggle { display: inline-flex; gap: 10px; align-items: center; min-height: 40px; margin-top: 8px; padding: 0; border: 0; background: none; font-family: var(--font-pixel), monospace; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); cursor: pointer; }
+.ab-story-toggle:hover { color: #fff; }
+.ab-story-toggle:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+.ab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.ab-actions .btn.text { padding-inline: 2px; }
+.ab-seeking { display: flex; align-items: center; gap: 10px; margin: -8px 0 0; font-size: 0.95rem; color: var(--muted); }
+.ab-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #9be3b4; box-shadow: 0 0 10px #9be3b4; }
+
+.ab-kit { margin-top: clamp(64px, 11vh, 110px); padding-top: clamp(36px, 6vh, 56px); border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.ab-kit-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 26px; }
+.ab-kit-title { margin: 0; font-family: var(--font-serif), serif; font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.6rem); color: var(--title); }
+.ab-groups { display: flex; flex-wrap: wrap; gap: 28px 40px; }
+.ab-group-name { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.ab-group-name::after { content: ""; flex: 1; min-width: 24px; height: 1px; background: var(--line); }
+.ab-tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ab-tile { position: relative; display: grid; justify-items: center; align-content: start; gap: 10px; width: 132px; min-height: 132px; padding: 24px 10px 16px; border: 1px dashed rgba(196, 178, 220, 0.3); border-radius: 14px; background: rgba(150, 128, 190, 0.05); color: var(--ink); cursor: pointer; transition: transform 0.35s var(--ease), border-color 0.25s, background 0.25s, box-shadow 0.35s var(--ease); }
+.ab-tile-id { position: absolute; top: 6px; left: 10px; font-family: var(--font-pixel), monospace; font-size: 0.9rem; color: rgba(169, 155, 191, 0.6); }
+.ab-icon { display: grid; place-items: center; transition: filter 0.3s, transform 0.35s var(--ease); }
+.ab-tile-name { font-family: var(--font-pixel), monospace; font-size: 1.12rem; line-height: 1.1; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+.ab-tile:hover, .ab-tile.is-on, .ab-tile:focus-visible { border-style: solid; border-color: rgba(220, 177, 194, 0.7); background: rgba(220, 177, 194, 0.07); box-shadow: 0 14px 40px -14px rgba(220, 177, 194, 0.45); transform: translateY(-4px); }
+.ab-tile:hover .ab-icon, .ab-tile.is-on .ab-icon, .ab-tile:focus-visible .ab-icon { filter: drop-shadow(0 0 10px rgba(220, 177, 194, 0.55)); transform: scale(1.06); }
+.ab-tile:active { transform: translateY(-2px) scale(0.97); }
+.ab-tile:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.ab-desc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; min-height: 2.4em; margin: 22px 0 0; font-size: 1rem; color: var(--muted); }
+.ab-desc-arrow { color: var(--pink); }
+.ab-desc strong { font-family: var(--font-pixel), monospace; font-size: 1.2rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+/* tiles arrive one after another */
+.ab-kit .ab-tiles li { opacity: 0; translate: 0 14px; transition: opacity 0.6s var(--ease), translate 0.6s var(--ease); transition-delay: calc(var(--i) * 60ms); }
+.ab-kit.is-in .ab-tiles li { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ab-kit .ab-tiles li { opacity: 1; translate: none; transition: none; }
+  .ab-tile, .ab-icon, .ab-story-rest p { transition: none; animation: none; }
+}
+@media (max-width: 900px) {
+  .ab-top { grid-template-columns: minmax(0, 1fr); }
+  .ab-card { max-width: 420px; width: 100%; }
+}
+@media (max-width: 560px) {
+  .ab-card { display: grid; grid-template-columns: 112px 1fr; gap: 0 16px; align-items: center; padding: 12px; }
+  .ab-avatar { grid-row: span 2; }
+  .ab-name { margin: 0; }
+  .ab-plate { margin: 6px 0 0; }
+  .ab-plate div { grid-template-columns: 4.6rem 1fr; gap: 8px; }
+  .ab-plate dt { font-size: 0.92rem; }
+  .ab-plate dd { font-size: 0.86rem; }
+  .ab-groups { display: grid; }
+  .ab-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  .ab-tile { width: 100%; min-height: 112px; padding: 22px 6px 12px; }
+  .ab-tile-name { font-size: 1rem; }
+}
+/* Kiara's notes: a bigger card (less empty space under it) and smaller tool icons. */
+.ab-top { grid-template-columns: minmax(300px, 480px) minmax(0, 1fr); align-items: center; }
+.ab-icon .tool-svg { width: 36px; height: 36px; }
+.ab-tile { width: 118px; min-height: 112px; gap: 8px; padding-top: 22px; }
+@media (max-width: 560px) { .ab-top { grid-template-columns: minmax(0, 1fr); } .ab-icon .tool-svg { width: 32px; height: 32px; } .ab-tile { width: 100%; min-height: 100px; } }
+.ab-tile-id { color: var(--muted); }
+@media (max-width: 560px) { .ab-avatar .tag { display: none; } }

@@ -9,7 +9,6 @@
 //   spin    – drag to turn the card freely in 3D; a tap flips it (used in the zoom view)
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import PixelArt from "./PixelArt";
 import KiwiArt from "./KiwiArt";
 import PhoneFrame from "./PhoneFrame";
 import { asset } from "@/lib/asset";
@@ -17,18 +16,6 @@ import { RARITY_LABEL } from "@/lib/deck";
 import { cardBack } from "@/lib/cardback";
 
 function CardArt({ card }) {
-  if (card.kind === "skill") {
-    return (
-      <ul className="card-bars" aria-hidden="true">
-        {card.bars.map((s) => (
-          <li key={s.name}>
-            <span>{s.short}</span>
-            <i><b style={{ width: `${s.level * 10}%` }} /></i>
-          </li>
-        ))}
-      </ul>
-    );
-  }
   if (card.kind === "star") {
     return (
       <div className="card-art-empty card-art-star" aria-hidden="true">
@@ -44,7 +31,6 @@ function CardArt({ card }) {
     );
   }
   if (card.image) return <img src={asset(card.image)} alt="" draggable="false" />;
-  if (card.kind === "designer") return <PixelArt src="/img/lily.svg" className="card-pixel" />;
   return (
     <div className="card-art-empty" aria-hidden="true">
       <span />

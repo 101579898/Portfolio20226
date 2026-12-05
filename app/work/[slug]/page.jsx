@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/work/CaseStudy";
 import RememberCard from "@/components/work/RememberCard";
+import CaseRail from "@/components/work/CaseRail";
 import { projects } from "@/data/site";
 
 export const dynamicParams = false;
@@ -39,6 +40,7 @@ export default async function ProjectPage({ params }) {
         ) : null}
       </nav>
       <CaseStudy project={project} titleId="case-title" />
+      <CaseRail />
       <nav className="case-end" aria-label="After this project">
         <Link className="btn" href={back.href}><span aria-hidden="true">←</span> {back.label}</Link>
         {next.slug !== slug ? (
