@@ -6,15 +6,19 @@
 // A file-like name for the tab, e.g. "Why I made it" -> "why_i_made_it.txt"
 const fileName = (t) => `${String(t).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}.txt`;
 
-// Section title in a screen tab, with a soft glow behind the words.
-export function CaseTitle({ id, children, label }) {
+// Section title: a small numbered label ("02 / The story"; the number comes from the
+// page, see work.css), then the title in a little screen tab with a soft glow.
+export function CaseTitle({ id, children, label, kicker }) {
   return (
-    <h2 className="case-h case-tab" id={id}>
-      <span className="case-tab-bar" aria-hidden="true">
-        <i /><i /><i />
-        <span>{label || fileName(children)}</span>
+    <h2 className="case-h case-title" id={id}>
+      <span className="case-kicker" aria-hidden="true">{kicker || children}</span>
+      <span className="case-tab">
+        <span className="case-tab-bar" aria-hidden="true">
+          <i /><i /><i />
+          <span>{label || fileName(children)}</span>
+        </span>
+        <span className="case-tab-text">{children}</span>
       </span>
-      <span className="case-tab-text">{children}</span>
     </h2>
   );
 }
@@ -22,17 +26,19 @@ export function CaseTitle({ id, children, label }) {
 // A longer piece of story: a lead line, paragraphs, stat tiles and/or cards.
 export function Chapter({ id, chapter: c, big = false }) {
   return (
-    <section className={`case-block case-chapter ${big ? "is-big" : ""}`} aria-labelledby={id}>
-      {c.eyebrow ? <p className="case-eyebrow">{c.eyebrow}</p> : null}
-      <CaseTitle id={id}>{c.title}</CaseTitle>
-      {c.lead ? <p className="case-lead">{c.lead}</p> : null}
+    <section className={`case-block case-chapter ${big ? "is-big" : ""} ${c.paragraphs?.length ? "has-prose" : ""}`} aria-labelledby={id}>
+      {/* heading and opening statement on the left, the story beside them */}
+      <div className="case-chapter-head">
+        <CaseTitle id={id} kicker={c.eyebrow}>{c.title}</CaseTitle>
+        {c.lead ? <p className="case-lead">{c.lead}</p> : null}
+      </div>
       {c.paragraphs?.length ? (
         <div className="case-prose">
           {c.paragraphs.map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
         </div>
       ) : null}
       {c.stats?.length ? (
-        <>
+        <div className="case-chapter-extra">
           <ul className="case-stats">
             {c.stats.map((s) => (
               <li key={s.value} className="lit">
@@ -42,10 +48,10 @@ export function Chapter({ id, chapter: c, big = false }) {
             ))}
           </ul>
           {c.statsNote ? <p className="case-note">{c.statsNote}</p> : null}
-        </>
+        </div>
       ) : null}
       {c.cards?.length ? (
-        <>
+        <div className="case-chapter-extra">
           {c.cardsTitle ? <h3 className="case-sub">{c.cardsTitle}</h3> : null}
           <ul className="case-cards">
             {c.cards.map((k, i) => (
@@ -56,7 +62,7 @@ export function Chapter({ id, chapter: c, big = false }) {
               </li>
             ))}
           </ul>
-        </>
+        </div>
       ) : null}
     </section>
   );

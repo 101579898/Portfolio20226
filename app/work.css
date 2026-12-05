@@ -722,3 +722,69 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
   .case-challenge, .case-overview-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .case-overview-grid { gap: 24px; }
 }
+
+/* ── Readability pass for the story sections (Dec 2026) ─────────────────────────────
+   Labels, headings, opening statements and body text each have one clear job:
+   label    "02 / The story": small, monospaced, numbered like the guide column
+   heading  the little screen tab, smaller and tidier than before
+   opening  serif, used once per section, at a reading size
+   body     17px sans, soft lavender-white, 1.75 line height, comfortable width
+   Text-heavy parts sit on a soft dark pool so stars and nebula stay at the edges. */
+.case { --read: #e6deef; counter-reset: part; }
+article.case > section { counter-increment: part; position: relative; isolation: isolate; }
+article.case > :is(.case-block, .case-sources)::before { content: ""; position: absolute; inset: -40px -6% -40px -6%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 40% 45%, rgba(7, 6, 11, 0.72), rgba(7, 6, 11, 0.42) 65%, transparent 100%); }
+
+.case-title { display: grid; justify-items: start; gap: 12px; margin: 0 0 clamp(22px, 4vh, 34px); font: inherit; }
+.case-kicker { font-family: var(--font-pixel), monospace; font-size: 1.12rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+article.case > section .case-kicker::before { content: counter(part, decimal-leading-zero) " / "; color: var(--ice); }
+.case-title .case-tab { margin: 0; border-color: rgba(220, 177, 194, 0.32); border-radius: 10px 10px 5px 5px; }
+.case-title .case-tab-bar { padding: 4px 12px; font-size: 0.92rem; }
+.case-title .case-tab-bar i { width: 7px; height: 7px; }
+.case-title .case-tab-text { padding: 8px 18px 10px; font-size: clamp(1.35rem, 2.1vw, 1.85rem); text-shadow: 0 0 12px rgba(188, 140, 255, 0.35); }
+.case-title .case-tab-text::before { opacity: 0.6; }
+.case-eyebrow { display: none; }
+
+/* opening statements: serif, but at a reading size */
+.case-lead { max-width: 30ch; margin: 0; font-size: clamp(1.3rem, 1.75vw, 1.6rem); line-height: 1.45; color: var(--title); }
+.case-chapter.is-big .case-lead { max-width: 30ch; font-size: clamp(1.35rem, 1.9vw, 1.7rem); }
+.case-lead.is-small { max-width: 62ch; margin: 0 0 clamp(22px, 4vh, 34px); font-family: var(--font-sans), sans-serif; font-size: 1.0625rem; line-height: 1.75; color: var(--read); }
+
+/* body text */
+.case-prose { gap: 1.15em; max-width: 64ch; margin-bottom: 0; }
+.case-prose p, .case-overview-side .case-list, .case-note, .case-outcome p { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); line-height: 1.75; color: var(--read); }
+.case-chapter.is-big .case-prose { display: grid; columns: auto; max-width: 64ch; }
+.case-note { max-width: 62ch; }
+
+/* a story chapter: heading and opening statement on the left (they stay in view while
+   the story beside them is read), the paragraphs on the right, extras below */
+.case-chapter.has-prose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.case-chapter.has-prose .case-chapter-head { position: sticky; top: 120px; }
+.case-chapter.has-prose .case-prose { padding-top: clamp(34px, 6vh, 52px); }
+.case-chapter-head .case-lead { margin-bottom: clamp(20px, 3vh, 28px); }
+.case-chapter-extra { grid-column: 1 / -1; margin-top: clamp(32px, 6vh, 56px); }
+.case-chapter-extra .case-sub { margin-bottom: 18px; }
+.case-chapter:not(.has-prose) .case-chapter-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: end; }
+.case-chapter:not(.has-prose) .case-chapter-head .case-title { margin-bottom: 0; }
+.case-chapter:not(.has-prose) .case-chapter-head .case-lead { max-width: 36ch; margin: 0; }
+
+@media (max-width: 900px) {
+  .case-chapter.has-prose, .case-chapter:not(.has-prose) .case-chapter-head { display: block; }
+  .case-chapter.has-prose .case-chapter-head { position: static; }
+  .case-chapter.has-prose .case-prose { padding-top: 0; }
+  .case-chapter:not(.has-prose) .case-chapter-head .case-title { margin-bottom: clamp(18px, 3vh, 26px); }
+  article.case > :is(.case-block, .case-sources)::before { inset: -24px -4%; }
+}
+/* the heading row: the window heading on the left, a short intro beside it */
+.case-chapter:not(.has-prose) .case-chapter-head { align-items: start; }
+.case-chapter:not(.has-prose) .case-chapter-head .case-lead { padding-top: 34px; }
+.case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) > * { grid-column: 1 / -1; }
+.case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) > .case-title { grid-column: 1; }
+.case-block > .case-title + :is(.case-lead.is-small, .case-note) { grid-column: 2; align-self: start; padding-top: 38px; margin-bottom: clamp(22px, 4vh, 34px); }
+.case-note { font-family: var(--font-sans), sans-serif; font-size: 0.98rem; letter-spacing: 0; color: var(--muted); }
+.case-block > .case-title + .case-note { font-size: 1.0625rem; color: var(--read); }
+@media (max-width: 900px) {
+  .case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) { display: block; }
+  .case-block > .case-title + :is(.case-lead.is-small, .case-note) { padding-top: 0; }
+  .case-chapter:not(.has-prose) .case-chapter-head .case-lead { padding-top: 0; }
+}
