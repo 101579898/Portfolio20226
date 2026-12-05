@@ -27,16 +27,20 @@ export function CaseTitle({ id, children, label, kicker }) {
 export function Chapter({ id, chapter: c, big = false }) {
   return (
     <section className={`case-block case-chapter ${big ? "is-big" : ""} ${c.paragraphs?.length ? "has-prose" : ""}`} aria-labelledby={id}>
-      {/* heading and opening statement on the left, the story beside them */}
-      <div className="case-chapter-head">
-        <CaseTitle id={id} kicker={c.eyebrow}>{c.title}</CaseTitle>
-        {c.lead ? <p className="case-lead">{c.lead}</p> : null}
-      </div>
-      {c.paragraphs?.length ? (
-        <div className="case-prose">
-          {c.paragraphs.map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
+      {/* heading and opening statement on the left, the story beside them. They share
+          their own box so the heading only stays in view beside the story, never over the
+          cards below it */}
+      <div className="case-chapter-main">
+        <div className="case-chapter-head">
+          <CaseTitle id={id} kicker={c.eyebrow}>{c.title}</CaseTitle>
+          {c.lead ? <p className="case-lead">{c.lead}</p> : null}
         </div>
-      ) : null}
+        {c.paragraphs?.length ? (
+          <div className="case-prose">
+            {c.paragraphs.map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
+          </div>
+        ) : null}
+      </div>
       {c.stats?.length ? (
         <div className="case-chapter-extra">
           <ul className="case-stats">
