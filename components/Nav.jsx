@@ -4,7 +4,7 @@ import { profile } from "@/data/site";
 const links = [
   { n: "02.", label: "Work", href: "/#work" },
   { n: "03.", label: "About", href: "/#about" },
-  { n: "↳", label: "Skills", href: "/#skills" },
+  { n: "↳", label: "Toolkit", href: "/#skills" },
   { n: "04.", label: "Working on", href: "/#working-on", wide: true },
   { n: "05.", label: "Contact", href: "/#contact" },
 ];

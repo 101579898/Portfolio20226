@@ -13,7 +13,7 @@ import { space, smoothstep } from "@/lib/space";
 const tapLines = ["Wheee!", "Again, again!", "So dizzy…", "Stardust everywhere!", "Mrrp! I'm " + profile.starName + "!"];
 const sectionLines = {
   about: "That's Kiara! She made me.",
-  skills: "Look at those stats go!",
+  skills: "Look at all those tools!",
   work: "Kiara's best work, right up front!",
   music: "A playlist called " + music.title + "?" + (music.title === profile.starName ? " That's me!" : ""),
   contact: "Say hi to her, she's nice.",

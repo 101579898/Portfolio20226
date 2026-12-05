@@ -189,6 +189,21 @@ const Collection = forwardRef(function Collection(
     goTo(to);
   }
 
+  // Trackpad: a sideways swipe moves one card (up-and-down scrolling still scrolls the page).
+  const wheelAcc = useRef({ sum: 0, last: 0, moved: 0 });
+  function wheel(e) {
+    if (!ready || away || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const w = wheelAcc.current;
+    if (e.timeStamp - w.last > 220) w.sum = 0;
+    w.last = e.timeStamp;
+    w.sum += e.deltaX;
+    if (e.timeStamp - w.moved < 450 || Math.abs(w.sum) < 40) return;
+    w.moved = e.timeStamp;
+    const d = Math.sign(w.sum);
+    w.sum = 0;
+    goTo(index + d);
+  }
+
   function click(i, e) {
     if (suppress.current || !ready || e.target.closest("a")) return;
     if (i !== index) goTo(i);
@@ -207,7 +222,7 @@ const Collection = forwardRef(function Collection(
 
   return (
     <div className={`collection ${away ? "is-away" : ""} ${ready ? "is-ready" : ""}`} role="group" aria-roledescription="carousel" aria-label="Project cards" onKeyDown={key}>
-      <div className="collection-row" ref={root} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+      <div className="collection-row" ref={root} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onWheel={wheel}>
         {cards.map(({ card, rarity: r }, i) => {
           const isNow = i === index;
           const up = seen.has(card.id);
