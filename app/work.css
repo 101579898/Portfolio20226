@@ -788,3 +788,37 @@ article.case > section .case-kicker::before { content: counter(part, decimal-lea
   .case-block > .case-title + :is(.case-lead.is-small, .case-note) { padding-top: 0; }
   .case-chapter:not(.has-prose) .case-chapter-head .case-lead { padding-top: 0; }
 }
+/* the guide column hugs the left edge at every screen width (Kiara's mockup), with more
+   room between it and the case study */
+.case-layout { max-width: none; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(48px, 5.5vw, 110px); padding-left: clamp(20px, 2.2vw, 40px); }
+.case-layout .case { max-width: 1240px; padding-right: var(--gutter); }
+.case-rail a { font-size: 1.02rem; }
+
+/* ── The sealed pack's atmosphere (Dec 2026) ── a soft spotlight, the flare line with
+   bokeh lights (as in Working On), slow sparkles that drift and twinkle, and a rainbow
+   light that sweeps across once as the pack tears open. All of it fades away once the
+   cards are out, and holds still for reduced motion. */
+.pack-aura { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity 0.8s ease; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); }
+.pack-stage:not(:is(.is-sealed, .is-interacting, .is-opening)) .pack-aura { opacity: 0; }
+.pack-spot { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 22% 70% at 50% 4%, rgba(232, 218, 255, 0.14), transparent 72%),
+  radial-gradient(ellipse 15% 4% at 50% 90%, rgba(220, 177, 194, 0.16), transparent 75%); }
+.pack-flare { position: absolute; left: 0; right: 0; top: 30%; height: 90px; background:
+  linear-gradient(90deg, transparent 14%, rgba(255, 255, 255, 0.55) 50%, transparent 86%) 50% 50% / 100% 1px no-repeat,
+  radial-gradient(circle, rgba(255, 150, 220, 0.32), transparent 68%) 61% 40% / 78px 78px no-repeat,
+  radial-gradient(circle, rgba(140, 255, 220, 0.28), transparent 68%) 66% 62% / 34px 34px no-repeat,
+  radial-gradient(circle, rgba(150, 180, 255, 0.28), transparent 68%) 37% 44% / 56px 56px no-repeat;
+  animation: flareDrift 9s ease-in-out infinite alternate; }
+@keyframes flareDrift { to { transform: translateX(14px); opacity: 0.8; } }
+.pack-sparkle { position: absolute; fill: #f5eef8; filter: drop-shadow(0 0 6px rgba(220, 177, 194, 0.85)); opacity: 0; animation: sparkleDrift 7s ease-in-out infinite; }
+@keyframes sparkleDrift { 0% { opacity: 0; transform: translateY(6px) scale(0.6); } 30%, 60% { opacity: 0.85; transform: translateY(-4px) scale(1); } 100% { opacity: 0; transform: translateY(-12px) scale(0.7); } }
+.pack-shine { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); }
+.pack-sweep { position: absolute; top: 0; bottom: 0; left: 50%; width: 40%; translate: -170% 0; opacity: 0; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 22%, rgba(255, 120, 200, 0.36) 36%, rgba(255, 230, 140, 0.3) 44%, rgba(130, 255, 210, 0.3) 52%, rgba(130, 180, 255, 0.36) 60%, rgba(200, 130, 255, 0.3) 68%, transparent 80%); filter: blur(8px); }
+.pack-stage.is-opening .pack-sweep { animation: packSweep 1.9s cubic-bezier(0.5, 0, 0.45, 1) 0.1s both; }
+@keyframes packSweep { 0% { translate: -170% 0; opacity: 0; } 30%, 60% { opacity: 1; } 100% { translate: 70% 0; opacity: 0; } }
+.pack-stage.is-opening .pack-flare { animation: flareBloom 1.6s ease-out both; }
+@keyframes flareBloom { 40% { opacity: 1; filter: brightness(1.8); } 100% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .pack-flare, .pack-stage.is-opening .pack-flare, .pack-stage.is-opening .pack-sweep { animation: none; }
+  .pack-sparkle { animation: none; opacity: 0.6; }
+}

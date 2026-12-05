@@ -19,6 +19,12 @@ import CaseOverlay from "./CaseOverlay";
 import { canGo, PACK } from "./machine";
 import { projects } from "@/data/site";
 
+// Sparkles around the pack: [left, top, size, delay s, duration s], kept off the pack itself.
+const SPARKLES = [
+  ["24%", "22%", 14, 0, 7], ["31%", "64%", 9, 2.2, 8.5], ["20%", "78%", 7, 4.1, 6.5], ["36%", "12%", 8, 1.3, 9],
+  ["72%", "18%", 12, 3.2, 7.5], ["67%", "70%", 10, 0.8, 8], ["79%", "48%", 7, 5, 6], ["63%", "86%", 8, 2.8, 9.5],
+];
+
 // How much of the pack must be on screen before it calls for attention.
 const CALL_AT = 0.55;
 import { buildDeck, rollPull, startIndex } from "@/lib/deck";
@@ -350,10 +356,23 @@ export default function WorkSection() {
         ref={stage}
         onPointerMove={(e) => showPack && e.pointerType === "mouse" && point(e)}
       >
+        {/* the atmosphere around the sealed pack: a spotlight from above, the flare line with
+            soft bokeh lights, and a few drifting sparkles */}
+        <div className="pack-aura" aria-hidden="true">
+          <span className="pack-spot" />
+          <span className="pack-flare" />
+          {SPARKLES.map((p, i) => (
+            <svg key={i} className="pack-sparkle" viewBox="0 0 100 100" style={{ left: p[0], top: p[1], width: p[2], animationDelay: `${p[3]}s`, animationDuration: `${p[4]}s` }}>
+              <path d="M50 0 Q53 47 100 50 Q53 53 50 100 Q47 53 0 50 Q47 47 50 0 Z" />
+            </svg>
+          ))}
+        </div>
         {showPack && near && mode === "3d" ? (
           <PackScene fx={fx} cards={cards} scale={scale} awake={onScreen && warm} onReady={() => setWarm(true)} onFail={() => setMode("flat")} />
         ) : null}
         {showPack && (mode === "flat" || (mode === "3d" && !warm)) ? <FlatPack fx={fx} scale={scale} /> : null}
+        {/* the rainbow light passes over the pack itself as it opens */}
+        <div className="pack-shine" aria-hidden="true"><span className="pack-sweep" /></div>
         {phase === "sealed" || phase === "interacting" ? (
           <div
             className="pack-hit"
@@ -392,7 +411,7 @@ export default function WorkSection() {
 
       <p className={`pack-hint ${showCards && view === "browse" ? "is-label" : ""}`} role="status">{hint}</p>
       <div className="pack-controls">
-        {phase === "sealed" || phase === "interacting" ? <button className="btn primary" onClick={open}>Open pack</button> : null}
+        {phase === "sealed" || phase === "interacting" ? <button className="btn primary" onClick={open}>Open the collection</button> : null}
         {phase === "opening" ? <button className="btn ghost" onClick={skip}>Skip</button> : null}
         {phase === "collection" || phase === "detail" ? (
           <>
