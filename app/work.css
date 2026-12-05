@@ -640,34 +640,151 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
 .specimen-shows { margin: -2px 0 4px; }
 .specimen-text .specimen-shows { max-width: none; color: var(--pink); letter-spacing: 0.08em; text-transform: uppercase; font-size: 1rem; }
 
-/* Working On: a soft light behind the cards (a thin flare line with a faint rainbow
-   glow), and sideways trackpad swipes stay inside the row instead of going "back". */
+/* Working On (Kiara's mockup): a subtitle, a thin lens-flare line above the cards with
+   three soft bokeh lights, quiet text controls; the original glitter cards and sparkles. */
+.work-sub { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
 .collection-row { overscroll-behavior-x: contain; }
 .collection-row::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.28) 50%, transparent 92%) center / 100% 1px no-repeat,
-    radial-gradient(closest-side, rgba(220, 177, 194, 0.16), rgba(159, 139, 198, 0.1) 55%, transparent) 50% 50% / 62% 70% no-repeat,
-    radial-gradient(circle, rgba(150, 220, 255, 0.12), transparent 70%) 64% 44% / 70px 70px no-repeat,
-    radial-gradient(circle, rgba(255, 150, 220, 0.12), transparent 70%) 35% 56% / 90px 90px no-repeat; }
+    linear-gradient(90deg, transparent 12%, rgba(255, 255, 255, 0.7) 50%, transparent 88%) 50% 6% / 100% 1px no-repeat,
+    radial-gradient(circle, rgba(255, 150, 220, 0.34), transparent 68%) 62% 3% / 74px 74px no-repeat,
+    radial-gradient(circle, rgba(140, 255, 220, 0.3), transparent 68%) 67% 9% / 34px 34px no-repeat,
+    radial-gradient(circle, rgba(150, 180, 255, 0.28), transparent 68%) 37% 5% / 54px 54px no-repeat,
+    radial-gradient(closest-side, rgba(159, 139, 198, 0.16), transparent) 50% 55% / 60% 75% no-repeat; }
+.pack-hint.is-label { font-family: var(--font-pixel), monospace; font-size: 1.1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.collection .pack-controls { gap: 6px 26px; }
 
-/* The case study rail: the home page's star rail, one stop per part. The part you
-   reach shows its name for a moment; hover or focus any stop to read its name. */
-.case-rail { grid-auto-rows: clamp(26px, calc(68vh / var(--n)), 48px); }
-.case-rail a { height: auto; }
-.case-rail a.is-past::after, .case-rail a[aria-current]::after { background: var(--ice); }
-.case-rail a[aria-current] .star-rail-label { animation: railName 2.4s var(--ease) both; }
-@keyframes railName { 0% { opacity: 0; translate: 6px 0; } 12%, 70% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
-.case-rail a:hover .star-rail-label, .case-rail a:focus-visible .star-rail-label { animation: none; opacity: 1; translate: 0 0; }
-.case-rail a:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; border-radius: 4px; }
+/* Case study layout (Dec 2026): a slim guide column on the left, the case study on the
+   right. The opening is easy to scan: case file, name, one line, a row of facts, the
+   challenge, then the main picture. */
+.case-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(28px, 3.4vw, 56px); max-width: 1440px; margin: 0 auto; padding-left: var(--gutter); }
+.case-layout .case { max-width: none; margin: 0; padding-left: 0; }
+.case-rail-col { position: relative; }
+.case-rail { position: sticky; top: 132px; max-height: calc(100vh - 150px); overflow: auto; padding: 40px 0 20px; scrollbar-width: none; }
+.case-rail-title { margin: 0 0 20px; color: var(--soft); }
+.case-rail ol { position: relative; display: grid; gap: 14px; margin: 0; padding: 0 0 0 22px; list-style: none; }
+.case-rail ol::before, .case-rail ol::after { content: ""; position: absolute; left: 4px; top: 7px; width: 1px; }
+.case-rail ol::before { bottom: 7px; background: var(--line); }
+.case-rail ol::after { height: calc((100% - 14px) * var(--fill, 0)); background: linear-gradient(var(--ice), rgba(220, 177, 194, 0.25)); transition: height 0.3s var(--ease); }
+.case-rail li { position: relative; }
+.case-rail li::before { content: ""; position: absolute; left: -20px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: rgba(196, 178, 220, 0.35); transition: background 0.3s; }
+.case-rail li.is-past::before { background: var(--ice); }
+.case-rail a { display: flex; gap: 8px; font-family: var(--font-pixel), monospace; font-size: 1.08rem; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: rgba(169, 155, 191, 0.78); transition: color 0.25s; }
+.case-rail a i { flex: none; font-style: normal; color: var(--ice); }
+.case-rail li.is-past a { color: var(--muted); }
+.case-rail a[aria-current] { color: var(--ink); }
+.case-rail li:has(a[aria-current])::before { left: -24px; top: 2px; width: 13px; height: 13px; background: radial-gradient(circle, #fff 0 18%, var(--ice) 32%, transparent 70%); box-shadow: 0 0 12px var(--ice); }
+.case-rail a:hover { color: var(--ink); }
+.case-rail a:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: 3px; }
+
+.case-intro { justify-items: start; gap: 0; margin: 0; padding-top: clamp(24px, 5vh, 48px); text-align: left; }
+.case-intro .case-file { margin: 0 0 14px; }
+.case-intro .display { margin: 0; font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: 1.02; }
+.case-desc { max-width: 46rem; margin: 18px 0 0; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.6; color: var(--soft); }
+.case-intro .case-shows { margin-top: 14px; }
+.case-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; margin: clamp(28px, 5vh, 44px) 0 0; border-block: 1px solid var(--line); }
+.case-meta div { padding: 16px 18px 16px 0; }
+.case-meta div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.case-meta dt { margin-bottom: 6px; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.case-meta dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.case-challenge { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 20px; align-items: baseline; width: 100%; margin-top: clamp(22px, 4vh, 32px); }
+.case-challenge p { margin: 0; max-width: 46rem; font-family: var(--font-serif), serif; font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.45; color: var(--title); }
+.case-main { position: relative; display: grid; place-items: center; margin: clamp(32px, 6vh, 52px) 0 0; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 40px 90px -50px rgba(159, 139, 198, 0.6); background: radial-gradient(60% 70% at 50% 40%, hsla(var(--hue, 270), 40%, 35%, 0.35), rgba(11, 9, 18, 0.9)); }
+.case-main img { display: block; width: 100%; height: auto; }
+.case-main.is-phone { padding: clamp(28px, 5vh, 48px) 0; }
+.case-main .tag { top: 12px; left: 12px; }
+.case-overview-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.case-overview .case-prose { margin-bottom: 0; }
+.case-overview-side { display: grid; gap: 14px; }
+.case-overview-side .label { margin: 0; }
+.case-overview-side .case-list { font-size: 1rem; line-height: 1.55; color: var(--soft); }
+.case-overview-side .case-links { margin-top: 8px; }
+
 .case-rail-mini { display: none; }
 @media (max-width: 1024px) {
+  .case-layout { display: block; padding-left: 0; }
+  .case-layout .case { padding-left: var(--gutter); }
+  .case-rail { display: none; }
   .case-rail-mini { position: fixed; left: 50%; bottom: 16px; z-index: 48; display: grid; justify-items: center; width: min(78vw, 340px); translate: -50% 0; }
   .case-rail-now { display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; padding: 6px 14px; border: 1px solid rgba(220, 177, 194, 0.45); border-radius: 999px; background: rgba(11, 9, 18, 0.88); backdrop-filter: blur(6px); color: var(--soft); font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.05em; cursor: pointer; }
   .case-rail-now svg { flex: none; width: 14px; fill: #f5eef8; filter: drop-shadow(0 0 5px rgba(220, 177, 194, 0.9)); }
   .case-rail-now > span:not(.sr-only) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .case-rail-now i, .case-rail-list i { font-style: normal; color: var(--ice); }
   .case-rail-list { order: -1; width: 100%; max-height: 56vh; overflow: auto; margin: 0 0 8px; padding: 8px; list-style: none; border: 1px solid rgba(220, 177, 194, 0.3); border-radius: 14px; background: rgba(11, 9, 18, 0.95); }
-  .case-rail-list a { display: block; padding: 9px 10px; border-radius: 8px; font-family: var(--font-pixel), monospace; font-size: 1.08rem; color: var(--soft); text-decoration: none; }
+  .case-rail-list a { display: flex; gap: 8px; padding: 9px 10px; border-radius: 8px; font-family: var(--font-pixel), monospace; font-size: 1.08rem; color: var(--soft); text-decoration: none; }
   .case-rail-list a[aria-current] { background: rgba(220, 177, 194, 0.12); color: var(--ink); }
 }
-@media (prefers-reduced-motion: reduce) { .case-rail a[aria-current] .star-rail-label { animation: none; } }
+@media (max-width: 720px) {
+  .case-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .case-meta div, .case-meta div + div { padding: 12px 12px 12px 0; border-left: 0; }
+  .case-meta div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+  .case-meta div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .case-challenge, .case-overview-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .case-overview-grid { gap: 24px; }
+}
+
+/* ── Readability pass for the story sections (Dec 2026) ─────────────────────────────
+   Labels, headings, opening statements and body text each have one clear job:
+   label    "02 / The story": small, monospaced, numbered like the guide column
+   heading  the little screen tab, smaller and tidier than before
+   opening  serif, used once per section, at a reading size
+   body     17px sans, soft lavender-white, 1.75 line height, comfortable width
+   Text-heavy parts sit on a soft dark pool so stars and nebula stay at the edges. */
+.case { --read: #e6deef; counter-reset: part; }
+article.case > section { counter-increment: part; position: relative; isolation: isolate; }
+article.case > :is(.case-block, .case-sources)::before { content: ""; position: absolute; inset: -40px -6% -40px -6%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 40% 45%, rgba(7, 6, 11, 0.72), rgba(7, 6, 11, 0.42) 65%, transparent 100%); }
+
+.case-title { display: grid; justify-items: start; gap: 12px; margin: 0 0 clamp(22px, 4vh, 34px); font: inherit; }
+.case-kicker { font-family: var(--font-pixel), monospace; font-size: 1.12rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+article.case > section .case-kicker::before { content: counter(part, decimal-leading-zero) " / "; color: var(--ice); }
+.case-title .case-tab { margin: 0; border-color: rgba(220, 177, 194, 0.32); border-radius: 10px 10px 5px 5px; }
+.case-title .case-tab-bar { padding: 4px 12px; font-size: 0.92rem; }
+.case-title .case-tab-bar i { width: 7px; height: 7px; }
+.case-title .case-tab-text { padding: 8px 18px 10px; font-size: clamp(1.35rem, 2.1vw, 1.85rem); text-shadow: 0 0 12px rgba(188, 140, 255, 0.35); }
+.case-title .case-tab-text::before { opacity: 0.6; }
+.case-eyebrow { display: none; }
+
+/* opening statements: serif, but at a reading size */
+.case-lead { max-width: 30ch; margin: 0; font-size: clamp(1.3rem, 1.75vw, 1.6rem); line-height: 1.45; color: var(--title); }
+.case-chapter.is-big .case-lead { max-width: 30ch; font-size: clamp(1.35rem, 1.9vw, 1.7rem); }
+.case-lead.is-small { max-width: 62ch; margin: 0 0 clamp(22px, 4vh, 34px); font-family: var(--font-sans), sans-serif; font-size: 1.0625rem; line-height: 1.75; color: var(--read); }
+
+/* body text */
+.case-prose { gap: 1.15em; max-width: 64ch; margin-bottom: 0; }
+.case-prose p, .case-overview-side .case-list, .case-note, .case-outcome p { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); line-height: 1.75; color: var(--read); }
+.case-chapter.is-big .case-prose { display: grid; columns: auto; max-width: 64ch; }
+.case-note { max-width: 62ch; }
+
+/* a story chapter: heading and opening statement on the left (they stay in view while
+   the story beside them is read), the paragraphs on the right, extras below */
+.case-chapter.has-prose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.case-chapter.has-prose .case-chapter-head { position: sticky; top: 120px; }
+.case-chapter.has-prose .case-prose { padding-top: clamp(34px, 6vh, 52px); }
+.case-chapter-head .case-lead { margin-bottom: clamp(20px, 3vh, 28px); }
+.case-chapter-extra { grid-column: 1 / -1; margin-top: clamp(32px, 6vh, 56px); }
+.case-chapter-extra .case-sub { margin-bottom: 18px; }
+.case-chapter:not(.has-prose) .case-chapter-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: end; }
+.case-chapter:not(.has-prose) .case-chapter-head .case-title { margin-bottom: 0; }
+.case-chapter:not(.has-prose) .case-chapter-head .case-lead { max-width: 36ch; margin: 0; }
+
+@media (max-width: 900px) {
+  .case-chapter.has-prose, .case-chapter:not(.has-prose) .case-chapter-head { display: block; }
+  .case-chapter.has-prose .case-chapter-head { position: static; }
+  .case-chapter.has-prose .case-prose { padding-top: 0; }
+  .case-chapter:not(.has-prose) .case-chapter-head .case-title { margin-bottom: clamp(18px, 3vh, 26px); }
+  article.case > :is(.case-block, .case-sources)::before { inset: -24px -4%; }
+}
+/* the heading row: the window heading on the left, a short intro beside it */
+.case-chapter:not(.has-prose) .case-chapter-head { align-items: start; }
+.case-chapter:not(.has-prose) .case-chapter-head .case-lead { padding-top: 34px; }
+.case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) > * { grid-column: 1 / -1; }
+.case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) > .case-title { grid-column: 1; }
+.case-block > .case-title + :is(.case-lead.is-small, .case-note) { grid-column: 2; align-self: start; padding-top: 38px; margin-bottom: clamp(22px, 4vh, 34px); }
+.case-note { font-family: var(--font-sans), sans-serif; font-size: 0.98rem; letter-spacing: 0; color: var(--muted); }
+.case-block > .case-title + .case-note { font-size: 1.0625rem; color: var(--read); }
+@media (max-width: 900px) {
+  .case-block:has(> .case-title + :is(.case-lead.is-small, .case-note)) { display: block; }
+  .case-block > .case-title + :is(.case-lead.is-small, .case-note) { padding-top: 0; }
+  .case-chapter:not(.has-prose) .case-chapter-head .case-lead { padding-top: 0; }
+}

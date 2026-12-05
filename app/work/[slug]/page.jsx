@@ -39,8 +39,10 @@ export default async function ProjectPage({ params }) {
           <Link className="btn ghost" href={`/work/${next.slug}/`}>Next project <span aria-hidden="true">→</span></Link>
         ) : null}
       </nav>
-      <CaseStudy project={project} titleId="case-title" />
-      <CaseRail />
+      <div className="case-layout">
+        <CaseRail />
+        <CaseStudy project={project} titleId="case-title" />
+      </div>
       <nav className="case-end" aria-label="After this project">
         <Link className="btn" href={back.href}><span aria-hidden="true">←</span> {back.label}</Link>
         {next.slug !== slug ? (
