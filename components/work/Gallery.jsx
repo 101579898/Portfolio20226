@@ -105,6 +105,7 @@ function Specimen({ p, n }) {
           <p className="specimen-meta">{[p.year, p.type].filter(Boolean).join(" · ")}</p>
           <h3>{p.galleryTitle || p.title}</h3>
           <p>{p.gallerySummary || p.summary}</p>
+          {p.shows ? <p className="specimen-shows"><span aria-hidden="true">✦ </span>{p.shows.split(":")[0]}</p> : null}
           <span className="specimen-cta">View case study <span aria-hidden="true">↗</span></span>
         </div>
       </Link>
@@ -121,6 +122,7 @@ export default function Gallery() {
       </div>
       <Reveal as="h2" id="gallery-title" className="display center">Selected work.</Reveal>
       <p className="gallery-sub" aria-hidden="true">Digital work archive · {pad(shown.length)} specimens</p>
+      <p className="gallery-intro">Picked to show what I can build, and what I care about.</p>
 
       <div className="archive">
         <span className="archive-grid" aria-hidden="true" />

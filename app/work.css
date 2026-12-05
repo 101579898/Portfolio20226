@@ -628,3 +628,14 @@ html:has(.zoom, .case-sheet) { overflow: hidden; }
   .cs-steps { grid-template-columns: minmax(0, 1fr); }
   .cs-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* why each project is in the portfolio: one short line, skills or values */
+.gallery-intro { max-width: 52ch; margin: 14px auto 0; text-align: center; font-family: var(--font-serif), serif; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.4; color: var(--soft); text-shadow: 0 0 14px #07060b; }
+.specimen-shows, .case-shows { display: inline-block; margin: 0; padding: 6px 12px; border: 1px solid rgba(220, 177, 194, 0.4); border-radius: 6px; background: rgba(11, 9, 18, 0.72); font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.04em; line-height: 1.4; color: var(--ink); }
+.specimen-shows span, .case-shows span { color: var(--pink); }
+.specimen-shows { justify-self: start; margin: 4px 0 2px; }
+.case-shows { max-width: 60ch; }
+/* lighter: a plain little line, no box */
+.specimen-shows, .case-shows { padding: 0; border: 0; background: none; font-size: 1.08rem; color: var(--pink); }
+.specimen-shows { margin: -2px 0 4px; }
+.specimen-text .specimen-shows { max-width: none; color: var(--pink); letter-spacing: 0.08em; text-transform: uppercase; font-size: 1rem; }

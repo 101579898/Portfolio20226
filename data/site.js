@@ -12,9 +12,9 @@ export const profile = {
   school: "George Brown College",
   status: "Open to work",
   seeking: "I'm looking for a junior or internship-level Experience / Interaction Design role.",
-  bio: "I’m a 3rd year Interaction Design student at George Brown who wants to build interactive experiences. I'm passionate about creating digital experiences to uplift others. I believe design should be accessible to everyone, even though it isn’t understood the same way by everyone.",
+  bio: "I’m a 3rd year Interaction Design student at George Brown, and I want to create digital experiences that uplift others. My passion for UX comes from wanting to help people learn. I believe design should be accessible to everyone, even though it isn’t understood the same way by everyone.",
   // Opens from the About page, under the bio.
-  story: "That passion grew from supporting a close friend through her mobility progress, and I see it now at work (retail), where I help people build routines and we learn together. I want to bring that same mindset to creating interactive experiences that educate and support people of all abilities.",
+  story: "That passion grew from supporting a close friend through her mobility progress, and I see it every day at work. If you've been around me, you know I get passionate about skincare and makeup, and I'll build a routine with you. Helping someone experience something or learn something new is my favourite part. I want to bring that same mindset to interactive experiences that educate and support people of all abilities.",
   // Your resume: put the PDF in public/ and write its path, e.g. "/Kiara-Gonzalez-Layne-Resume.pdf".
   // The "Open my resume" button only shows once this is set.
   resume: "/Kiara-Gonzalez-Layne-Resume.pdf",
@@ -105,7 +105,8 @@ export const music = {
 export const projects = [
   {
     slug: "cafe-finder",
-    layout: "simple", // the calmer case study layout (CaseSimple.jsx)
+    // one line on why this project is in the portfolio: skills or values
+    shows: "Shows my skills: from a brief I wrote to an app I designed and coded myself.",
     section: "gallery",
     screen: "/work/cafe-finder-phone.webp",
     archive: "Digital cafe archive",
@@ -138,6 +139,7 @@ export const projects = [
         "I usually looked on Google or TikTok. Sometimes I found a hidden gem I never would have known about, but only after scrolling for an hour. Even then, I'd sometimes get there and find out it was closing soon or didn't have Wi-Fi.",
         "Price matters too. With a drink costing around $8 at a lot of cafes, students need to know where they can sit for a few hours without spending too much.",
         "So I designed the app I wanted: one map with every cafe nearby, sorted by what students actually need, like open late, Wi-Fi, outlets and a quiet space, with your favourite spots saved for next time.",
+        "It ties back to what I care about most: helping people learn. Cafe Finder doesn't teach anything itself, but it clears the way for students to do their learning, by putting the practical details up front so nobody has to dig for them.",
       ],
       cardsTitle: "What gets in the way",
       cards: [
@@ -154,7 +156,7 @@ export const projects = [
         { title: "Also for", items: ["Remote workers who need cafes with flexible hours", "People who grab their morning coffee at local cafes", "Anyone who uses cafes as a place to hang out or meet up"] },
       ],
     },
-    personasNote: "A proto-persona, built from my own experience as a student and the people I see studying in Toronto cafes.",
+    personasNote: "Proto-personas, built from my own experience as a student and the people I see studying in Toronto cafes.",
     personas: [
       {
         name: "Maya Tran",
@@ -168,14 +170,36 @@ export const projects = [
           { title: "What she needs", items: ["\"Open now\" and \"Open late\" filters", "Amenities shown before she goes", "A map of what's close to her route", "A place to save cafes she loves"] },
         ],
       },
+      {
+        name: "Daniel Osei",
+        initials: "DO",
+        meta: ["28", "Remote worker", "Works from cafes three days a week"],
+        quote: "I need to know which cafes won't close on me halfway through the afternoon.",
+        bio: "Daniel works from home but gets restless, so he moves to a cafe for a change of scene. He cares about reliable Wi-Fi, outlets, and staying a few hours without feeling rushed.",
+        lists: [
+          { title: "Goals", items: ["Reliable Wi-Fi for video calls", "Hours that cover his whole workday", "A few go-to spots in different neighbourhoods"] },
+          { title: "Frustrations", items: ["Cafes with no outlets or slow Wi-Fi", "Not knowing the price before he goes"] },
+        ],
+      },
     ],
     journey: {
       title: "A weeknight, before and after",
-      text: "Maya wants to study near campus after her 6 pm class.",
+      text: "Maya has an assignment due tomorrow and wants to study near campus after her 6 pm class.",
       steps: [
-        { time: "6:15 pm", title: "Finding a spot", before: "Taps through Google Maps for hours. Half close at 8.", after: "Turns on \"Open late\" and sees what's open." },
-        { time: "6:20 pm", title: "Wi-Fi and outlets", before: "Guesses from reviews and TikToks.", after: "Sees Wi-Fi and outlets on each card." },
-        { time: "Next week", title: "Coming back", before: "Forgets the good cafe's name.", after: "It's in Saved." },
+        { time: "6:15 pm", title: "Class ends", before: "Opens Google Maps and searches \"cafes near me\".", after: "Opens Cafe Finder. The map already shows the cafes around campus." },
+        { time: "6:20 pm", title: "Checking hours", before: "Taps into each cafe to find its hours. Half of them close at 7 or 8.", after: "Turns on \"Open late\". Only cafes open past 9 stay on the map." },
+        { time: "6:25 pm", title: "Wi-Fi and outlets", before: "Scrolls reviews and TikToks to guess whether there's Wi-Fi.", after: "Adds \"Wi-Fi\" and \"Outlets\". Each card shows them at a glance." },
+        { time: "6:30 pm", title: "Choosing a spot", before: "Picks one and hopes for the best. It's packed, with no outlets free.", after: "Opens the cafe page to check photos, price and hours, then gets directions." },
+        { time: "Next week", title: "Coming back", before: "Can't remember the name of the good cafe she found last month.", after: "It's saved in Favourites, ready for her next late night." },
+      ],
+    },
+    goals: {
+      title: "What it had to do",
+      text: "From my creative brief: the goals I set before designing anything.",
+      groups: [
+        { title: "Features", items: ["Show nearby cafes with hours, location and amenities", "Filter by open now, early opens, late closers, Wi-Fi, outlets and quiet space", "Give directions", "Link to each cafe's website", "Bookmark and save cafes"] },
+        { title: "Experience", items: ["Easy navigation with a simple, clear menu", "Quick to use on the go", "Clear filters to narrow things down fast", "Map and list together for browsing", "Practical info first: hours, Wi-Fi, atmosphere and price ($ to $$$)"] },
+        { title: "Interface", items: ["Minimal design that never overcomplicates the idea", "Home splits a map and a scrollable list, with \"Open now\" highlighted", "Simple toggle filters", "Cafe pages with hours, photos, address, ratings and price", "Cards with name, hours and key amenities", "A bottom menu for Home, Favourites and Profile"] },
       ],
     },
     process: [
@@ -208,6 +232,12 @@ export const projects = [
         alt: "The coded ICHA TEA cafe page",
         tall: true,
       },
+    ],
+    decisions: [
+      { title: "Built around late nights", text: "Hours are the first thing students check, so the filter chips sit right under the map, one tap away." },
+      { title: "Minimal first", text: "Each screen only shows what helps you choose a cafe quickly. The full story lives one tap away on the cafe page." },
+      { title: "Map and list together", text: "The map shows what's close at a glance. The list under it gives names, ratings and tags, so you can compare without opening every cafe." },
+      { title: "Saved for next time", text: "A bookmark in the bottom menu keeps the cafes you love close, so a good find doesn't get lost." },
     ],
     outcome:
       "A working app you can open today, built from a brief I wrote around a real problem in my own student life. The 2026 update turned it into a live map of 69 real Toronto cafes. Next, I'd like to add verified opening hours, the Wi-Fi and outlet filters from my brief, and test it with classmates who study late.",
@@ -261,6 +291,7 @@ export const projects = [
   // Placeholders from Kiara's project slides (school projects); fuller case studies to come.
   {
     slug: "ar-cultural-salon",
+    shows: "Shows my values: learning about beauty and culture through an experience.",
     section: "working",
     title: "Educational AR Cultural Salon",
     type: "AR / XR concept",
@@ -311,6 +342,7 @@ export const projects = [
   },
   {
     slug: "rehab-hci-home",
+    shows: "Shows my values: technology that supports people of all abilities, at home.",
     short: "Rehab HCI",
     archive: "Motion-sensing rehab archive",
     galleryTitle: "Rehab HCI at Home",
@@ -322,10 +354,10 @@ export const projects = [
     year: "GBC",
     summary: "A research-based proposal for how rehab centres could use motion-sensing technology so patients can keep up rehabilitation at home.",
     intro:
-      "A research based proposal on how UHN rehab centres could use motion-sensing technology so patients can continue rehabilitation at home. It uses BDRehab, a Kinect-based balance rehab system from researchers in Spain, as a case study, and looks at what UHN should consider before adopting a similar system.",
+      "A paper I took a real interest in: a proposal for how UHN rehab centres could use motion-sensing technology so patients can continue their rehab at home. It uses BDRehab, a Kinect-based rehab system from researchers in Spain, as a case study, and looks at what UHN should consider before adopting something similar.",
     objectiveTitle: "The goal",
     objective:
-      "Help rehab centres reduce waitlists and travel barriers by supporting at-home therapy that is safe, motivating, and easy for patients to use, and make sure it is tested in real conditions before rollout.",
+      "Reduce travel time and waitlists. Toronto General is in the heart of downtown, which is hard to reach for patients who don't live nearby, and harder still when you're already in rehab. The goal is technology that lets patients practise at home while still doing every exercise correctly.",
     processTitle: "The research",
     process: [
       {
