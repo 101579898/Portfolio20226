@@ -7,7 +7,8 @@
 
 /* The boot screen keeps its own simple scanlines; TV mode starts once it has gone. */
 .scanlines { transition: opacity 0.8s; }
-html[data-booted]:not(.boot-hold) .scanlines, html:not(:has(.boot)) .scanlines, html[data-static="off"] .scanlines { opacity: 0; }
+/* Off (the default) keeps the quiet lines from the first version; on swaps them for the TV. */
+html[data-static="on"] .scanlines { opacity: 0; }
 
 .tv { position: fixed; inset: 0; z-index: 300; overflow: hidden; pointer-events: none; transition: opacity 0.35s; }
 html[data-static="off"] .tv { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }

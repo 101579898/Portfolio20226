@@ -1,0 +1,188 @@
+/* ─────────────────────────────────────────────────────────────
+   REFINE (Dec 2026)
+   Loaded last, so everything here wins. Sections:
+     1. The quiet digital texture from the first version (Nov 12)
+     2. Signal waves and stronger CRT lines
+   ───────────────────────────────────────────────────────────── */
+
+/* ── 1. The first version's texture, kept quiet ──────────────
+   Fine scanlines and the dithered dot galaxy are on by default again (tv.css,
+   digispace.css). Big section titles tear for a split second now and then, and a
+   pink scan band sweeps a project's artwork while you point at it. */
+@media (prefers-reduced-motion: no-preference) {
+  .chapter h2.display.is-in { animation: glitch 10s steps(1) 2.5s infinite; }
+}
+@keyframes glitch {
+  0%, 95%, 100% { translate: none; clip-path: none; }
+  95.6% { translate: -3px 0; clip-path: inset(12% 0 52% 0); text-shadow: -3px 0 rgba(255, 84, 160, 0.7), 3px 0 rgba(110, 220, 255, 0.6); }
+  96.6% { translate: 4px 0; clip-path: inset(50% 0 14% 0); text-shadow: 3px 0 rgba(255, 84, 160, 0.7), -3px 0 rgba(110, 220, 255, 0.6); }
+  97.4% { translate: -1px 0; clip-path: none; }
+}
+
+/* The signal waves (Nov 12) behind the signature, and the stronger CRT lines */
+.contact-sign { position: relative; isolation: isolate; }
+.contact-sign > .waves { inset: -8% calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); height: 116%; z-index: -1; }
+.scanlines { background: repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.3) 3px); }
+
+/* ── 3. Inside a project: the opening as a digital album ─────
+   (CaseStudy.jsx) A soft panel with the cover and the project's name; the collection
+   beside it with this file raised and stepping out over the panel; the facts as a row
+   of small cards; the challenge as one large line. */
+.alb { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 280px); align-items: center; margin-top: clamp(18px, 4vh, 40px); }
+.alb-main {
+  position: relative;
+  z-index: 1;
+  border-radius: 32px;
+  background: linear-gradient(160deg, rgba(44, 36, 66, 0.82), rgba(14, 11, 22, 0.9));
+  box-shadow: inset 0 0 0 1px rgba(220, 205, 240, 0.1), 0 40px 100px -50px #000, 0 0 90px -50px hsl(var(--hue, 270) 46% 56% / 0.5);
+}
+.alb-main .dash-bar { padding: 14px 26px; border-bottom: 1px solid rgba(220, 177, 194, 0.14); }
+.alb-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 52px); align-items: center; padding: clamp(22px, 2.8vw, 40px); padding-right: clamp(40px, 5vw, 76px); }
+.alb-cover { position: relative; display: grid; place-items: center; margin: 0; min-height: clamp(300px, 27vw, 400px); overflow: hidden; border-radius: 26px; background: radial-gradient(70% 80% at 50% 40%, hsl(var(--hue, 270) 40% 38% / 0.45), rgba(7, 6, 11, 0.95)); box-shadow: 0 30px 60px -30px #000; }
+.alb-cover.is-showcase { min-height: 0; }
+.alb-cover img { display: block; width: 100%; height: auto; }
+.alb-cover.is-phone { padding: clamp(22px, 4vh, 36px) 0; }
+.alb-cover .tag { top: 14px; left: 14px; }
+.alb-id { display: grid; justify-items: start; }
+.alb-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 16px; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.alb-kicker .dash-status { margin: 0; text-transform: none; letter-spacing: 0.04em; }
+.alb-id .display { margin: 0; font-size: clamp(2.6rem, 4.4vw, 4.4rem); line-height: 1.02; text-align: left; }
+.alb-sub { margin: 12px 0 0; color: var(--ice); font-size: 0.98rem; }
+.alb-desc { max-width: 34rem; margin: 18px 0 0; font-size: clamp(1.02rem, 1.2vw, 1.15rem); line-height: 1.65; color: var(--soft); }
+.alb-id .case-shows { margin-top: 14px; }
+.alb-id .case-links { margin-top: 24px; }
+
+/* the collection: a tall soft column tucked behind the panel's edge */
+.alb-side { align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin: 34px 0 34px -34px; padding: 28px 18px 28px 52px; border-radius: 0 32px 32px 0; background: linear-gradient(180deg, rgba(150, 128, 190, 0.14), rgba(150, 128, 190, 0.05)); box-shadow: inset 0 0 0 1px rgba(220, 205, 240, 0.07); }
+.alb-side-title { margin: 0 0 14px 8px; font-family: var(--font-pixel), monospace; font-size: 1.02rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.alb-side ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.alb-side a { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px; border-radius: 16px; color: var(--soft); text-decoration: none; transition: background 0.4s var(--ease), translate 0.5s var(--ease), box-shadow 0.4s var(--ease); }
+.alb-side img { width: 48px; height: 48px; border-radius: 11px; object-fit: cover; object-position: top; }
+.alb-side small { display: block; font-size: 0.76rem; color: var(--muted); }
+.alb-side strong { display: block; overflow: hidden; font-weight: 500; font-size: 0.95rem; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.alb-side i { font-style: normal; font-size: 1.3rem; color: var(--muted); opacity: 0; transition: opacity 0.3s; }
+.alb-side a:hover { background: rgba(220, 205, 240, 0.07); }
+.alb-side a:hover i { opacity: 1; }
+/* this file steps out over the panel, like the raised card in the album */
+.alb-side li.is-here a { translate: -44px 0; background: rgba(58, 48, 86, 0.96); color: var(--ink); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(220, 205, 240, 0.16); }
+.alb-side li.is-here i { opacity: 1; color: var(--ice); }
+
+/* the dashboard below: small information windows with a title bar */
+.alb-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: clamp(18px, 2.4vh, 24px) 0 0; padding: 0; }
+.alb-facts:has(.is-wide) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1.4fr) minmax(0, 1.4fr); }
+.alb-facts:has(.alb-fact:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.alb-facts:has(.alb-fact:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); }
+.alb-fact, .alb-win { margin: 0; overflow: hidden; border: 1px solid rgba(220, 177, 194, 0.2); border-radius: 14px; background: rgba(11, 9, 18, 0.62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+.alb-fact dt, .alb-win-bar { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid rgba(220, 177, 194, 0.14); background: rgba(150, 128, 190, 0.08); font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.alb-fact dt i, .alb-win-bar i { width: 7px; height: 7px; border-radius: 2px; background: var(--pink); box-shadow: 0 0 8px rgba(220, 177, 194, 0.7); }
+.alb-fact dt span { color: var(--pink); }
+.alb-fact dd { margin: 0; padding: 12px 14px 14px; font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+
+.alb-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 12px; margin-top: 12px; }
+.alb-row > :only-child { grid-column: 1 / -1; }
+.alb-challenge-text { margin: 0; padding: 16px 18px 20px; max-width: 46rem; font-family: var(--font-serif), serif; font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.42; color: var(--title); }
+.alb-links ul { display: grid; gap: 2px; margin: 0; padding: 8px; list-style: none; }
+.alb-links a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 10px; border-radius: 9px; color: var(--ink); font-size: 0.96rem; text-decoration: none; transition: background 0.25s ease; }
+.alb-links a span { color: var(--pink); transition: translate 0.25s ease; }
+.alb-links a:hover, .alb-links a:focus-visible { background: rgba(220, 177, 194, 0.1); }
+.alb-links a:hover span { translate: 2px -2px; }
+
+@media (max-width: 1180px) {
+  .alb { grid-template-columns: minmax(0, 1fr); }
+  .alb-side { margin: -26px 24px 0; padding: 44px 16px 18px; border-radius: 0 0 28px 28px; }
+  .alb-side ul { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .alb-side li { flex: 0 0 230px; }
+  .alb-side li.is-here a { translate: 0 0; }
+  .alb-facts:has(.is-wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .alb-main { border-radius: 24px; }
+  .alb-main .dash-bar { padding: 12px 18px; }
+  .alb-main .dash-bar i, .alb-main .dash-bar b { display: none; }
+  .alb-main .dash-bar span { margin-left: 0; }
+  .alb-top { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 16px 16px 24px; }
+  .alb-cover { min-height: 0; border-radius: 18px; }
+  .alb-id .display { font-size: clamp(2.3rem, 10.5vw, 3.1rem); }
+  .alb-side { margin: -20px 12px 0; padding: 36px 10px 12px; }
+  .alb-side li { flex-basis: 200px; }
+  .alb-facts, .alb-facts:has(.is-wide), .alb-facts:has(.alb-fact:nth-child(3):last-child), .alb-facts:has(.alb-fact:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .alb-fact { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); }
+  .alb-fact dt { border-bottom: 0; border-right: 1px solid rgba(220, 177, 194, 0.14); }
+  .alb-fact dt span { display: none; }
+  .alb-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the gallery as a centred strip with a caption bar (CaseCarousel.jsx) */
+.ccar { position: relative; }
+.ccar-view { position: relative; overflow: hidden; padding: 10px 0 46px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent); }
+.ccar-track { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0; list-style: none; transition: transform 0.9s var(--ease); }
+.ccar-track li { flex: 0 0 auto; opacity: 0.32; transform: scale(0.86); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); }
+.ccar-track li.is-on { opacity: 1; transform: none; }
+.ccar-track button { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.ccar-track li.is-on button { cursor: default; }
+.ccar-track img { display: block; height: clamp(280px, 34vw, 470px); width: auto; max-width: 82vw; object-fit: contain; border-radius: 20px; background: #fff; box-shadow: 0 30px 70px -30px #000; }
+.ccar-arrow { position: absolute; top: calc(50% - 40px); z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(30, 25, 46, 0.85); color: var(--ink); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(220, 205, 240, 0.16); transition: background 0.3s, opacity 0.3s; }
+.ccar-arrow:hover { background: rgba(70, 58, 100, 0.95); }
+.ccar-arrow:disabled { opacity: 0.25; cursor: default; }
+.ccar-arrow.is-prev { left: clamp(8px, 4vw, 40px); }
+.ccar-arrow.is-next { right: clamp(8px, 4vw, 40px); }
+.ccar-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(640px, 100%); margin: -30px auto 0; padding: 14px 22px; border-radius: 22px; background: linear-gradient(160deg, rgba(58, 48, 86, 0.92), rgba(30, 25, 46, 0.92)); box-shadow: 0 20px 50px -24px #000, inset 0 0 0 1px rgba(220, 205, 240, 0.12); }
+.ccar-bar p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: var(--soft); }
+.ccar-bar span { flex: none; font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--ice); }
+@media (max-width: 720px) {
+  .ccar-track img { height: 230px; }
+  .ccar-arrow { width: 40px; height: 40px; top: calc(50% - 34px); }
+  .ccar-bar { margin-top: -24px; padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ccar-track, .ccar-track li { transition: none; } }
+
+/* ── 4. A game menu, kept simple ─────────────────────────────
+   The information windows get HUD corner brackets, the collection reads like a
+   level select (slot numbers, a cursor on the file you're in), the links are a menu
+   with a cursor that follows the pointer, and a segmented bar loads the case file. */
+.alb-fact, .alb-win {
+  --hud: rgba(220, 177, 194, 0.8);
+  --c: 12px;
+  border-color: rgba(220, 177, 194, 0.14);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--hud), var(--hud)) top left / var(--c) 1.5px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) top left / 1.5px var(--c) no-repeat,
+    linear-gradient(var(--hud), var(--hud)) top right / var(--c) 1.5px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) top right / 1.5px var(--c) no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom left / var(--c) 1.5px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom left / 1.5px var(--c) no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom right / var(--c) 1.5px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) bottom right / 1.5px var(--c) no-repeat,
+    rgba(11, 9, 18, 0.66);
+  transition: border-color 0.3s ease;
+}
+.alb-fact:hover, .alb-win:hover { border-color: rgba(220, 177, 194, 0.34); }
+.alb-fact dt, .alb-win-bar { background: none; border-bottom-style: dashed; }
+
+/* level select */
+.alb-side a { grid-template-columns: 22px 46px minmax(0, 1fr); border-radius: 8px; }
+.alb-side img { width: 46px; height: 46px; border-radius: 6px; }
+.alb-side b { font-family: var(--font-pixel), monospace; font-weight: 400; font-size: 1.05rem; color: var(--muted); text-align: center; }
+.alb-side a:hover b { color: var(--pink); }
+.alb-side li.is-here a { border-radius: 8px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(220, 177, 194, 0.5), 0 0 24px -6px rgba(220, 177, 194, 0.45); }
+.alb-side li.is-here b { color: var(--pink); animation: menuBlink 1.1s steps(1) infinite; }
+.alb-side li.is-here small { color: var(--pink); font-family: var(--font-pixel), monospace; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase; }
+@keyframes menuBlink { 50% { opacity: 0.25; } }
+
+/* the links as a game menu */
+.alb-links a { position: relative; padding-left: 30px; border-radius: 4px; font-family: var(--font-pixel), monospace; font-size: 1.12rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.alb-links a::before { content: "▸"; position: absolute; left: 10px; color: var(--pink); opacity: 0; translate: -4px 0; transition: opacity 0.2s, translate 0.2s; }
+.alb-links a:hover::before, .alb-links a:focus-visible::before { opacity: 1; translate: 0 0; }
+
+/* the loading bar into the story */
+.dash-load i { height: 10px; padding: 2px; border: 1px solid rgba(220, 177, 194, 0.3); background: none; }
+.dash-load i::after { inset: 2px; width: auto; translate: none; animation: none; background: repeating-linear-gradient(90deg, var(--pink) 0 9px, transparent 9px 13px); box-shadow: 0 0 12px rgba(220, 177, 194, 0.5); transform: scaleX(0); transform-origin: left; transition: transform 1.8s steps(24) 0.3s; }
+.dash-load.is-in i::after { transform: scaleX(1); }
+.dash-load .dash-load-done { display: inline; color: #bff3d9; opacity: 0; transition: opacity 0.3s 2.2s; }
+.dash-load.is-in .dash-load-done { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .dash-load i::after { transform: none; transition: none; }
+  .dash-load .dash-load-done { opacity: 1; transition: none; }
+  .alb-side li.is-here b { animation: none; }
+}

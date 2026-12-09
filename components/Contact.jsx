@@ -4,6 +4,7 @@ import { useState } from "react";
 import Reveal from "./Reveal";
 import Decode from "./Decode";
 import Signature from "./Signature";
+import Waves from "./Waves";
 import MiniPlayer from "./MiniPlayer";
 import { profile } from "@/data/site";
 
@@ -59,8 +60,12 @@ export default function Contact() {
         </div>
       </Reveal>
 
-      <Signature name={profile.name} />
-      <p className="contact-creed">Clear, accessible, and friendly to real people.</p>
+      {/* the signal waves from the first version, flowing behind the signature */}
+      <div className="contact-sign">
+        <Waves />
+        <Signature name={profile.name} />
+        <p className="contact-creed">Clear, accessible, and friendly to real people.</p>
+      </div>
 
       <footer className="footer">
         <span>© 2026 {profile.name}</span>
