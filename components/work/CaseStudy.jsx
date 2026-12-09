@@ -9,6 +9,7 @@ import PhoneFrame from "../PhoneFrame";
 import PhoneCarousel from "./PhoneCarousel";
 import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
 import CaseSimple from "./CaseSimple";
+import CaseCarousel from "./CaseCarousel";
 import { projects } from "@/data/site";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -56,80 +57,81 @@ export default function CaseStudy({ project: p, titleId }) {
     ["My role", p.role],
     ["Tools", p.tools?.join(", ")],
   ].filter(([, v]) => v);
-  // the other case files: this group first, then the rest
-  const related = [...group, ...projects.filter((q) => !group.includes(q))].filter((q) => q.slug !== p.slug && (q.art || q.image)).slice(0, 3);
+  // the whole collection, finished work first, with this file raised among them
+  const files = [...projects.filter((q) => q.section !== "working"), ...projects.filter((q) => q.section === "working")].filter((q) => q.art || q.image);
   return (
     <article className="case" style={{ "--hue": p.hue }}>
-      {/* the opening: the project as a file in a digital workspace. One window holds the
-          big preview and the project's name; small panels hold the facts; then the
-          challenge and the other case files. Only what the project's data has is shown. */}
-      <header className="dash">
-        <div className="dash-bar" aria-hidden="true">
-          <i /><i /><i />
-          <span>{p.slug.replace(/-/g, "_")}.case</span>
-          {status ? <em className={`dash-status is-${status.kind}`}>{status.label}</em> : null}
-          <b>File {pad(num)} / {pad(groupSize)}</b>
-        </div>
-        <div className="dash-top">
-          <figure className={`dash-preview ${p.showcase ? "is-showcase" : p.screen ? "is-phone" : ""}`} data-hero>
-            {p.showcase ? (
-              <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} />
-            ) : p.screen ? (
-              <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(180px, 17vw, 250px)" lazy={false} />
-            ) : (
-              <img src={asset(p.art || p.image)} alt={p.alt || ""} />
-            )}
-            {p.showcase?.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
-          </figure>
-          <div className="dash-id">
-            <p className="label dash-kicker">
-              Case file {pad(num)}
-            </p>
-            <h1 className="display" id={titleId}>{p.title}</h1>
-            <p className="dash-desc">{p.summary || p.intro}</p>
-            {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
-            <Links project={p} />
+      {/* the opening, laid out like a digital album (Kiara's album-interface inspiration):
+          the project's cover and name in one soft panel, the collection beside it with this
+          file raised, then the facts as a row of small cards and the challenge. Only what
+          the project's data has is shown. */}
+      <header className="alb">
+        <div className="alb-main">
+          <div className="dash-bar" aria-hidden="true">
+            <i /><i /><i />
+            <span>{p.slug.replace(/-/g, "_")}.case</span>
+            <b>File {pad(num)} / {pad(groupSize)}</b>
+          </div>
+          <div className="alb-top">
+            <figure className={`alb-cover ${p.showcase ? "is-showcase" : p.screen ? "is-phone" : ""}`} data-hero>
+              {p.showcase ? (
+                <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} />
+              ) : p.screen ? (
+                <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(170px, 15vw, 230px)" lazy={false} />
+              ) : (
+                <img src={asset(p.art || p.image)} alt={p.alt || ""} />
+              )}
+              {p.showcase?.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
+            </figure>
+            <div className="alb-id">
+              <p className="alb-kicker">
+                {status ? <em className={`dash-status is-${status.kind}`}>{status.label}</em> : null}
+                <span>Case file {pad(num)}</span>
+              </p>
+              <h1 className="display" id={titleId}>{p.title}</h1>
+              {p.year || p.type ? <p className="alb-sub">{[p.type, p.year].filter(Boolean).join(" · ")}</p> : null}
+              <p className="alb-desc">{p.summary || p.intro}</p>
+              {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
+              <Links project={p} />
+            </div>
           </div>
         </div>
 
-        {facts.length ? (
-          <dl className="dash-facts" style={{ "--n": facts.length }}>
-            {facts.map(([k, v], i) => (
-              <div key={k} className={`dash-fact ${k === "Tools" || k === "My role" ? "is-wide" : ""}`}>
-                <dt><span aria-hidden="true">{pad(i + 1)}</span> {k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-
-        {challenge || related.length ? (
-          <div className="dash-bottom">
-            {challenge ? (
-              <div className="dash-challenge">
-                <span className="label">{p.objectiveTitle || "The challenge"}</span>
-                <p>{challenge}</p>
-              </div>
-            ) : null}
-            {related.length ? (
-              <nav className="dash-related" aria-label="Other case files">
-                <span className="label">Other files</span>
-                <ul>
-                  {related.map((q) => (
-                    <li key={q.slug}>
-                      <Link href={`/work/${q.slug}/`}>
-                        <img src={asset(q.art || q.image)} alt="" loading="lazy" />
-                        <span><strong>{q.short || q.title}</strong><small>{q.type}</small></span>
-                        <i aria-hidden="true">→</i>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ) : null}
-          </div>
+        {files.length > 1 ? (
+          <nav className="alb-side" aria-label="Case files">
+            <p className="alb-side-title">In this collection</p>
+            <ul>
+              {files.map((q) => (
+                <li key={q.slug} className={q.slug === p.slug ? "is-here" : undefined}>
+                  <Link href={`/work/${q.slug}/`} aria-current={q.slug === p.slug ? "page" : undefined}>
+                    <img src={asset(q.art || q.image)} alt="" loading="lazy" />
+                    <span><small>{q.type}</small><strong>{q.short || q.title}</strong></span>
+                    <i aria-hidden="true">›</i>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ) : null}
       </header>
+
+      {facts.length ? (
+        <dl className="alb-facts">
+          {facts.map(([k, v]) => (
+            <div key={k} className={`alb-fact ${k === "Tools" || k === "My role" ? "is-wide" : ""}`}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {challenge ? (
+        <div className="alb-challenge">
+          <span className="label">{p.objectiveTitle || "The challenge"}</span>
+          <p>{challenge}</p>
+        </div>
+      ) : null}
 
       {/* a quiet line between the file and the story below it */}
       <div className="dash-load" aria-hidden="true">
@@ -265,11 +267,7 @@ export default function CaseStudy({ project: p, titleId }) {
       {p.gallery?.length ? (
         <section className="case-block" aria-labelledby={id(p, "gal")}>
           <CaseTitle id={id(p, "gal")}>{p.galleryHeading || "Gallery"}</CaseTitle>
-          <ul className="case-gallery">
-            {p.gallery.map((g) => (
-              <li key={g.src} className={g.wide ? "is-wide" : undefined}><img src={asset(g.src)} alt={g.alt} loading="lazy" /></li>
-            ))}
-          </ul>
+          <CaseCarousel items={p.gallery} label={p.galleryHeading || "Gallery"} />
         </section>
       ) : null}
 
