@@ -186,3 +186,43 @@
   .dash-load .dash-load-done { opacity: 1; transition: none; }
   .alb-side li.is-here b { animation: none; }
 }
+
+/* ── 5. Project pages, calmer (after the album site's restraint) ──
+   Section titles are small, quiet labels that still slide along and stick beside
+   their story; the site map and process pictures lose their heavy frame; cards
+   are lighter; the side progress list is smaller; sections get more room. */
+.case-title .case-kicker { display: none; }
+.case-title .case-tab { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.case-title .case-tab-bar { display: none; }
+.case-title .case-tab-text { display: flex; align-items: baseline; gap: 12px; padding: 0; font-family: var(--font-sans), sans-serif; font-weight: 400; font-size: 1.12rem; line-height: 1.3; letter-spacing: 0.01em; color: #b8a7d6; text-shadow: none; }
+.case-title .case-tab-text::before { content: counter(part, decimal-leading-zero); position: static; inset: auto; z-index: auto; border-radius: 0; background: none; filter: none; opacity: 1; font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.1em; color: var(--ice); }
+.case-title { margin-bottom: clamp(18px, 3vh, 28px); }
+.cs-part-head .case-tab-text { font-size: 1.12rem; }
+
+/* more room between parts */
+.case-block { margin-top: clamp(110px, 16vh, 180px); }
+
+/* the site map and process pictures: kept in their dark frame with its little tag
+   (so they don't float), but a little smaller so the picture sits with its text */
+.case-shot { max-width: 600px; justify-self: center; padding: clamp(36px, 3.4vw, 46px) clamp(16px, 2vw, 26px) clamp(16px, 2vw, 26px); border: 1px solid rgba(150, 128, 190, 0.4); border-radius: 14px; background: #050308; box-shadow: 0 34px 70px -44px #000; }
+.case-steps .case-shot img { border: 0; border-radius: 10px; box-shadow: none; }
+.case-steps li:not(.is-tall):not(.no-image) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.case-steps li > div::before { display: none; }
+
+/* lighter cards */
+.case-cards li, .case-group, .case-stats li { border-color: rgba(220, 205, 240, 0.08); background: linear-gradient(160deg, rgba(150, 128, 190, 0.1), rgba(150, 128, 190, 0.03)); box-shadow: none; }
+.case-steps h3, .carousel-text h3, .case-cards h3, .case-group h3, .persona h3, .case-journey h3, .case-decisions h3, .case-sub { text-shadow: none; }
+
+/* the side progress list: small and light, like the album site's menu */
+.case-layout { grid-template-columns: 150px minmax(0, 1fr); }
+.case-rail-title { margin-bottom: 14px; font-size: 0.9rem; color: var(--muted); }
+.case-rail ol { gap: 9px; padding-left: 16px; }
+.case-rail ol::before, .case-rail ol::after { left: 2px; top: 6px; }
+.case-rail li::before { left: -16px; top: 5px; width: 4px; height: 4px; }
+.case-rail li:has(a[aria-current])::before { left: -19px; top: 2px; width: 10px; height: 10px; box-shadow: 0 0 8px var(--ice); }
+.case-rail a { gap: 6px; font-family: var(--font-sans), sans-serif; font-size: 0.8rem; line-height: 1.35; letter-spacing: 0.01em; text-transform: none; color: #9a8fae; }
+.case-rail a i { font-family: var(--font-pixel), monospace; font-size: 0.85rem; opacity: 0.7; }
+@media (max-width: 860px) {
+  .case-steps li:not(.is-tall):not(.no-image) { grid-template-columns: minmax(0, 1fr); }
+  .case-shot { max-width: none; }
+}
