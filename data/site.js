@@ -103,11 +103,10 @@ export const music = {
 //
 //   summary  one or two sentences, on the card        intro     the opening paragraph
 //   role, responsibilities, tools                     objective what you set out to do
-//   process  steps: { title, text, image, alt, tall, dither } (tall: phone screens;
-//            dither: the picture decodes from a dithered print, for one special image)
+//   process  steps: { title, text, image, alt, tall } (tall: true for phone screens)
 //   palette  { title, text, colors: [{ name, hex }] } decisions { title, text }
 //   screens  { title, items: [{ title, text, image, alt }] }  a row of phone screens
-//   outcome  how it ended                             gallery   { src, alt }
+//   outcome  how it ended                             gallery   { src, alt, wide }  galleryHeading
 //   results  a list of what you did (shown as "What I did")
 //   image    the main picture (public/work/...)       links     { label, href }
 //   hue      0-360, the tint of the card
@@ -228,7 +227,6 @@ export const projects = [
         text: "Everything branches from Home. Profile holds settings and preferences. Search & Filters covers what students look for: open now, open early, open late, Wi-Fi, outlets and a quiet space. Each Cafe Detail Page shows hours, location, photos, reviews, price and a link to the website, and Favourites keeps your saved cafes.",
         image: "/work/cafe/sitemap.webp",
         tag: "sitemap_02 0.98",
-        dither: true, // arrives as a dithered print and decodes into colour
         alt: "Site map: Home leads to Profile, Search and Filters, Cafe Detail Page and Favourites, each with its own list",
       },
       {
@@ -328,22 +326,59 @@ export const projects = [
     alt: "A phone showing the Han Dynasty Rouge look, with its historical context, cultural significance and modern influence",
     hue: 345,
   },
-  // A group assignment. What the app does comes from its own first screen; the roles are
-  // Kiara's own words. Year, tools and the fuller story can be added later.
+  // A group assignment. Everything below comes from the team's own screen guide and
+  // components sheet; the roles are Kiara's own words.
   {
-    slug: "a-word-from-home",
+    slug: "a-word-for-home",
     section: "working",
-    title: "A Word from Home",
+    title: "A Word for Home",
     type: "Web app · Group project",
     role: "Formatting and hardware",
     objectiveTitle: "The team",
     objective: "A group assignment: Jada did the UI design, and I did the formatting and hardware and helped with a few frames.",
-    summary: "A web app that asks what home sounds like: add your name, where home is, and the languages in your life, whether you carry them or you're curious.",
+    summary: "A community language-sharing app about culture, memory and connection: discover words that feel like home, hear them, save them, practise, and share your own.",
     intro:
-      "A web app that starts with one question: what does home sound like? You add your first name, where home is (it shows as a flag beside your name), and the languages in your life, marking each one as a language you carry or one you're curious about. Any language, dialect or family way of speaking counts, and you don't have to be fluent to belong.",
-    screen: "/work/a-word-from-home-phone.webp",
-    image: "/work/a-word-from-home-phone.webp",
-    alt: "The A Word from Home sign-up screen: \"What does home sound like?\" with fields for your name, where home is, and the languages in your life",
+      "A Word for Home is a community language-sharing app built around culture, memory and connection. People discover meaningful words, hear how they're pronounced, save their favourites and practise them. They can also share a word of their own, together with their voice and the story that makes it feel like home.",
+    chapters: [
+      {
+        eyebrow: "The flow",
+        title: "How it flows",
+        lead: "Eleven screens, from a first hello to a word you can call your own.",
+        cards: [
+          { title: "Arrive", text: "A landing page invites people to discover words that carry a feeling of home. Then they choose the languages they speak, grew up with or would like to explore." },
+          { title: "Discover", text: "Home gathers the community collection, with themed sets like \"Around the table\": words connected to food, conversation and being together." },
+          { title: "Keep", text: "Each word has its meaning, a pronunciation to play and the story of the person who shared it. Saved words go into a personal phrasebook to return to." },
+          { title: "Practise", text: "Practice begins by listening to someone's voice, then recording your own attempt, and ends on a reflection with options to try again or go back to saved words." },
+        ],
+      },
+    ],
+    decisions: [
+      { title: "Connection over perfect accents", text: "Practice has no scores. It starts with someone else's voice and ends with \"You made room for a new word\": the goal isn't to sound like someone else, it's to connect in your own voice." },
+      { title: "Every word has a story", text: "Word pages put the contributor's story beside the meaning and pronunciation, like Lucía's memory of merienda at her abuela's kitchen table in Madrid." },
+    ],
+    palette: {
+      title: "Paper, forest and citrus",
+      text: "The design system's colours: warm paper and deep forest green, with citrus and clay for the word cards and audio players.",
+      credit: "UI design by Jada.",
+      colors: [
+        { name: "Paper", hex: "#F6F3EB" },
+        { name: "Forest", hex: "#243B30" },
+        { name: "Secondary text", hex: "#656D63" },
+        { name: "Border", hex: "#DBDED2" },
+        { name: "Citrus", hex: "#DCE6AD" },
+        { name: "Clay", hex: "#EDD4C5" },
+      ],
+    },
+    galleryHeading: "More screens",
+    gallery: [
+      { src: "/work/word/guide-2.webp", alt: "Screen guide, screens 6 to 10: the merienda page while listening and once saved, the personal phrasebook, practice listening first and practice recording", wide: true },
+      { src: "/work/word/reflection.webp", alt: "Screen 11, practice reflection: \"You made room for a new word\", beside the app icon, a lowercase a under a roof" },
+      { src: "/work/word/components.webp", alt: "Components sheet: buttons, bottom navigation, language chips, audio players and the six colours" },
+    ],
+    showcase: { src: "/work/word/guide-1.webp", alt: "Screen guide, screens 1 to 5: the landing page, language setup, Discover, the Around the table collection and the merienda word page", tag: "word_01 0.99" },
+    screen: "/work/a-word-for-home-phone.webp",
+    image: "/work/a-word-for-home-phone.webp",
+    alt: "The A Word for Home language setup screen: \"What does home sound like?\" with fields for your name, where home is, and the languages in your life",
     links: [{ label: "Open the app", href: "https://a-word-for-home-d64bb0.web.app/" }],
     hue: 150,
   },

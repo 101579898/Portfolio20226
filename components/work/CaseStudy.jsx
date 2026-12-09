@@ -9,7 +9,6 @@ import PhoneFrame from "../PhoneFrame";
 import PhoneCarousel from "./PhoneCarousel";
 import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
 import CaseSimple from "./CaseSimple";
-import DitherImage from "./DitherImage";
 import { projects } from "@/data/site";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -176,9 +175,7 @@ export default function CaseStudy({ project: p, titleId }) {
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                {s.image && s.dither ? (
-                  <DitherImage src={s.image} alt={s.alt || ""} caption={s.short || s.alt || ""} tag={s.tag} />
-                ) : s.image ? (
+                {s.image ? (
                   <figure className="case-shot">
                     <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" />
                     {s.tag ? <span className="tag" aria-hidden="true">{s.tag}</span> : null}
@@ -267,10 +264,10 @@ export default function CaseStudy({ project: p, titleId }) {
 
       {p.gallery?.length ? (
         <section className="case-block" aria-labelledby={id(p, "gal")}>
-          <CaseTitle id={id(p, "gal")}>{p.galleryTitle || "Gallery"}</CaseTitle>
+          <CaseTitle id={id(p, "gal")}>{p.galleryHeading || "Gallery"}</CaseTitle>
           <ul className="case-gallery">
             {p.gallery.map((g) => (
-              <li key={g.src}><img src={asset(g.src)} alt={g.alt} loading="lazy" /></li>
+              <li key={g.src} className={g.wide ? "is-wide" : undefined}><img src={asset(g.src)} alt={g.alt} loading="lazy" /></li>
             ))}
           </ul>
         </section>

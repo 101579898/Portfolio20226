@@ -2,9 +2,9 @@
 
 // Chapter 02: the Gallery, a small digital archive of finished work. It is shown straight
 // away with no pack to open, so anyone (recruiters especially) can see the work and click
-// through to its case study. Each project is a "specimen" in a square: its picture rests
-// under chunky lavender pixels (like bloom_09 on Contact), and the more the visitor moves over it, the more
-// the pixels part to uncover the work (PixelHover), inside a selection box.
+// through to its case study. Each project is a "specimen" in a square: its picture waits
+// as a navy-and-lavender dithered print, and pointing at it (or focusing it) decodes it
+// dot by dot into full colour (DitherLayer), inside a selection box.
 // Projects appear here when they have section: "gallery" in data/site.js. A web app
 // (screen) stands in a phone; anything else sits on a card the same height, so the two
 // squares match. galleryTitle / gallerySummary keep both sides the same length.
@@ -13,7 +13,7 @@ import Link from "next/link";
 import Reveal from "../Reveal";
 import Decode from "../Decode";
 import PhoneFrame from "../PhoneFrame";
-import PixelHover from "./PixelHover";
+import DitherLayer, { STEPS } from "./DitherLayer";
 import { asset } from "@/lib/asset";
 import { projects } from "@/data/site";
 
@@ -22,11 +22,9 @@ const pad = (n) => String(n).padStart(2, "0");
 
 function Specimen({ p, n }) {
   const root = useRef(null);
-  const last = useRef(null);
   const [active, setActive] = useState(false);
-  const [from, setFrom] = useState(null);
-  const [push, setPush] = useState(0);
   const [reveal, setReveal] = useState(false);
+  const [step, setStep] = useState(0);
   const [coords, setCoords] = useState({ x: "042.8", y: "119.3" });
 
   // Touch screens have no hover: the pixels part as the project scrolls into view.
@@ -36,7 +34,6 @@ function Specimen({ p, n }) {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        setFrom({ x: 0.5, y: 0.4 });
         setReveal(true);
       },
       { threshold: 0.55 }
@@ -51,19 +48,16 @@ function Specimen({ p, n }) {
     const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
     setCoords({ x: (x * 100).toFixed(1).padStart(5, "0"), y: (y * 140).toFixed(1).padStart(5, "0") });
-    setFrom({ x, y });
-    if (last.current) setPush((v) => v + Math.hypot(x - last.current.x, y - last.current.y));
-    last.current = { x, y };
   }
 
   const subject = p.screen ? (
     <PhoneFrame src={p.screen}>
-      <PixelHover src={p.screen} active={active} from={from} push={push} reveal={reveal} />
+      <DitherLayer src={p.screen} on={active || reveal} align="top" onStep={setStep} />
     </PhoneFrame>
   ) : (
     <div className="tile-card">
       <img src={asset(p.art || p.image)} alt="" loading="lazy" draggable="false" />
-      <PixelHover src={p.art || p.image} active={active} from={from} push={push} reveal={reveal} />
+      <DitherLayer src={p.art || p.image} on={active || reveal} onStep={setStep} />
     </div>
   );
 
@@ -77,17 +71,12 @@ function Specimen({ p, n }) {
         aria-label={`${p.title}: open the case study`}
         onPointerEnter={(e) => {
           if (e.pointerType !== "mouse") return;
-          last.current = null;
           point(e);
           setActive(true);
         }}
         onPointerMove={point}
         onPointerLeave={(e) => e.pointerType === "mouse" && setActive(false)}
-        onFocus={() => {
-          setFrom({ x: 0.5, y: 0.45 });
-          setActive(true);
-          setPush((v) => v + 0.5);
-        }}
+        onFocus={() => setActive(true)}
         onBlur={() => setActive(false)}
       >
         <div className="specimen-tile" aria-hidden="true">
@@ -97,6 +86,7 @@ function Specimen({ p, n }) {
           <span className="tile-star t2">*</span>
           <span className="specimen-tag">Specimen {pad(n + 1)}<br />{p.archive || p.type}</span>
           <span className="tag specimen-track">{`${p.slug.split("-")[0]}_${pad(n + 1)} ${[0.97, 0.94, 0.96][n % 3]}`}</span>
+          <span className={`dither-badge ${step >= STEPS.length ? "is-clear" : ""}`}>{step >= STEPS.length ? "Decoded · colour" : `1-bit · ${STEPS[step]}px`}</span>
           <span className="specimen-coords">X: {coords.x}{"   "}Y: {coords.y}</span>
           <span className="tile-name">{p.short || p.galleryTitle || p.title}</span>
           <span className="handles">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</span>

@@ -911,23 +911,16 @@ article.case > section .case-kicker::before { content: counter(part, decimal-lea
   .dash-preview::after { display: none; }
 }
 
-/* ── The decoding picture (Dither Card, adapted) ── one image per case study arrives as
-   a navy-and-lavender dithered print and resolves into colour; its caption types in on
-   hover or focus. The real image underneath carries the alt text. */
-.dither { cursor: default; outline: none; }
-.dither:focus-visible { box-shadow: 0 0 0 2px var(--pink), 0 40px 70px -44px #000; }
-.dither-frame { position: relative; overflow: hidden; border-radius: 10px; }
-.dither-colour { display: block; width: 100%; height: auto; border-radius: 10px; opacity: 0; transition: opacity 0.7s ease; }
-.dither.is-done .dither-colour { opacity: 1; }
-.dither-print { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; transition: opacity 0.7s ease; }
-.dither.is-done .dither-print { opacity: 0; }
-.dither-steps { position: absolute; right: 10px; bottom: 10px; z-index: 1; padding: 3px 8px; border-radius: 4px; background: rgba(11, 9, 18, 0.82); font-family: var(--font-pixel), monospace; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); }
-.dither.is-done .dither-steps { color: #bff3d9; }
-.dither-cap { min-height: 1.6em; margin: 12px 2px 0; font-family: var(--font-pixel), monospace; font-size: 1.02rem; letter-spacing: 0.04em; color: var(--muted); transition: color 0.3s ease; }
-.dither.is-hover .dither-cap { color: var(--ink); }
-.dither-caret { display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--pink); animation: caretBlink 0.8s steps(1) infinite; }
-@keyframes caretBlink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .dither-colour { opacity: 1; transition: none; }
-  .dither-caret { animation: none; }
-}
+/* ── Selected Works: the decoding preview (Dither Card, adapted) ── each picture waits
+   as a navy-and-lavender dithered print and decodes into colour on hover or focus (on
+   touch screens, as it scrolls into view). A small badge says how far along it is. */
+.dither-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; transition: opacity 0.6s ease; }
+.dither-layer.is-clear { opacity: 0; }
+.dither-badge { position: absolute; left: 16px; bottom: 12px; z-index: 1; padding: 2px 8px; border-radius: 4px; background: rgba(11, 9, 18, 0.82); font-family: var(--font-pixel), monospace; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); transition: color 0.4s ease; }
+.dither-badge.is-clear { color: #bff3d9; }
+@media (prefers-reduced-motion: reduce) { .dither-badge { display: none; } }
+/* a gallery picture can run the full width (wide sheets like screen guides) */
+.case-gallery li.is-wide { column-span: all; }
+.case-gallery li.is-wide img { background: #fff; }
+.case-gallery:has(> li.is-wide):has(> li:nth-child(3)) { columns: 2; }
+@media (max-width: 760px) { .case-gallery:has(> li.is-wide):has(> li:nth-child(3)) { columns: 1; } }
