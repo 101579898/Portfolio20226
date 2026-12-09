@@ -22,7 +22,7 @@
 /* The signal waves (Nov 12) behind the signature, and the stronger CRT lines */
 .contact-sign { position: relative; isolation: isolate; }
 .contact-sign > .waves { inset: -8% calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); height: 116%; z-index: -1; }
-.scanlines { background: repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.3) 3px); }
+.scanlines { background: repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.18) 3px); }
 
 /* ── 3. Inside a project: the opening as a digital album ─────
    (CaseStudy.jsx) A soft panel with the cover and the project's name; the collection
