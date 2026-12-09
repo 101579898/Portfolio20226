@@ -1,132 +1,153 @@
 "use client";
 
-// Chapter 02: the Gallery, a small digital archive of finished work. It is shown straight
-// away with no pack to open, so anyone (recruiters especially) can see the work and click
-// through to its case study. Each project is a "specimen" in a square: its picture waits
-// as a navy-and-lavender dithered print, and pointing at it (or focusing it) decodes it
-// dot by dot into full colour (DitherLayer), inside a selection box.
-// Projects appear here when they have section: "gallery" in data/site.js. A web app
-// (screen) stands in a phone; anything else sits on a card the same height, so the two
-// squares match. galleryTitle / gallerySummary keep both sides the same length.
-import { useEffect, useRef, useState } from "react";
+// Chapter 02: Selected work, laid out like a digital album (after the album interface
+// Kiara used as inspiration). One project is featured: its artwork large, then its name,
+// a short description, a couple of quiet pills and the way into the case study. Beside
+// it, a soft panel lists the selected projects as small cards; picking one brings it
+// into the feature (GSAP Flip moves the raised card, the feature crossfades).
+// The artwork waits as a navy-and-lavender dithered print and decodes dot by dot when
+// pointed at or focused (DitherLayer); on touch screens it decodes as it scrolls in.
+// Projects appear here when they have section: "gallery" in data/site.js.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import Reveal from "../Reveal";
 import Decode from "../Decode";
 import PhoneFrame from "../PhoneFrame";
-import DitherLayer, { STEPS } from "./DitherLayer";
+import DitherLayer from "./DitherLayer";
 import { asset } from "@/lib/asset";
 import { projects } from "@/data/site";
 
+gsap.registerPlugin(Flip);
+
 const shown = projects.filter((p) => p.section === "gallery");
-const pad = (n) => String(n).padStart(2, "0");
+const url = (href) => (/^https?:/.test(href) ? href : asset(href));
+const thumb = (p) => p.art || p.image || p.screen;
 
-function Specimen({ p, n }) {
-  const root = useRef(null);
-  const [active, setActive] = useState(false);
-  const [reveal, setReveal] = useState(false);
-  const [step, setStep] = useState(0);
-  const [coords, setCoords] = useState({ x: "042.8", y: "119.3" });
-
-  // Touch screens have no hover: the pixels part as the project scrolls into view.
-  useEffect(() => {
-    if (window.matchMedia("(hover: hover)").matches) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        setReveal(true);
-      },
-      { threshold: 0.55 }
-    );
-    io.observe(root.current);
-    return () => io.disconnect();
-  }, []);
-
-  function point(e) {
-    if (e.pointerType !== "mouse") return;
-    const r = e.currentTarget.querySelector(".specimen-tile").getBoundingClientRect();
-    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    setCoords({ x: (x * 100).toFixed(1).padStart(5, "0"), y: (y * 140).toFixed(1).padStart(5, "0") });
-  }
-
-  const subject = p.screen ? (
-    <PhoneFrame src={p.screen}>
-      <DitherLayer src={p.screen} on={active || reveal} align="top" onStep={setStep} />
+function Art({ p, on }) {
+  return p.screen ? (
+    <PhoneFrame src={p.screen} size="clamp(190px, 16vw, 240px)">
+      <DitherLayer src={p.screen} on={on} align="top" />
     </PhoneFrame>
   ) : (
-    <div className="tile-card">
-      <img src={asset(p.art || p.image)} alt="" loading="lazy" draggable="false" />
-      <DitherLayer src={p.art || p.image} on={active || reveal} onStep={setStep} />
+    <div className="wk-card">
+      <img src={asset(p.art || p.image)} alt="" draggable="false" />
+      <DitherLayer src={p.art || p.image} on={on} />
     </div>
-  );
-
-  return (
-    <Reveal className="specimen" delay={n * 120}>
-      <Link
-        ref={root}
-        className={`specimen-link ${active ? "is-active" : ""}`}
-        style={{ "--hue": p.hue }}
-        href={`/work/${p.slug}/`}
-        aria-label={`${p.title}: open the case study`}
-        onPointerEnter={(e) => {
-          if (e.pointerType !== "mouse") return;
-          point(e);
-          setActive(true);
-        }}
-        onPointerMove={point}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setActive(false)}
-        onFocus={() => setActive(true)}
-        onBlur={() => setActive(false)}
-      >
-        <div className="specimen-tile" aria-hidden="true">
-          <div className="tile-stage">{subject}</div>
-          <span className="tile-lines" />
-          <span className="tile-star t1">*</span>
-          <span className="tile-star t2">*</span>
-          <span className="specimen-tag">Specimen {pad(n + 1)}<br />{p.archive || p.type}</span>
-          <span className="tag specimen-track">{`${p.slug.split("-")[0]}_${pad(n + 1)} ${[0.97, 0.94, 0.96][n % 3]}`}</span>
-          <span className={`dither-badge ${step >= STEPS.length ? "is-clear" : ""}`}>{step >= STEPS.length ? "Decoded · colour" : `1-bit · ${STEPS[step]}px`}</span>
-          <span className="specimen-coords">X: {coords.x}{"   "}Y: {coords.y}</span>
-          <span className="tile-name">{p.short || p.galleryTitle || p.title}</span>
-          <span className="handles">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</span>
-        </div>
-        <div className="specimen-text">
-          <p className="specimen-meta">{[p.year, p.type].filter(Boolean).join(" · ")}</p>
-          <h3>{p.galleryTitle || p.title}</h3>
-          <p>{p.gallerySummary || p.summary}</p>
-          {p.shows ? <p className="specimen-shows"><span aria-hidden="true">✦ </span>{p.shows.split(":")[0]}</p> : null}
-          <span className="specimen-cta">View case study <span aria-hidden="true">↗</span></span>
-        </div>
-      </Link>
-    </Reveal>
   );
 }
 
 export default function Gallery() {
+  const [cur, setCur] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const feature = useRef(null);
+  const list = useRef(null);
+  const flip = useRef(null);
+  const p = shown[cur];
+  const live = p.links?.find((l) => /^Open/.test(l.label));
+  const other = p.links?.find((l) => l !== live);
+  const pills = [p.year, p.shows?.split(":")[0]].filter(Boolean);
+
+  // touch screens have no hover: decode as the feature scrolls into view
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.5 });
+    io.observe(feature.current);
+    return () => io.disconnect();
+  }, []);
+
+  function pick(i) {
+    if (i === cur) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    flip.current = reduce ? null : Flip.getState(list.current.querySelectorAll(".wk-item"));
+    if (reduce) return setCur(i);
+    gsap.to(feature.current.querySelectorAll(".wk-fade"), {
+      opacity: 0,
+      y: 10,
+      duration: 0.28,
+      ease: "power2.in",
+      stagger: 0.04,
+      onComplete: () => setCur(i),
+    });
+  }
+
+  useLayoutEffect(() => {
+    if (!flip.current) return;
+    Flip.from(flip.current, { duration: 0.7, ease: "power3.inOut" });
+    flip.current = null;
+    gsap.fromTo(feature.current.querySelectorAll(".wk-fade"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.07 });
+  }, [cur]);
+
   return (
-    <section className="chapter gallery" id="work" aria-labelledby="gallery-title">
+    <section className="chapter gallery wk-section" id="work" aria-labelledby="gallery-title">
       <div className="chapter-head">
         <Decode text="Work / Gallery" />
         <Decode text="Chapter 02" />
       </div>
-      <Reveal as="h2" id="gallery-title" className="display center">Selected work.</Reveal>
-      <p className="gallery-sub" aria-hidden="true">Digital work archive · {pad(shown.length)} specimens</p>
-      <p className="gallery-intro">Picked to show what I can build, and what I care about.</p>
-
-      <div className="archive">
-        <span className="archive-grid" aria-hidden="true" />
-        <span className="archive-star s1" aria-hidden="true">*</span>
-        <span className="archive-star s2" aria-hidden="true">*</span>
-        <span className="archive-star s3" aria-hidden="true">*</span>
-        <ul className="gallery-list">
-          {shown.map((p, i) => (
-            <li key={p.slug}>
-              <Specimen p={p} n={i} />
-            </li>
-          ))}
-        </ul>
+      <div className="wk-head">
+        <Reveal as="h2" id="gallery-title" className="display">Selected work.</Reveal>
+        <p className="wk-intro">Picked to show what I can build, and what I care about.</p>
       </div>
+
+      <Reveal className="wk">
+        <div
+          className={`wk-feature ${hover ? "is-active" : ""}`}
+          ref={feature}
+          id="wk-feature"
+          style={{ "--hue": p.hue }}
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
+          onFocus={() => setHover(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHover(false)}
+        >
+          <Link className="wk-art wk-fade" href={`/work/${p.slug}/`} tabIndex={-1} aria-hidden="true">
+            <Art key={p.slug} p={p} on={hover || seen} />
+          </Link>
+          <div className="wk-info">
+            <p className="wk-type wk-fade">{p.type}</p>
+            <h3 className="wk-title wk-fade">{p.galleryTitle || p.title}</h3>
+            <p className="wk-desc wk-fade">{p.gallerySummary || p.summary}</p>
+            {pills.length ? (
+              <ul className="wk-pills wk-fade" aria-label="Details">
+                {pills.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            ) : null}
+            <div className="wk-actions wk-fade">
+              <Link className="btn primary" href={`/work/${p.slug}/`}>
+                View case study <span aria-hidden="true">→</span>
+              </Link>
+              {live || other ? (
+                <a className="btn text" href={url((live || other).href)} target="_blank" rel="noreferrer">
+                  {(live || other).label} <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+
+        <nav className="wk-side" aria-label="Selected projects">
+          <p className="wk-side-title">In this collection</p>
+          <ul ref={list}>
+            {shown.map((q, i) => (
+              <li key={q.slug} className={`wk-item ${i === cur ? "is-on" : ""}`} data-flip-id={q.slug}>
+                <button type="button" aria-pressed={i === cur} aria-controls="wk-feature" onClick={() => pick(i)}>
+                  <img src={asset(thumb(q))} alt="" loading="lazy" />
+                  <span>
+                    <small>{q.type}</small>
+                    <strong>{q.short || q.galleryTitle || q.title}</strong>
+                  </span>
+                  <i aria-hidden="true">›</i>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <a className="wk-more" href="#working-on">
+            Still in the works <span aria-hidden="true">↓</span>
+          </a>
+        </nav>
+      </Reveal>
     </section>
   );
 }
