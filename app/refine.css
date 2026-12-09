@@ -202,10 +202,10 @@
 /* more room between parts */
 .case-block { margin-top: clamp(110px, 16vh, 180px); }
 
-/* the site map and process pictures: no frame, a little smaller, the picture is the focus */
-.case-shot { max-width: 560px; justify-self: center; padding: 0; border: 0; background: none; box-shadow: none; }
-.case-shot .tag { display: none; }
-.case-steps .case-shot img { border: 0; border-radius: 14px; box-shadow: 0 30px 60px -36px #000; }
+/* the site map and process pictures: kept in their dark frame with its little tag
+   (so they don't float), but a little smaller so the picture sits with its text */
+.case-shot { max-width: 600px; justify-self: center; padding: clamp(36px, 3.4vw, 46px) clamp(16px, 2vw, 26px) clamp(16px, 2vw, 26px); border: 1px solid rgba(150, 128, 190, 0.4); border-radius: 14px; background: #050308; box-shadow: 0 34px 70px -44px #000; }
+.case-steps .case-shot img { border: 0; border-radius: 10px; box-shadow: none; }
 .case-steps li:not(.is-tall):not(.no-image) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .case-steps li > div::before { display: none; }
 
