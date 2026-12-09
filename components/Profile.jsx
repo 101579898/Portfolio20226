@@ -4,8 +4,9 @@
 //   left   Kiara's character card (Kiwi as her avatar, then Designer / Class / Origin)
 //   right  the intro, the first line of her story as a quote (the rest opens below it),
 //          one main button (resume) and two quieter links, and a small "looking for" line
-//   below  the Digital Toolkit: tools grouped by kind, no levels. Hovering, focusing or
-//          tapping a tile shows its note in the description line, like a game inventory.
+//   under the card, a compact Digital Toolkit: tools grouped by kind, no levels. Hovering,
+//          focusing or tapping a tile shows its note in the description line, like a game
+//          inventory. (Phones: card, intro, then the toolkit.)
 // (Education, experience and awards live on the resume, not here.)
 import { useState } from "react";
 import Reveal from "./Reveal";
@@ -92,53 +93,54 @@ export default function Profile() {
             {profile.seeking}
           </p>
         </div>
+
+        <Reveal className="ab-kit" id="skills" role="group" aria-labelledby="skills-title">
+          <div className="ab-kit-head">
+            <h3 id="skills-title" className="ab-kit-title">Digital Toolkit</h3>
+            <span className="label">Abilities unlocked</span>
+          </div>
+          <div className="ab-groups" onMouseLeave={() => setActive(null)}>
+            {toolkit.map((g) => (
+              <div className="ab-group" key={g.group}>
+                <p className="label ab-group-name">{g.group}</p>
+                <ul className="ab-tiles">
+                  {g.tools.map((t) => {
+                    n += 1;
+                    return (
+                      <li key={t.name} style={{ "--i": n }}>
+                        <button
+                          type="button"
+                          className={`ab-tile ${active === t.name ? "is-on" : ""}`}
+                          onMouseEnter={() => setActive(t.name)}
+                          onFocus={() => setActive(t.name)}
+                          onClick={() => setActive(t.name)}
+                        >
+                          <span className="ab-tile-id" aria-hidden="true">{String(n).padStart(2, "0")}</span>
+                          <span className="ab-icon"><ToolIcon icon={t.icon} /></span>
+                          <span className="ab-tile-name">{t.name}</span>
+                          <span className="sr-only">{t.note ? `: ${t.note}` : `: ${g.group}`}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="ab-desc" aria-hidden="true">
+            <span className="ab-desc-arrow">▸</span>
+            {shown ? (
+              <>
+                <strong>{shown.name}</strong>
+                <span>{shown.note || `${shown.group} tool`}</span>
+              </>
+            ) : (
+              <span>Hover or tap a tool to read about it.</span>
+            )}
+          </p>
+        </Reveal>
       </div>
 
-      <Reveal className="ab-kit" id="skills" role="group" aria-labelledby="skills-title">
-        <div className="ab-kit-head">
-          <h3 id="skills-title" className="ab-kit-title">Digital Toolkit</h3>
-          <span className="label">Abilities unlocked</span>
-        </div>
-        <div className="ab-groups" onMouseLeave={() => setActive(null)}>
-          {toolkit.map((g) => (
-            <div className="ab-group" key={g.group}>
-              <p className="label ab-group-name">{g.group}</p>
-              <ul className="ab-tiles">
-                {g.tools.map((t) => {
-                  n += 1;
-                  return (
-                    <li key={t.name} style={{ "--i": n }}>
-                      <button
-                        type="button"
-                        className={`ab-tile ${active === t.name ? "is-on" : ""}`}
-                        onMouseEnter={() => setActive(t.name)}
-                        onFocus={() => setActive(t.name)}
-                        onClick={() => setActive(t.name)}
-                      >
-                        <span className="ab-tile-id" aria-hidden="true">{String(n).padStart(2, "0")}</span>
-                        <span className="ab-icon"><ToolIcon icon={t.icon} /></span>
-                        <span className="ab-tile-name">{t.name}</span>
-                        <span className="sr-only">{t.note ? `: ${t.note}` : `: ${g.group}`}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="ab-desc" aria-hidden="true">
-          <span className="ab-desc-arrow">▸</span>
-          {shown ? (
-            <>
-              <strong>{shown.name}</strong>
-              <span>{shown.note || `${shown.group} tool`}</span>
-            </>
-          ) : (
-            <span>Hover or tap a tool to read about it.</span>
-          )}
-        </p>
-      </Reveal>
     </section>
   );
 }

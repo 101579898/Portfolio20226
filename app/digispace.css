@@ -570,3 +570,35 @@ html[data-static="off"] :is(.cosmos-grain, .cosmos-dither) { display: none; }
 @media (max-width: 560px) { .ab-top { grid-template-columns: minmax(0, 1fr); } .ab-icon .tool-svg { width: 32px; height: 32px; } .ab-tile { width: 100%; min-height: 100px; } }
 .ab-tile-id { color: var(--muted); }
 @media (max-width: 560px) { .ab-avatar .tag { display: none; } }
+
+/* About on one screen (Dec 2026): a compact toolkit sits under the character card, with
+   the intro beside both. Phones keep the order card, intro, toolkit. */
+.ab-top { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "card main" "kit main"; grid-template-rows: auto 1fr; gap: 26px clamp(40px, 6vw, 96px); align-items: start; }
+.ab-card { grid-area: card; }
+.ab-main { grid-area: main; align-self: center; }
+.ab-top > .ab-kit { grid-area: kit; margin: 0; padding: 0; border: 0; }
+.ab-kit-head { margin-bottom: 12px; gap: 4px 12px; }
+.ab-kit-title { font-size: clamp(1.3rem, 1.6vw, 1.5rem); }
+.ab-kit-head .label { font-size: 0.95rem; }
+.ab-top .ab-groups { display: grid; grid-template-columns: 3fr 1fr; gap: 12px 10px; }
+.ab-top .ab-group:first-child { grid-column: 1 / -1; }
+.ab-top .ab-group-name { margin-bottom: 8px; font-size: 0.92rem; }
+.ab-top .ab-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.ab-top .ab-tile { width: 100%; min-height: 0; gap: 6px; padding: 18px 4px 10px; border-radius: 10px; }
+.ab-top .ab-tile:hover, .ab-top .ab-tile.is-on, .ab-top .ab-tile:focus-visible { transform: translateY(-2px); }
+.ab-top .ab-icon .tool-svg { width: 26px; height: 26px; }
+.ab-top .ab-tile-id { top: 3px; left: 7px; font-size: 0.78rem; }
+.ab-top .ab-tile-name { font-size: 0.86rem; letter-spacing: 0.06em; }
+.ab-top .ab-desc { min-height: 2.2em; margin-top: 12px; font-size: 0.92rem; }
+.ab-top .ab-desc strong { font-size: 1rem; }
+@media (max-width: 900px) {
+  .ab-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "card" "main" "kit"; grid-template-rows: none; gap: 32px; }
+  .ab-top > .ab-kit { padding-top: 28px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .ab-top .ab-tiles { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ab-top .ab-groups { grid-template-columns: minmax(0, 1fr); }
+  .ab-top .ab-group:first-child { grid-column: auto; }
+  .ab-top .ab-tiles:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ab-top .ab-tiles:has(> li:only-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -822,3 +822,105 @@ article.case > section .case-kicker::before { content: counter(part, decimal-lea
   .pack-flare, .pack-stage.is-opening .pack-flare, .pack-stage.is-opening .pack-sweep { animation: none; }
   .pack-sparkle { animation: none; opacity: 0.6; }
 }
+
+/* ── The project file (Dec 2026) ── a case study opens like a file in Kiara's digital
+   workspace: one window with the preview and the project's name, small fact panels,
+   then the challenge and the other case files, then a quiet line into the story. The
+   windows share the persona cards' look (thin pink border, dark glass, mono labels). */
+.dash { --win-line: rgba(220, 177, 194, 0.3); position: relative; margin: clamp(18px, 4vh, 40px) 0 0; border: 1px solid var(--win-line); border-radius: 20px; background: linear-gradient(160deg, rgba(32, 27, 49, 0.78), rgba(11, 9, 18, 0.9)); box-shadow: 0 40px 100px -50px #000, 0 0 80px -40px hsl(var(--hue, 270) 46% 56% / 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.dash-bar { display: flex; align-items: center; gap: 7px; padding: 10px 18px; border-bottom: 1px solid rgba(220, 177, 194, 0.2); font-family: var(--font-pixel), monospace; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--ice); }
+.dash-bar i { width: 9px; height: 9px; border: 1px solid var(--muted); border-radius: 2px; }
+.dash-bar i:nth-child(3) { background: var(--pink); border-color: var(--pink); }
+.dash-bar span { margin-left: 10px; }
+.dash-bar b { margin-left: auto; font-weight: 400; color: var(--muted); }
+.dash-status { display: inline-flex; align-items: center; gap: 7px; margin-left: 14px; padding: 1px 10px; border: 1px solid rgba(160, 240, 200, 0.4); border-radius: 99px; font-style: normal; font-size: 0.98rem; color: #bff3d9; }
+.dash-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; animation: dashPulse 2.4s ease-in-out infinite; }
+.dash-status.is-wip { border-color: rgba(220, 177, 194, 0.45); color: var(--pink); }
+@keyframes dashPulse { 50% { opacity: 0.35; } }
+
+.dash-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(22px, 3vw, 44px); align-items: center; padding: clamp(18px, 2.2vw, 28px); }
+.dash-preview { position: relative; display: grid; place-items: center; margin: 0; min-height: 300px; overflow: hidden; border: 1px solid rgba(220, 177, 194, 0.18); border-radius: 14px; background: radial-gradient(60% 70% at 50% 40%, hsl(var(--hue, 270) 40% 35% / 0.4), rgba(7, 6, 11, 0.95)); }
+.dash-preview img { display: block; width: 100%; height: auto; }
+.dash-preview.is-phone { padding: clamp(22px, 4vh, 36px) 0; }
+.dash-preview .tag { top: 12px; left: 12px; }
+/* a slow holographic glint across the preview, once in a while */
+.dash-preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 160, 220, 0.12) 46%, rgba(160, 220, 255, 0.14) 52%, transparent 60%); background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen; animation: dashGlint 9s ease-in-out 1.2s infinite; }
+@keyframes dashGlint { 0%, 70% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+.dash-id { display: grid; justify-items: start; align-content: center; }
+.dash-kicker { margin: 0 0 12px; color: var(--muted); }
+.dash-id .display { margin: 0; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: 1.02; text-align: left; }
+.dash-desc { max-width: 34rem; margin: 16px 0 0; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.6; color: var(--soft); }
+.dash-id .case-shows { margin-top: 14px; }
+.dash-id .case-links { margin-top: 22px; }
+
+.dash-facts { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0 clamp(18px, 2.2vw, 28px); }
+.dash-facts:has(.is-wide) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1.4fr); }
+.dash-facts:has(.dash-fact:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dash-facts:has(.dash-fact:only-child) { grid-template-columns: minmax(0, 1fr); }
+.dash-facts:has(.dash-fact:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); }
+.dash-fact { margin: 0; padding: 14px 16px 16px; border: 1px solid rgba(220, 177, 194, 0.18); border-radius: 12px; background: rgba(7, 6, 11, 0.45); }
+.dash-fact dt { margin-bottom: 8px; font-family: var(--font-pixel), monospace; font-size: 1.02rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.dash-fact dt span { color: var(--pink); }
+.dash-fact dd { margin: 0; font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+
+.dash-bottom { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); gap: 12px; padding: 12px clamp(18px, 2.2vw, 28px) clamp(18px, 2.2vw, 28px); }
+.dash-bottom > :only-child { grid-column: 1 / -1; }
+.dash-challenge, .dash-related { padding: 16px 18px; border: 1px solid rgba(220, 177, 194, 0.18); border-radius: 12px; background: rgba(7, 6, 11, 0.45); }
+.dash-challenge .label, .dash-related .label { display: block; margin-bottom: 10px; color: var(--muted); }
+.dash-challenge p { margin: 0; max-width: 44rem; font-family: var(--font-serif), serif; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.45; color: var(--title); }
+.dash-related ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.dash-related a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 8px 6px 6px; border-radius: 10px; color: var(--ink); text-decoration: none; transition: background 0.25s ease; }
+.dash-related a:hover, .dash-related a:focus-visible { background: rgba(220, 177, 194, 0.1); }
+.dash-related img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: top; border: 1px solid rgba(220, 177, 194, 0.22); }
+.dash-related strong { display: block; overflow: hidden; font-weight: 500; font-size: 0.95rem; white-space: nowrap; text-overflow: ellipsis; }
+.dash-related small { display: block; font-size: 0.82rem; color: var(--muted); }
+.dash-related i { font-style: normal; color: var(--pink); transition: translate 0.25s ease; }
+.dash-related a:hover i { translate: 3px 0; }
+
+.dash-load { display: flex; align-items: center; gap: 14px; margin: clamp(30px, 6vh, 56px) 0 clamp(10px, 2vh, 20px); font-family: var(--font-pixel), monospace; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.dash-load i { position: relative; flex: 1; height: 1px; overflow: hidden; background: rgba(220, 177, 194, 0.18); }
+.dash-load i::after { content: ""; position: absolute; inset: 0; width: 30%; background: linear-gradient(90deg, transparent, var(--pink), transparent); animation: dashLoad 3.6s ease-in-out infinite; }
+@keyframes dashLoad { from { translate: -100% 0; } to { translate: 340% 0; } }
+
+@media (max-width: 1100px) {
+  .dash-facts:has(.is-wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* phones: one clear column, like a single screen. The preview first, then the name, the
+   facts as a simple list, the challenge, and the other files as a short list. The window
+   chrome and the moving details step back. */
+@media (max-width: 720px) {
+  .dash { margin-top: 8px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .dash-bar { padding: 0 0 12px; border: 0; font-size: 0.98rem; }
+  .dash-bar i, .dash-bar b { display: none; }
+  .dash-bar span { margin-left: 0; }
+  .dash-top { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 0; }
+  .dash-preview { min-height: 0; }
+  .dash-id .display { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+  .dash-facts, .dash-facts:has(.is-wide), .dash-facts:has(.dash-fact:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 26px; padding: 0; border-top: 1px solid var(--line); }
+  .dash-fact { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+  .dash-fact dt { margin: 0; font-size: 0.95rem; }
+  .dash-fact dt span { display: none; }
+  .dash-bottom { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 0 0; }
+  .dash-challenge, .dash-related { padding: 0; border: 0; background: none; }
+  .dash-load span:last-child { display: none; }
+  /* the other files wait for the Next project button at the end, to keep the phone short */
+  .dash-related { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-preview::after, .dash-load i::after, .dash-status::before { animation: none; }
+  .dash-preview::after { display: none; }
+}
+
+/* ── Selected Works: the decoding preview (Dither Card, adapted) ── each picture waits
+   as a navy-and-lavender dithered print and decodes into colour on hover or focus (on
+   touch screens, as it scrolls into view). A small badge says how far along it is. */
+.dither-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; transition: opacity 0.6s ease; }
+.dither-layer.is-clear { opacity: 0; }
+.dither-badge { position: absolute; left: 16px; bottom: 12px; z-index: 1; padding: 2px 8px; border-radius: 4px; background: rgba(11, 9, 18, 0.82); font-family: var(--font-pixel), monospace; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); transition: color 0.4s ease; }
+.dither-badge.is-clear { color: #bff3d9; }
+@media (prefers-reduced-motion: reduce) { .dither-badge { display: none; } }
+/* a gallery picture can run the full width (wide sheets like screen guides) */
+.case-gallery li.is-wide { column-span: all; }
+.case-gallery li.is-wide img { background: #fff; }
+.case-gallery:has(> li.is-wide):has(> li:nth-child(3)) { columns: 2; }
+@media (max-width: 760px) { .case-gallery:has(> li.is-wide):has(> li:nth-child(3)) { columns: 1; } }
