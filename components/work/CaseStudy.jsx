@@ -3,11 +3,13 @@
 // Any part with no content is left out. Screens (tall steps, the coded screens) are
 // shown inside a phone; the coded screens swipe sideways inside one phone. The longer
 // story parts (why, personas, journey, chapters...) live in CaseParts.jsx.
+import Link from "next/link";
 import { asset } from "@/lib/asset";
 import PhoneFrame from "../PhoneFrame";
 import PhoneCarousel from "./PhoneCarousel";
 import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
 import CaseSimple from "./CaseSimple";
+import DitherImage from "./DitherImage";
 import { projects } from "@/data/site";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -43,38 +45,97 @@ export default function CaseStudy({ project: p, titleId }) {
   // a calmer, template-like layout for projects that ask for it
   if (p.layout === "simple") return <CaseSimple project={p} titleId={titleId} />;
   const [challenge, challengeRest] = firstSentence(p.objective);
+  const group = projects.filter((q) => (q.section === "working") === (p.section === "working"));
+  const num = caseNumber(p);
+  const groupSize = group.length;
+  // a status only when the data says so: a live link, or a project still being worked on
+  const live = p.links?.some((l) => /^Open/.test(l.label));
+  const status = live ? { kind: "live", label: "Live" } : p.section === "working" ? { kind: "wip", label: "Working on" } : null;
+  const facts = [
+    ["Type", p.type],
+    ["Year", p.year],
+    ["My role", p.role],
+    ["Tools", p.tools?.join(", ")],
+  ].filter(([, v]) => v);
+  // the other case files: this group first, then the rest
+  const related = [...group, ...projects.filter((q) => !group.includes(q))].filter((q) => q.slug !== p.slug && (q.art || q.image)).slice(0, 3);
   return (
     <article className="case" style={{ "--hue": p.hue }}>
-      {/* the opening, easy to scan: name, one line, the facts, the challenge, the picture */}
-      <header className="case-top case-intro">
-        <p className="label case-file">Case file {pad(caseNumber(p))} · {p.galleryTitle || p.title}</p>
-        <h1 className="display" id={titleId}>{p.title}</h1>
-        <p className="case-desc">{p.summary || p.intro}</p>
-        {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
-        <dl className="case-meta">
-          {p.type ? <div><dt>Type</dt><dd>{p.type}</dd></div> : null}
-          {p.year ? <div><dt>Year</dt><dd>{p.year}</dd></div> : null}
-          {p.role ? <div><dt>My role</dt><dd>{p.role}</dd></div> : null}
-          {p.tools?.length ? <div><dt>Tools</dt><dd>{p.tools.join(", ")}</dd></div> : null}
-        </dl>
-        {challenge ? (
-          <div className="case-challenge">
-            <span className="label">{p.objectiveTitle || "The challenge"}</span>
-            <p>{challenge}</p>
+      {/* the opening: the project as a file in a digital workspace. One window holds the
+          big preview and the project's name; small panels hold the facts; then the
+          challenge and the other case files. Only what the project's data has is shown. */}
+      <header className="dash">
+        <div className="dash-bar" aria-hidden="true">
+          <i /><i /><i />
+          <span>{p.slug.replace(/-/g, "_")}.case</span>
+          {status ? <em className={`dash-status is-${status.kind}`}>{status.label}</em> : null}
+          <b>File {pad(num)} / {pad(groupSize)}</b>
+        </div>
+        <div className="dash-top">
+          <figure className={`dash-preview ${p.showcase ? "is-showcase" : p.screen ? "is-phone" : ""}`} data-hero>
+            {p.showcase ? (
+              <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} />
+            ) : p.screen ? (
+              <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(180px, 17vw, 250px)" lazy={false} />
+            ) : (
+              <img src={asset(p.art || p.image)} alt={p.alt || ""} />
+            )}
+            {p.showcase?.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
+          </figure>
+          <div className="dash-id">
+            <p className="label dash-kicker">
+              Case file {pad(num)}
+            </p>
+            <h1 className="display" id={titleId}>{p.title}</h1>
+            <p className="dash-desc">{p.summary || p.intro}</p>
+            {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
+            <Links project={p} />
+          </div>
+        </div>
+
+        {facts.length ? (
+          <dl className="dash-facts" style={{ "--n": facts.length }}>
+            {facts.map(([k, v], i) => (
+              <div key={k} className={`dash-fact ${k === "Tools" || k === "My role" ? "is-wide" : ""}`}>
+                <dt><span aria-hidden="true">{pad(i + 1)}</span> {k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {challenge || related.length ? (
+          <div className="dash-bottom">
+            {challenge ? (
+              <div className="dash-challenge">
+                <span className="label">{p.objectiveTitle || "The challenge"}</span>
+                <p>{challenge}</p>
+              </div>
+            ) : null}
+            {related.length ? (
+              <nav className="dash-related" aria-label="Other case files">
+                <span className="label">Other files</span>
+                <ul>
+                  {related.map((q) => (
+                    <li key={q.slug}>
+                      <Link href={`/work/${q.slug}/`}>
+                        <img src={asset(q.art || q.image)} alt="" loading="lazy" />
+                        <span><strong>{q.short || q.title}</strong><small>{q.type}</small></span>
+                        <i aria-hidden="true">→</i>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
           </div>
         ) : null}
       </header>
 
-      <figure className={`case-main ${p.showcase ? "is-showcase" : p.screen ? "is-phone" : ""}`} data-hero>
-        {p.showcase ? (
-          <img src={asset(p.showcase.src)} alt={p.showcase.alt || ""} />
-        ) : p.screen ? (
-          <PhoneFrame src={p.screen} alt={p.alt || ""} size="clamp(200px, 22vw, 280px)" lazy={false} />
-        ) : (
-          <img src={asset(p.art || p.image)} alt={p.alt || ""} />
-        )}
-        {p.showcase?.tag ? <span className="tag" aria-hidden="true">{p.showcase.tag}</span> : null}
-      </figure>
+      {/* a quiet line between the file and the story below it */}
+      <div className="dash-load" aria-hidden="true">
+        <span>Opening case file</span><i /><span>{p.slug.replace(/-/g, "_")}.case</span>
+      </div>
 
       {/* the overview: the longer introduction, the rest of the challenge, what I did */}
       <section className="case-block case-overview" aria-labelledby={id(p, "over")}>
@@ -93,7 +154,6 @@ export default function CaseStudy({ project: p, titleId }) {
                 </ul>
               </>
             ) : null}
-            <Links project={p} />
           </div>
         </div>
       </section>
@@ -116,7 +176,9 @@ export default function CaseStudy({ project: p, titleId }) {
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                {s.image ? (
+                {s.image && s.dither ? (
+                  <DitherImage src={s.image} alt={s.alt || ""} caption={s.short || s.alt || ""} tag={s.tag} />
+                ) : s.image ? (
                   <figure className="case-shot">
                     <img src={asset(s.image)} alt={s.alt || ""} loading="lazy" />
                     {s.tag ? <span className="tag" aria-hidden="true">{s.tag}</span> : null}

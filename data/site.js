@@ -103,7 +103,8 @@ export const music = {
 //
 //   summary  one or two sentences, on the card        intro     the opening paragraph
 //   role, responsibilities, tools                     objective what you set out to do
-//   process  steps: { title, text, image, alt, tall } (tall: true for phone screens)
+//   process  steps: { title, text, image, alt, tall, dither } (tall: phone screens;
+//            dither: the picture decodes from a dithered print, for one special image)
 //   palette  { title, text, colors: [{ name, hex }] } decisions { title, text }
 //   screens  { title, items: [{ title, text, image, alt }] }  a row of phone screens
 //   outcome  how it ended                             gallery   { src, alt }
@@ -227,6 +228,7 @@ export const projects = [
         text: "Everything branches from Home. Profile holds settings and preferences. Search & Filters covers what students look for: open now, open early, open late, Wi-Fi, outlets and a quiet space. Each Cafe Detail Page shows hours, location, photos, reviews, price and a link to the website, and Favourites keeps your saved cafes.",
         image: "/work/cafe/sitemap.webp",
         tag: "sitemap_02 0.98",
+        dither: true, // arrives as a dithered print and decodes into colour
         alt: "Site map: Home leads to Profile, Search and Filters, Cafe Detail Page and Favourites, each with its own list",
       },
       {
@@ -326,39 +328,16 @@ export const projects = [
     alt: "A phone showing the Han Dynasty Rouge look, with its historical context, cultural significance and modern influence",
     hue: 345,
   },
-  {
-    slug: "music-player",
-    section: "working",
-    title: "Music Player",
-    type: "Web app / Code",
-    year: "2026",
-    tools: ["HTML", "CSS", "JavaScript", "Tone.js"],
-    summary: "A playable album that runs in the browser: a vinyl, a playlist and player controls, built with the Tone.js Web Audio framework.",
-    intro:
-      "A playable album built with Tone.js, a Web Audio framework for creating interactive music in the browser. I found Tone.js while looking at previous student examples and wanted to see what a different approach could do, so I turned it into an album you can play right on the page.",
-    objectiveTitle: "The goal",
-    objective: "Explore Tone.js and see what I could make with it: an album that plays live in the browser, with the feel of a real record player.",
-    results: [
-      "Built a player with play, pause, previous and next controls, and a playlist you can pick tracks from.",
-      "Loaded each track into Tone.js and kept the vinyl, song title, artist and description in sync with what is playing.",
-      "Added a progress bar with elapsed and total time that you can click to jump through a track.",
-      "Designed the layout around a vinyl record and a clean playlist, in a bold black-and-white style.",
-    ],
-    screen: "/work/music-player-phone.webp",
-    image: "/work/music-player-phone.webp",
-    alt: "The Music Player: a vinyl record, the song playing, controls and a playlist of three tracks",
-    links: [
-      { label: "Open the player", href: "https://101579898.github.io/Assignment2/" },
-      { label: "See the code", href: "https://github.com/101579898/Assignment2" },
-    ],
-    hue: 280,
-  },
-  // Only what the app's own first screen says so far; Kiara can add year, role, tools and the story.
+  // A group assignment. What the app does comes from its own first screen; the roles are
+  // Kiara's own words. Year, tools and the fuller story can be added later.
   {
     slug: "a-word-from-home",
     section: "working",
     title: "A Word from Home",
-    type: "Web app",
+    type: "Web app · Group project",
+    role: "Formatting and hardware",
+    objectiveTitle: "The team",
+    objective: "A group assignment: Jada did the UI design, and I did the formatting and hardware and helped with a few frames.",
     summary: "A web app that asks what home sounds like: add your name, where home is, and the languages in your life, whether you carry them or you're curious.",
     intro:
       "A web app that starts with one question: what does home sound like? You add your first name, where home is (it shows as a flag beside your name), and the languages in your life, marking each one as a language you carry or one you're curious about. Any language, dialect or family way of speaking counts, and you don't have to be fluent to belong.",
