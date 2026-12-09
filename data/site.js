@@ -353,6 +353,21 @@ export const projects = [
     ],
     hue: 280,
   },
+  // Only what the app's own first screen says so far; Kiara can add year, role, tools and the story.
+  {
+    slug: "a-word-from-home",
+    section: "working",
+    title: "A Word from Home",
+    type: "Web app",
+    summary: "A web app that asks what home sounds like: add your name, where home is, and the languages in your life, whether you carry them or you're curious.",
+    intro:
+      "A web app that starts with one question: what does home sound like? You add your first name, where home is (it shows as a flag beside your name), and the languages in your life, marking each one as a language you carry or one you're curious about. Any language, dialect or family way of speaking counts, and you don't have to be fluent to belong.",
+    screen: "/work/a-word-from-home-phone.webp",
+    image: "/work/a-word-from-home-phone.webp",
+    alt: "The A Word from Home sign-up screen: \"What does home sound like?\" with fields for your name, where home is, and the languages in your life",
+    links: [{ label: "Open the app", href: "https://a-word-for-home-d64bb0.web.app/" }],
+    hue: 150,
+  },
   {
     slug: "rehab-hci-home",
     shows: "Shows my values: technology that supports people of all abilities, at home.",
