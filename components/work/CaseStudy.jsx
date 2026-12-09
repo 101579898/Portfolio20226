@@ -10,6 +10,7 @@ import PhoneCarousel from "./PhoneCarousel";
 import { CaseTitle, Chapter, Audience, Personas, Journey, Goals, Sources } from "./CaseParts";
 import CaseSimple from "./CaseSimple";
 import CaseCarousel from "./CaseCarousel";
+import Reveal from "../Reveal";
 import { projects } from "@/data/site";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -92,21 +93,27 @@ export default function CaseStudy({ project: p, titleId }) {
               {p.year || p.type ? <p className="alb-sub">{[p.type, p.year].filter(Boolean).join(" · ")}</p> : null}
               <p className="alb-desc">{p.summary || p.intro}</p>
               {p.shows ? <p className="case-shows"><span aria-hidden="true">✦ </span>{p.shows}</p> : null}
-              <Links project={p} />
+              {p.links?.length ? (
+                <div className="case-links">
+                  <a className="btn primary" href={url(p.links[0].href)} target="_blank" rel="noreferrer">
+                    {p.links[0].label} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
 
         {files.length > 1 ? (
           <nav className="alb-side" aria-label="Case files">
-            <p className="alb-side-title">In this collection</p>
+            <p className="alb-side-title">Select a file</p>
             <ul>
-              {files.map((q) => (
+              {files.map((q, i) => (
                 <li key={q.slug} className={q.slug === p.slug ? "is-here" : undefined}>
                   <Link href={`/work/${q.slug}/`} aria-current={q.slug === p.slug ? "page" : undefined}>
+                    <b aria-hidden="true">{q.slug === p.slug ? "▸" : pad(i + 1)}</b>
                     <img src={asset(q.art || q.image)} alt="" loading="lazy" />
-                    <span><small>{q.type}</small><strong>{q.short || q.title}</strong></span>
-                    <i aria-hidden="true">›</i>
+                    <span><small>{q.slug === p.slug ? "Now viewing" : q.type}</small><strong>{q.short || q.title}</strong></span>
                   </Link>
                 </li>
               ))}
@@ -115,28 +122,49 @@ export default function CaseStudy({ project: p, titleId }) {
         ) : null}
       </header>
 
+      {/* the dashboard: the facts as small information windows, then the challenge and
+          the project's links (only the ones that exist) */}
       {facts.length ? (
         <dl className="alb-facts">
-          {facts.map(([k, v]) => (
+          {facts.map(([k, v], i) => (
             <div key={k} className={`alb-fact ${k === "Tools" || k === "My role" ? "is-wide" : ""}`}>
-              <dt>{k}</dt>
+              <dt><i aria-hidden="true" /><span aria-hidden="true">{pad(i + 1)}</span> {k}</dt>
               <dd>{v}</dd>
             </div>
           ))}
         </dl>
       ) : null}
 
-      {challenge ? (
-        <div className="alb-challenge">
-          <span className="label">{p.objectiveTitle || "The challenge"}</span>
-          <p>{challenge}</p>
+      {challenge || p.links?.length || p.gallery?.length ? (
+        <div className="alb-row">
+          {challenge ? (
+            <div className="alb-win alb-challenge">
+              <p className="alb-win-bar"><i aria-hidden="true" />{p.objectiveTitle || "The challenge"}</p>
+              <p className="alb-challenge-text">{challenge}</p>
+            </div>
+          ) : null}
+          {p.links?.length || p.gallery?.length ? (
+            <nav className="alb-win alb-links" aria-label="Project links">
+              <p className="alb-win-bar"><i aria-hidden="true" />Links</p>
+              <ul>
+                {p.links?.map((l) => (
+                  <li key={l.href}>
+                    <a href={url(l.href)} target="_blank" rel="noreferrer">{l.label} <span aria-hidden="true">↗</span></a>
+                  </li>
+                ))}
+                {p.gallery?.length ? (
+                  <li><a href={`#${id(p, "gal")}`}>{p.galleryHeading || "Gallery"} · {p.gallery.length} pictures <span aria-hidden="true">↓</span></a></li>
+                ) : null}
+              </ul>
+            </nav>
+          ) : null}
         </div>
       ) : null}
 
       {/* a quiet line between the file and the story below it */}
-      <div className="dash-load" aria-hidden="true">
-        <span>Opening case file</span><i /><span>{p.slug.replace(/-/g, "_")}.case</span>
-      </div>
+      <Reveal className="dash-load" aria-hidden="true">
+        <span>Loading case file</span><i /><span className="dash-load-done">Ready</span>
+      </Reveal>
 
       {/* the overview: the longer introduction, the rest of the challenge, what I did */}
       <section className="case-block case-overview" aria-labelledby={id(p, "over")}>
